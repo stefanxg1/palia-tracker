@@ -1033,7 +1033,7 @@ Example reply:
     try { list = parseImport($("imp-text").value); }
     catch (err) { msg.textContent = "That doesn't look like an item list. Paste exactly what the AI gave you."; return; }
     $("imp-go").disabled = true; msg.textContent = "Importing…";
-    let added = 0, updated = 0; const skipped = [];
+    let added = 0, updated = 0, failCode = ""; const skipped = [], failed = [];
     for (const raw of list) {
       const name = String(raw?.name ?? "").trim();
       if (!name || !String(raw?.bundle ?? "").trim()) { skipped.push(name || "an item without a name"); continue; }
@@ -1043,10 +1043,12 @@ Example reply:
       try {
         if (state.items.some((i) => i.id === id)) { await col.doc(id).update(data); updated++; }
         else { await col.doc(id).set({ type: "", region: "", location: "", bait: "", time: "", qty: 1, ...data, done: false, order: 500 }); added++; }
-      } catch (err) { skipped.push(name); }
+      } catch (err) { failed.push(name); failCode = (err && err.code) || "error"; }
     }
     $("imp-go").disabled = false;
-    msg.textContent = "Added " + added + ", updated " + updated + (skipped.length ? ". Skipped: " + skipped.join(", ") + " (needs a name and a bundle)." : ".");
+    msg.textContent = "Added " + added + ", updated " + updated + "." +
+      (skipped.length ? " Skipped " + skipped.length + " without a name or bundle: " + skipped.join(", ") + "." : "") +
+      (failed.length ? " Couldn't save " + failed.length + " (" + failCode + "). " + (failCode === "invalid_argument" ? "You can only view this tracker: ask its owner to give you Editor access in the Share menu." : "Try again in a moment.") : "");
     if (!skipped.length) $("imp-text").value = "";
   }
   const openImport = () => { $("imp").hidden = false; $("imp-msg").textContent = ""; $("imp-text").focus(); };
