@@ -123,6 +123,9 @@ form.grid .dd-btn { background: var(--bg); border-radius: 8px; padding: 8px 10px
 #imp-text { width: 100%; min-height: 200px; resize: vertical; font: 500 .82rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
   color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 #imp-text:focus { outline: none; border-color: var(--accent); }
+.imp-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.copy-btn { display: inline; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); background: var(--accent-soft); font: 700 .85rem var(--body); cursor: pointer; }
+.copy-btn:hover { background: var(--accent); color: var(--surface); }
 .imp-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .nav-btn { margin-top: auto; width: 100%; text-align: left; border: 1px dashed var(--line); background: none; font-family: inherit; cursor: pointer; }
 @media (max-width: 800px) { .nav-btn { margin-top: 0; width: auto; } }
@@ -229,11 +232,67 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 </main>
 </div>
 
+<script type="text/plain" id="ai-prompt">You help me fill in my Palia Tracker, a checklist of items I need for bundles in the game Palia.
+I will send you screenshots from the game. For every item in them, reply with ONE JSON list
+(inside a ```json code block) using exactly these fields:
+
+  name      The item's exact in-game name, spelled and capitalized as in the game,
+            e.g. "Rainbow-Tipped Butterfly", "Shepp's Pie". The app finds the item's
+            picture from this name, so it must match the game exactly.
+  type      One of: "Fish", "Bug", "Crop", "Food Recipe", "Medallion", "Other".
+            Use "Other" for bars, gems, ores, materials and anything else.
+            Dishes ("Consumable" in the game) are "Food Recipe".
+  bundle    The bundle shown on the item, e.g. "Fairywind Bundle", "Kilima Bundle".
+  region    Where to get it: "Kilima", "Bahari" or "Home Plot" (things you grow).
+            Leave "" if unknown.
+  location  Where exactly. For fish and bugs, the place from the description, written like
+            "Kilima Lake", "Bahari Rivers", "Bahari Bay – Caves", "Fields of Kilima".
+            For Food Recipes, where to GET THE RECIPE, e.g.
+            "Recipe: Reth's Cooking Guild Store, 1,500 Gold (Cooking Lv 6)". Search the web
+            (the official wiki is palia.wiki.gg) if the screenshot doesn't say.
+            For crops, how to grow it and where to get the seed.
+            For medallions and materials, how to obtain or craft it.
+  bait      For fish: the bait, e.g. "Glow Worms", "Worms". Use "" if no bait is needed,
+            for bugs, and for everything else.
+  time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
+            "Morning, Day & Evening". Use "" if not mentioned.
+  qty       How many the bundle needs, only if more than 1 (e.g. medallions need 6).
+            Leave it out otherwise.
+
+Rules:
+- Capitalize the first letter of each word in names, types, regions, short locations,
+  bait and time ("Food Recipe", "Home Plot", "Bahari – On Trees"). Small joining words
+  like "of", "on", "a", "the" stay lowercase ("Fields of Kilima").
+- Use "" for anything unknown or not needed. Never write "Not specified" or "No bait".
+- Only include information you can see in the screenshot or confirm on the wiki.
+  Don't guess.
+- If two screenshots show the same item, include it once.
+- Reply with the JSON code block only, followed by one short line naming anything you
+  were unsure about.
+
+Example reply:
+```json
+[
+  { "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle",
+    "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "" },
+  { "name": "Gossamer Veil Moth", "type": "Bug", "bundle": "Fairywind Bundle",
+    "region": "Kilima", "location": "Fields of Kilima", "bait": "", "time": "Evening & Night" },
+  { "name": "Emberseeker Medallion", "type": "Medallion", "bundle": "Emberseeker's Bundle",
+    "region": "Bahari", "location": "1st from Jina (Vault of the Flames quest), other 5 in chests around Bahari Bay",
+    "bait": "", "time": "", "qty": 6 }
+]
+```</script>
+
 <div class="lb" id="imp" hidden role="dialog" aria-modal="true" aria-labelledby="imp-title">
   <div class="lb-card imp-card" id="imp-card" tabindex="-1">
     <button class="lb-x" id="imp-x" aria-label="Close">×</button>
     <div class="lb-name" id="imp-title">Import Items</div>
-    <p class="lb-meta">Paste the item list your AI gave you. An item whose name is already in your list gets updated, not added twice. Pictures are matched by name automatically.</p>
+    <ol class="imp-steps">
+      <li><button class="clear copy-btn" id="imp-copy" type="button">Copy AI Prompt</button> and paste it into a new ChatGPT or Claude chat.</li>
+      <li>Send the AI your screenshots from the game.</li>
+      <li>Paste the list it gives back here and click Import.</li>
+    </ol>
+    <p class="lb-meta">An item that's already in your list gets updated, not added twice. Pictures are matched by name automatically.</p>
     <textarea id="imp-text" rows="10" spellcheck="false" placeholder='[{ "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle", "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "" }]'></textarea>
     <div class="imp-actions"><span class="lb-meta" id="imp-msg" role="status"></span><button class="btn" id="imp-go" type="button">Import</button></div>
   </div>
@@ -439,6 +498,16 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const closeImport = () => { $("imp").hidden = true; $("imp-open").focus(); };
   $("imp-open").addEventListener("click", openImport);
   $("imp-go").addEventListener("click", runImport);
+  $("imp-copy").addEventListener("click", () => {
+    const text = $("ai-prompt").textContent, btn = $("imp-copy");
+    const done = () => { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy AI Prompt"; }, 1800); };
+    const fallback = () => {
+      // Clipboard blocked: show the prompt in the box, selected, so it can be copied by hand
+      $("imp-text").value = text; $("imp-text").focus(); $("imp-text").select();
+      $("imp-msg").textContent = "Press Ctrl+C to copy the prompt, then clear this box before pasting the AI's reply.";
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
+  });
   $("imp").addEventListener("click", (e) => { if (e.target === $("imp") || e.target.closest("#imp-x")) closeImport(); });
 
   // styled dropdowns (the real <select> stays as the source of truth)

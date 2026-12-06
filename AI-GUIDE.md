@@ -6,24 +6,25 @@ This guide is for anyone who wants their own Palia Tracker and wants an AI (Chat
 
 ## 1. Setting up your copy
 
-1. Stefan sends you an invite to your own copy of Palia Tracker, by email, as an **Editor**.
-2. Open the link and sign in to claude.ai. A free account is enough. You need to be signed in to open the app and save your progress.
+1. Stefan invites your email to your own copy of Palia Tracker, as an **Editor**. This gives you access to that one page only, nothing else of his.
+2. Open the invite link and sign in to claude.ai with that same email, or create a free account. You don't need to pay, and you don't have to use Claude for anything else. claude.ai is just where the app lives and where your list is saved.
 3. Bookmark the page. That's your tracker.
 
 Being an Editor matters: it's what lets the app save your items and check marks. If you only have view access, ask Stefan to change you to Editor in the Share menu.
 
 ## 2. Adding items with your AI
 
-1. Start a new chat with your AI and paste in the **prompt** from section 3, once per chat.
-2. Send it screenshots of item tooltips or bundle screens from the game, as many as you like.
-3. The AI replies with a block of text that starts with `[` and ends with `]`. Copy all of it.
-4. In Palia Tracker, click **Import Items** in the sidebar, paste, and click **Import**.
+1. In Palia Tracker, click **Import Items** in the sidebar, then **Copy AI Prompt**.
+2. Start a new chat in ChatGPT (or Claude, or another AI) and paste the prompt. Do this once per chat.
+3. Send it screenshots of item tooltips or bundle screens from the game, as many as you like.
+4. The AI replies with a block of text that starts with `[` and ends with `]`. Copy all of it.
+5. Back in Palia Tracker, click **Import Items**, paste, and click **Import**.
 
 An item whose name is already in your list gets updated, not added twice. Ticking items as collected happens in the app, by clicking the circle in the Done column.
 
 ## 3. The prompt to give your AI
 
-Copy everything in the box below into your AI chat:
+You don't need to copy this from here: the **Copy AI Prompt** button in the app copies the same text. It's included below for reference. If you edit it, also update the copy inside `palia-bundles.html` (the `ai-prompt` block).
 
 ````text
 You help me fill in my Palia Tracker, a checklist of items I need for bundles in the game Palia.
