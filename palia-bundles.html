@@ -1,0 +1,440 @@
+<title>Palia Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: one centered column — header with progress, filter bar, grouped table by region */
+/* Single dark look: charcoal grey with a dark-blue undertone */
+:root {
+  --bg: #111317;
+  --surface: #181b20;
+  --fg: #e4e6ea;
+  --muted: #949aa4;
+  --line: #2a2e36;
+  --accent: #9fb1c9;
+  --accent-soft: #252b35;
+  --chip: #20242b;
+  --fish: #7fc0e8; --fish-bg: #15293a;
+  --bug: #e0b469;  --bug-bg: #302818;
+  --food: #e9958a; --food-bg: #36211f;
+  --crop: #9dcfa6; --crop-bg: #1c2e25;
+  --other: #b4a8ec; --other-bg: #25223d;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; }
+.app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line);
+  padding: 24px 14px 24px max(14px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.brand { font-family: var(--display); font-size: 1.35rem; font-weight: 700; padding: 0 10px; letter-spacing: .01em; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 10px 6px; }
+.nav-item { display: block; padding: 9px 10px; border-radius: 9px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .92rem; transition: background .15s, color .15s; }
+.nav-item:hover { background: var(--chip); color: var(--fg); }
+.nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
+.main { min-width: 0; }
+@media (min-width: 801px) { .main .wrap { padding-left: 32px; padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+@media (max-width: 800px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px 18px; border-right: 0; border-bottom: 1px solid var(--line);
+    padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+  .nav { flex-direction: row; align-items: center; gap: 6px; }
+  .nav-label { display: none; }
+}
+.wrap { max-width: 1360px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; }
+
+header { display: flex; flex-direction: column; gap: 10px; }
+.title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-size: 2rem; margin: 0; line-height: 1.1; text-wrap: balance; }
+.count { font-family: var(--display); font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; background: var(--chip); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+
+.tabs { display: flex; gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; width: 100%; }
+.tabs button { border: 0; background: transparent; color: var(--muted); font: 700 .9rem var(--body); padding: 8px 16px; border-radius: 9px; cursor: pointer; flex: 1; }
+.tabs { position: relative; --i: 0; }
+.tabs button { position: relative; z-index: 1; transition: color .2s; }
+.tabs button[aria-selected="true"] { color: var(--fg); }
+.tabs .ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3); border-radius: 9px;
+  background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+  transform: translateX(calc(var(--i) * (100% + 4px))); transition: transform .28s cubic-bezier(.3, .7, .2, 1); }
+.tabs .n { font-weight: 600; opacity: .7; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filters input[type=search], .filters select {
+  font: 600 .9rem var(--body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0;
+}
+.filters input[type=search] { flex: 0 1 300px; width: 300px; }
+table { table-layout: fixed; }
+col.c-pic { width: 76px; } col.c-item { width: 26%; } col.c-bait { width: 15%; } col.c-time { width: 16%; } col.c-done { width: 76px; }
+td { overflow-wrap: anywhere; }
+.filters .clear.off { visibility: hidden; }
+.dd-group { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.dd-group .dd { width: 175px; }
+.dd-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 700 .82rem var(--body);
+  padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.clear { border: 0; background: none; color: var(--accent); font: 700 .85rem var(--body); cursor: pointer; padding: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.table-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th { text-align: left; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  padding: 12px 14px; border-bottom: 1px solid var(--line); font-weight: 700; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: .9rem; }
+tr:last-child td { border-bottom: 0; }
+tr.group td { background: var(--chip); font-family: var(--display); font-size: .9rem; padding: 6px 14px; color: var(--fg); text-transform: uppercase; letter-spacing: .08em; }
+tr.group .gc { text-transform: none; letter-spacing: 0; }
+tbody tr[data-id] { cursor: pointer; }
+tbody tr[data-id] td { transition: background .12s; }
+tbody tr[data-id]:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+
+/* custom dropdown */
+.dd { position: relative; }
+.dd-btn { display: inline-flex; align-items: center; gap: 10px; justify-content: space-between; width: 100%;
+  font: 600 .9rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+form.grid .dd-btn { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+.dd-btn:hover, .dd-btn[aria-expanded="true"] { border-color: var(--accent); }
+.dd-btn svg { width: 12px; height: 12px; color: var(--muted); flex: none; transition: transform .15s; }
+.dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dd-menu { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 100%; max-height: 280px; overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.dd-menu li { padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .9rem; white-space: nowrap; outline: none; }
+.dd-menu li:hover, .dd-menu li:focus { background: var(--chip); }
+.dd-menu li[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+
+/* picture viewer */
+.lb { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(8 12 10 / .6); padding: 24px; backdrop-filter: blur(3px); }
+.lb-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 28px 22px; width: min(380px, 100%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+.lb-card img { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
+.lb-card .ph { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; font-size: 2.5rem; }
+.lb-card:focus { outline: none; }
+.lb-x { transition: background .15s, color .15s, box-shadow .15s; }
+.lb-x:hover { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.lb-name { font-family: var(--display); font-size: 1.5rem; margin-top: 8px; line-height: 1.15; }
+.lb-meta { color: var(--muted); font-size: .85rem; }
+.lb-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--chip); color: var(--fg); font-size: 1.2rem; cursor: pointer; }
+tr.group .gc { color: var(--muted); font-family: var(--body); font-size: .8rem; margin-left: 6px; }
+.name { font-weight: 700; font-size: .98rem; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-top: 3px;
+  background: var(--other-bg); color: var(--other); }
+.tag.fish { background: var(--fish-bg); color: var(--fish); }
+.tag.bug { background: var(--bug-bg); color: var(--bug); }
+.tag.food { background: var(--food-bg); color: var(--food); }
+.tag.crop { background: var(--crop-bg); color: var(--crop); }
+.bundle-name { font-size: .72rem; color: var(--muted); margin-left: 6px; }
+.dim { color: var(--muted); }
+tr.done .name { text-decoration: line-through; color: var(--muted); }
+.check { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--muted); background: transparent; cursor: pointer;
+  display: grid; place-items: center; color: transparent; transition: background .15s, border-color .15s; }
+.check:hover { border-color: var(--accent); }
+.check[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.check svg { width: 16px; height: 16px; }
+td.c { text-align: center; width: 60px; }
+.del { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 4px 8px; border-radius: 6px; opacity: .5; }
+.del:hover { opacity: 1; color: var(--food); }
+.del.confirm { opacity: 1; color: var(--food); font: 700 .75rem var(--body); }
+
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+.status { font-size: .85rem; color: var(--muted); }
+
+td.pic, th.pic { width: 72px; padding-right: 0; }
+td.pic img { display: block; width: 48px; height: 48px; object-fit: contain; border-radius: 10px; background: var(--chip); padding: 3px; }
+.ph { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; border: 2px dashed var(--line); color: var(--muted); font-weight: 700; }
+tr.done td.pic img { opacity: .45; }
+.tabs-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.add { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+form.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.tag.misc { background: var(--chip); color: var(--muted); }
+.qty { font-size: .8rem; font-weight: 700; color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
+form.grid label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+form.grid input, form.grid select { font: 600 .9rem var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+form.grid .actions { display: flex; align-items: end; gap: 10px; }
+.btn { background: var(--accent); color: var(--surface); border: 0; border-radius: 10px; font: 700 .9rem var(--body); padding: 10px 18px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+<aside class="side">
+  <div class="brand">Palia Tracker</div>
+  <nav class="nav" aria-label="Pages">
+    <div class="nav-label">Bundles</div>
+    <a href="#kilima-bundles" class="nav-item" aria-current="page">Kilima Bundles</a>
+  </nav>
+</aside>
+<main class="main">
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <h1 id="h1">Kilima Bundles</h1>
+      <span class="count" id="count">–/–</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+
+  <div class="tabs-row">
+    <div class="tabs" role="tablist">
+      <span class="ind" aria-hidden="true"></span>
+      <button role="tab" id="tab-open" data-tab="open" aria-selected="true">To Find<span class="n" id="n-open"></span></button>
+      <button role="tab" id="tab-done" data-tab="done" aria-selected="false">Collected<span class="n" id="n-done"></span></button>
+      <button role="tab" id="tab-all" data-tab="all" aria-selected="false">All<span class="n" id="n-all"></span></button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search Item, Location, Bait…" aria-label="Search">
+    <button class="clear off" id="clear">Clear Filters</button>
+    <div class="dd-group">
+      <select id="f-region" aria-label="Location">
+        <option value="">Any Location</option>
+        <option>Kilima</option><option>Bahari</option><option>Home Plot</option>
+      </select>
+      <select id="f-time" aria-label="Time of day">
+        <option value="">Any Time</option>
+        <option>Morning</option><option>Day</option><option>Evening</option><option>Night</option>
+      </select>
+      <select id="f-bait" aria-label="Bait"></select>
+      <select id="f-bundle" aria-label="Bundle"><option value="">All Bundles</option></select>
+    </div>
+  </div>
+  <div class="chips" id="type-chips" aria-label="Item type"></div>
+
+  <div class="table-box">
+    <table>
+      <colgroup><col class="c-pic"><col class="c-item"><col class="c-loc"><col class="c-bait"><col class="c-time"><col class="c-done"></colgroup>
+      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Location</th><th>Bait</th><th>Time</th><th class="c">Done</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6" class="empty" id="loading">Loading your bundle list…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+</main>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-name">
+  <div class="lb-card" id="lb-card" tabindex="-1">
+    <button class="lb-x" id="lb-x" aria-label="Close">×</button>
+    <div id="lb-pic"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-meta" id="lb-meta"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const REGION_ORDER = { Kilima: 0, Bahari: 1, "Home Plot": 2 };
+  // Official inventory icons (from palia.wiki.gg), published beside the page as icons/<item id>.png
+  const ICONS = new Set(["apple","blue-marlin","chapaa-masala","dawnray","emberseeker-medallion","enchanted-pupfish","firebreathing-dragonfly",
+    "flametongue-ray","giant-kilima-stingray","golden-glory-bee","gossamer-veil-moth","hypnotic-moray","jewelwing-dragonfly","long-nosed-unicorn-fish",
+    "muujin-bahari","palium-bar","phoenixfire-relleno","rainbow-tipped-butterfly","rootseeker-medallion","shepps-pie","spitfire-cicada",
+    "stonefish","stormray","stormseeker-medallion","thundering-eel","trout-dinner","vampire-crab","void-ray"]);
+  // Load every icon up front so pictures are ready before you scroll to them or switch filters
+  const preloaded = [...ICONS].map((id) => { const im = new Image(); im.src = "icons/" + id + ".png"; im.decode?.().catch(() => {}); return im; });
+  const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
+  const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", confirmDel: null };
+  const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
+  let db = null, col = null;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const typeClass = (t) => { t = (t || "").toLowerCase(); return t === "other" ? "misc" : t.includes("crop") ? "crop" : t.includes("fish") ? "fish" : t.includes("bug") ? "bug" : (t.includes("food") || t.includes("recipe")) ? "food" : ""; };
+  const needsBait = (b) => !NO_BAIT.includes((b || "").trim().toLowerCase());
+  // Every empty / "not needed" / "not specified" value shows as the same dash
+  const cell = (v) => needsBait(v) ? esc(v) : '<span class="dim">—</span>';
+  const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+  function sorted(list) {
+    return list.slice().sort((a, b) => {
+      const ra = REGION_ORDER[a.region] ?? 9, rb = REGION_ORDER[b.region] ?? 9;
+      if (ra !== rb) return ra - rb;
+      return (a.order ?? 999) - (b.order ?? 999) || String(a.location).localeCompare(b.location) || String(a.name).localeCompare(b.name);
+    });
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    return inBundle().filter((it) => {
+      if (state.tab === "open" && it.done) return false;
+      if (state.tab === "done" && !it.done) return false;
+      if (state.type && it.type !== state.type) return false;
+      if (state.region && (it.region || "") !== state.region) return false;
+      if (state.time && !(it.time || "").toLowerCase().includes(state.time.toLowerCase())) return false;
+      if (state.bait === "__yes" && !needsBait(it.bait)) return false;
+      if (state.bait === "__no" && needsBait(it.bait)) return false;
+      if (state.bait && !state.bait.startsWith("__") && it.bait !== state.bait) return false;
+      if (q && ![it.name, it.type, it.location, it.bait, it.time, it.region].join(" ").toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function renderControls() {
+    const bundles = [...new Set(state.items.map((i) => i.bundle).filter(Boolean))].sort();
+    if (state.bundle && !bundles.includes(state.bundle)) state.bundle = "";
+    $("f-bundle").innerHTML = '<option value="">All Bundles</option>' + bundles.map((b) => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join("");
+    $("f-bundle").value = state.bundle; ddBundle.sync();
+    const types = [...new Set(state.items.map((i) => i.type).filter(Boolean))].sort();
+    $("type-chips").innerHTML = ['<button class="chip" data-type="" aria-pressed="' + (!state.type) + '">All Types</button>']
+      .concat(types.map((t) => '<button class="chip" data-type="' + esc(t) + '" aria-pressed="' + (state.type === t) + '">' + esc(t) + '</button>')).join("");
+    const baits = [...new Set(state.items.map((i) => i.bait).filter(needsBait))].sort();
+    const sel = $("f-bait");
+    sel.innerHTML = '<option value="">Any Bait</option><option value="__yes">Needs Bait</option><option value="__no">No Bait Needed</option>' +
+      baits.map((b) => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join("");
+    sel.value = state.bait; ddBait.sync();
+  }
+
+  function render() {
+    const scope = inBundle();
+    const total = scope.length, done = scope.filter((i) => i.done).length;
+    $("count").textContent = done + "/" + total;
+    $("bar").style.width = total ? (done / total * 100) + "%" : "0";
+    $("n-open").textContent = total - done; $("n-done").textContent = done; $("n-all").textContent = total;
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
+    document.querySelector(".tabs").style.setProperty("--i", Math.max(0, ["open", "done", "all"].indexOf(state.tab)));
+    $("clear").classList.toggle("off", !(state.q || state.type || state.region || state.time || state.bait || state.bundle));
+
+    const list = sorted(filtered());
+    if (!list.length) {
+      const msg = !total ? "No items yet. Add your first one below." :
+        state.tab === "open" && !(state.q || state.type || state.region || state.time || state.bait) ? "Everything collected. Bundle complete!" :
+        state.tab === "done" && !done ? "Nothing collected yet. Tick an item when you find it in game." :
+        "No items match these filters.";
+      $("rows").innerHTML = '<tr><td colspan="6" class="empty">' + msg + '</td></tr>';
+      return;
+    }
+    let html = "", region = null;
+    const counts = {};
+    list.forEach((i) => { const r = i.region || ""; counts[r] = (counts[r] || 0) + 1; });
+    for (const it of list) {
+      const r = it.region || "";
+      if (r !== region) {
+        region = r;
+        html += '<tr class="group"><td colspan="6">' + esc(r || "Location Not Specified") + '<span class="gc">' + counts[r] + '</span></td></tr>';
+      }
+      const c = state.confirmDel === it.id;
+      html += '<tr class="' + (it.done ? "done" : "") + '" data-id="' + esc(it.id) + '">' +
+        '<td class="pic">' + (ICONS.has(it.id) ? '<img src="icons/' + esc(it.id) + '.png" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
+        '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + esc(it.type) + '</span>' + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
+        '<td>' + cell(it.location) + '</td>' +
+        '<td>' + cell(it.bait) + '</td>' +
+        '<td>' + cell(it.time) + '</td>' +
+        '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
+        '</tr>';
+    }
+    $("rows").innerHTML = html;
+  }
+
+  // events
+  document.querySelector(".tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    state.tab = b.dataset.tab; try { localStorage.setItem("tab", state.tab); } catch (_) {}
+    render();
+  });
+  $("f-bundle").addEventListener("change", (e) => {
+    state.bundle = e.target.value; try { localStorage.setItem("bundle", state.bundle); } catch (_) {}
+    renderControls(); render();
+  });
+  $("type-chips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-type]"); if (!b) return;
+    state.type = b.dataset.type; renderControls(); render();
+  });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("f-region").addEventListener("change", (e) => { state.region = e.target.value; render(); });
+  $("f-time").addEventListener("change", (e) => { state.time = e.target.value; render(); });
+  $("f-bait").addEventListener("change", (e) => { state.bait = e.target.value; render(); });
+  $("clear").addEventListener("click", () => {
+    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", bundle: "" }); try { localStorage.setItem("bundle", ""); } catch (_) {}
+    $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; ddTime.sync(); ddLoc.sync(); renderControls(); render();
+  });
+  $("rows").addEventListener("click", async (e) => {
+    const t = e.target.closest("[data-toggle]");
+    if (t && col) {
+      const it = state.items.find((i) => i.id === t.dataset.toggle); if (!it) return;
+      it.done = !it.done; render();
+      try { await col.doc(it.id).update({ done: it.done }); }
+      catch (err) { it.done = !it.done; render(); $("status").textContent = "Couldn't save that change. Try again."; }
+      return;
+    }
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) openViewer(tr.dataset.id);
+  });
+
+  // picture viewer
+  let lastFocus = null;
+  function openViewer(id) {
+    const it = state.items.find((i) => i.id === id); if (!it) return;
+    lastFocus = document.activeElement;
+    $("lb-pic").innerHTML = ICONS.has(it.id) ? '<img src="icons/' + esc(it.id) + '.png" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
+    $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
+    $("lb-meta").textContent = [it.type, it.bundle].filter(Boolean).join(" · ") + (ICONS.has(it.id) ? "" : " · No picture yet");
+    $("lb").hidden = false; $("lb-card").focus({ preventScroll: true });
+  }
+  function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
+  $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.closest("#lb-x")) closeViewer(); });
+
+  // styled dropdowns (the real <select> stays as the source of truth)
+  const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
+  const dropdowns = [];
+  function enhance(sel) {
+    const wrap = document.createElement("div"); wrap.className = "dd";
+    sel.before(wrap); wrap.appendChild(sel); sel.hidden = true; sel.tabIndex = -1;
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "dd-btn"; btn.id = sel.id + "-btn";
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    if (sel.getAttribute("aria-label")) btn.setAttribute("aria-label", sel.getAttribute("aria-label"));
+    const menu = document.createElement("ul"); menu.className = "dd-menu"; menu.setAttribute("role", "listbox"); menu.hidden = true;
+    wrap.append(btn, menu);
+    const sync = () => {
+      const cur = sel.options[sel.selectedIndex];
+      btn.innerHTML = "<span></span>" + CHEV; btn.firstChild.textContent = cur ? cur.text : ""; btn.title = cur ? cur.text : "";
+      menu.innerHTML = "";
+      [...sel.options].forEach((o) => {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option"); li.tabIndex = -1; li.dataset.value = o.value; li.textContent = o.text;
+        li.setAttribute("aria-selected", o.selected); menu.append(li);
+      });
+    };
+    const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    const open = () => {
+      dropdowns.forEach((d) => d.close()); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+      (menu.querySelector('[aria-selected="true"]') || menu.firstElementChild)?.focus();
+    };
+    const pick = (li) => { sel.value = li.dataset.value; sel.dispatchEvent(new Event("change")); sync(); close(); btn.focus(); };
+    btn.addEventListener("click", () => (menu.hidden ? open() : close()));
+    btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(); } });
+    menu.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) pick(li); });
+    menu.addEventListener("keydown", (e) => {
+      const li = document.activeElement.closest?.("li");
+      if (e.key === "ArrowDown") { e.preventDefault(); (li?.nextElementSibling || menu.firstElementChild).focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); (li?.previousElementSibling || menu.lastElementChild).focus(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (li) pick(li); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(); if (e.key === "Escape") btn.focus(); }
+    });
+    const d = { wrap, sync, close }; dropdowns.push(d); sync(); return d;
+  }
+  const ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait"));
+  document.addEventListener("click", (e) => dropdowns.forEach((d) => { if (!d.wrap.contains(e.target)) d.close(); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("lb").hidden) closeViewer(); });
+
+  try { const t = localStorage.getItem("tab"); if (t) state.tab = t; state.bundle = localStorage.getItem("bundle") || ""; } catch (_) {}
+  render();
+
+  (async () => {
+    db = await window.claude?.use?.("db");
+    if (!db) { $("loading").textContent = "Open this page signed in to claude.ai to load and save your list."; return; }
+    col = db.collection("items");
+    const timer = setTimeout(() => { $("status").textContent = "Still waiting for your saved list…"; }, 10000);
+    col.onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); $("status").textContent = ""; }
+      state.items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderControls(); render();
+    }, (err) => { clearTimeout(timer); $("status").textContent = "Couldn't load the list (" + err.code + ")."; });
+  })();
+})();
+</script>
