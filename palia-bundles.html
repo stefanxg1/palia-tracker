@@ -40,7 +40,8 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag { flex: none; }
 .art-mode .filter-btn, .art-mode #filters, .art-mode #type-chips, .art-mode #clear { display: none !important; }
-td.rew-cell { font-weight: 700; }
+.grp { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.grp .rew { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 700; font-size: .85rem; }
 .rew { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 8px; background: var(--chip); cursor: default; }
 .rew img { width: 24px; height: 24px; object-fit: contain; }
 #lb-card.single { width: min(480px, 100%); }
@@ -865,17 +866,23 @@ Example reply:
         state.tab === "open" && !filtering ? emptyState("done", "Everything collected. Bundle complete!", true) :
         state.tab === "done" && !done ? emptyState("clock", "Nothing collected yet. Tick an item when you find it in game.") :
         emptyState("search", "No items match these filters.");
-      $("rows").innerHTML = '<tr><td colspan="' + (artMode() ? 5 : 7) + '" class="empty">' + es + '</td></tr>';
+      $("rows").innerHTML = '<tr><td colspan="' + (artMode() ? 4 : 7) + '" class="empty">' + es + '</td></tr>';
       return;
     }
     let html = "", region = null;
     const counts = {};
-    list.forEach((i) => { const r = i.region || ""; counts[r] = (counts[r] || 0) + 1; });
+    // artifact pages group by set (reward for finishing the set in the header); the bundle table groups by area
+    const art = artMode(), keyOf = (i) => art ? (i.bundle || "") : (i.region || "");
+    list.forEach((i) => { const r = keyOf(i); counts[r] = (counts[r] || 0) + 1; });
+    const sets = {};
+    if (art) pageItems().forEach((i) => { const s = (sets[i.bundle] ||= { done: 0, total: 0, reward: i.reward }); s.total++; if (i.done) s.done++; });
     for (const it of list) {
-      const r = it.region || "";
+      const r = keyOf(it);
       if (r !== region) {
         region = r;
-        html += '<tr class="group"><td colspan="' + (artMode() ? 5 : 7) + '">' + esc(r || "Location Not Specified") + '<span class="gc">' + counts[r] + '</span></td></tr>';
+        html += art
+          ? '<tr class="group"><td colspan="4"><div class="grp"><span>' + esc(r) + '<span class="gc">' + sets[r].done + '/' + sets[r].total + '</span></span>' + rewardCell(sets[r].reward) + '</div></td></tr>'
+          : '<tr class="group"><td colspan="7">' + esc(r || "Location Not Specified") + '<span class="gc">' + counts[r] + '</span></td></tr>';
       }
       const c = state.confirmDel === it.id;
       html += '<tr class="' + (it.done ? "done" : "") + '" data-id="' + esc(it.id) + '">' +
@@ -883,7 +890,7 @@ Example reply:
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + '</td>' +
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
         (artMode() ? '' : '<td>' + locCell(it) + '</td>') +
-        (artMode() ? '<td class="rew-cell">' + rewardCell(it.reward) + '</td>' :
+        (artMode() ? '' :
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>') +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
@@ -949,9 +956,9 @@ Example reply:
       const art = page !== "kilima-bundles";
       $("page-kilima-bundles").classList.toggle("art-mode", art);
       // artifact pages: Item, Rarity and Reward share the width equally
-      $("cols").innerHTML = art ? '<col class="c-pic"><col><col><col><col class="c-done">'
+      $("cols").innerHTML = art ? '<col class="c-pic"><col><col><col class="c-done">'
         : '<col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc"><col class="c-time"><col class="c-bait"><col class="c-done">';
-      $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th>' + (art ? '<th>Rewards</th>' : '<th>Location</th><th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
+      $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th>' + (art ? '' : '<th>Location</th><th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
       if (state.page !== page) {
         // switching between the two tables: start with clean filters
         state.page = page;
