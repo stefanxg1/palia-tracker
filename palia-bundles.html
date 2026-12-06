@@ -497,7 +497,7 @@ Example reply:
 
 <script>
 (function () {
-  const REGION_ORDER = { Kilima: 0, Bahari: 1, "Home Plot": 2 };
+  const REGION_ORDER = { "Home Plot": 0, Kilima: 1, Bahari: 2 };
   // Official inventory icons (palia.wiki.gg) live beside the page as icons/<slug of item name>.png; icons/index.json lists them.
   // An item can point at a different file with an "icon" field.
   const slug = (n) => String(n || "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

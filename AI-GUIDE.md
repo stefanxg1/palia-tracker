@@ -93,7 +93,7 @@ If an item shows a dashed **?** box, either:
 
 ## 5. Rules the app follows (for reference)
 
-- Rows are grouped by region, in the order **Kilima**, **Bahari**, then **Home Plot**.
+- Rows are grouped by region, in the order **Home Plot**, **Kilima**, then **Bahari**.
 - Empty values show as a single dash (—).
 - The filters are search, Location, Time, Bait, Bundle and item type, plus To Find, Collected and All.
 - The Dashboard ranks items by how easy they are to get: rarity first, then extra effort for bait, a time window, cooking, crafting and multi-part items. That's why `rarity` is worth filling in.
