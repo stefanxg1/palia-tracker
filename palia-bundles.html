@@ -301,6 +301,7 @@ tr.group .gc { color: var(--muted); font-family: var(--body); font-size: .8rem; 
 .tag.food { background: var(--food-bg); color: var(--food); }
 .tag.crop { background: var(--crop-bg); color: var(--crop); }
 .tag.medal { background: var(--medal-bg); color: var(--medal); }
+.tag.art { background: #16302f; color: #7fd3c8; }
 .bundle-name { font-size: .72rem; color: var(--muted); margin-left: 6px; }
 .dim { color: var(--muted); }
 tr.done .name { text-decoration: line-through; color: var(--muted); }
@@ -344,6 +345,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="nav-label nav-group">Bundles</div>
     <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.2 10 3.5l6.8 5.7"/><path d="M5 8v8.5h3.8v-4.6h2.4v4.6H15V8"/></svg><span class="nav-txt">Kilima Bundles</span></a>
     <a href="#winters-wonder" class="nav-item" data-page="winters-wonder"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6M3.2 8.6l2.5-.4-.9-2.4M16.8 11.4l-2.5.4.9 2.4M3.2 11.4l2.5.4-.9 2.4M16.8 8.6l-2.5-.4.9-2.4"/></svg><span class="nav-txt">Winter's Wonder</span><span class="nav-tag">Soon</span></a>
+    <div class="nav-label nav-group">Collections</div>
+    <a href="#artifacts" class="nav-item" data-page="artifacts"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3h5M8.2 3v2.2C5.6 6.3 4.5 8.6 4.5 11c0 3.2 2.4 6 5.5 6s5.5-2.8 5.5-6c0-2.4-1.1-4.7-3.7-5.8V3"/><path d="M5 10.5h10"/></svg><span class="nav-txt">Artifacts</span></a>
   </nav>
   <button class="nav-item nav-btn" id="imp-open" type="button"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M6.2 8.8 10 12.6l3.8-3.8"/><path d="M3.5 12.5v2.7a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-2.7"/></svg><span class="nav-txt">Import Items</span></button>
 </aside>
@@ -420,7 +423,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="dd-group">
       <select id="f-region" aria-label="Location">
         <option value="">Any Location</option>
-        <option>Kilima</option><option>Bahari</option><option>Home Plot</option>
+        <option>Kilima</option><option>Bahari</option><option>Home Plot</option><option>Elderwood</option><option>Royal Highlands</option>
       </select>
       <select id="f-time" aria-label="Time of day">
         <option value="">Any Time</option>
@@ -568,7 +571,7 @@ Example reply:
 
 <script>
 (function () {
-  const REGION_ORDER = { "Home Plot": 0, Kilima: 1, Bahari: 2 };
+  const REGION_ORDER = { "Home Plot": 0, Kilima: 1, Bahari: 2, Elderwood: 3, "Royal Highlands": 4 };
   // Official inventory icons (palia.wiki.gg) live beside the page as icons/<slug of item name>.png; icons/index.json lists them.
   // An item can point at a different file with an "icon" field.
   const slug = (n) => String(n || "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -655,12 +658,23 @@ Example reply:
   };
   const emptyState = (icon, text, good) => '<div class="es"><span class="es-ic' + (good ? " good" : "") + '"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ES_ICONS[icon] + '</svg></span><span>' + esc(text) + '</span></div>';
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
-  const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", rarity: "", confirmDel: null };
-  const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
+  const state = { items: [], tab: "open", page: location.hash === "#artifacts" ? "artifacts" : "kilima-bundles", bundle: "", q: "", type: "", region: "", time: "", bait: "", rarity: "", confirmDel: null };
+  // the table page shows either the bundle items or the artifacts (items with page: "artifacts")
+  // artifacts are stored short (name, set, region, reward); fill in where and how to get them
+  function withDefaults(it) {
+    if (it.page !== "artifacts") return it;
+    const r = it.region || "Elderwood", kind = r === "Royal Highlands" ? "highlands" : "elderwood";
+    const bags = "Artifact Mystery Bags" + (r === "Royal Highlands" ? " or Royal Mystery Bags" : "");
+    return { type: "Artifact", rarity: "Rare", bait: "", time: "", location: r + " \u2013 Rummage Piles", spot: { kind, text: r + " \u2013 Rummage Piles" },
+      details: "Found at random in Rummage Piles around " + r + ". Also from " + bags + ", or by trading with other players at the Artifact Trading Kiosk. Turn in at the " + r + " Central Stables" + (it.collection ? " (" + it.collection + ")" : "") + (it.reward ? "; the full " + it.bundle + " set rewards " + it.reward + "." : "."),
+      ...it };
+  }
+  const pageItems = () => state.items.filter((i) => (state.page === "artifacts") === (i.page === "artifacts"));
+  const inBundle = () => pageItems().filter((i) => !state.bundle || i.bundle === state.bundle);
   let db = null, col = null;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const typeClass = (t) => { t = (t || "").toLowerCase(); return t === "other" ? "misc" : t === "medallion" ? "medal" : t.includes("crop") ? "crop" : t.includes("fish") ? "fish" : t.includes("bug") ? "bug" : (t.includes("food") || t.includes("recipe")) ? "food" : ""; };
+  const typeClass = (t) => { t = (t || "").toLowerCase(); return t === "other" ? "misc" : t === "medallion" ? "medal" : t === "artifact" ? "art" : t.includes("crop") ? "crop" : t.includes("fish") ? "fish" : t.includes("bug") ? "bug" : (t.includes("food") || t.includes("recipe")) ? "food" : ""; };
   const needsBait = (b) => !NO_BAIT.includes((b || "").trim().toLowerCase());
   // Every empty / "not needed" / "not specified" value shows as the same dash
   const cell = (v) => needsBait(v) ? esc(v) : '<span class="dim">—</span>';
@@ -692,14 +706,14 @@ Example reply:
   }
 
   function renderControls() {
-    const bundles = [...new Set(state.items.map((i) => i.bundle).filter(Boolean))].sort();
+    const bundles = [...new Set(pageItems().map((i) => i.bundle).filter(Boolean))].sort();
     if (state.bundle && !bundles.includes(state.bundle)) state.bundle = "";
     $("f-bundle").innerHTML = '<option value="">All Bundles</option>' + bundles.map((b) => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join("");
     $("f-bundle").value = state.bundle; ddBundle.sync();
-    const types = [...new Set(state.items.map((i) => i.type).filter(Boolean))].sort();
+    const types = [...new Set(pageItems().map((i) => i.type).filter(Boolean))].sort();
     $("type-chips").innerHTML = ['<button class="chip" data-type="" aria-pressed="' + (!state.type) + '">All Types</button>']
       .concat(types.map((t) => '<button class="chip" data-type="' + esc(t) + '" aria-pressed="' + (state.type === t) + '">' + typeIcon(t) + esc(t) + '</button>')).join("");
-    const baits = [...new Set(state.items.map((i) => i.bait).filter(needsBait))].sort();
+    const baits = [...new Set(pageItems().map((i) => i.bait).filter(needsBait))].sort();
     const sel = $("f-bait");
     sel.innerHTML = '<option value="">Any Bait</option><option value="__yes">Needs Bait</option><option value="__no">No Bait Needed</option>' +
       baits.map((b) => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join("");
@@ -739,7 +753,7 @@ Example reply:
       '<span class="hbar-track"><span class="hbar-fill" style="width:' + (opts.width ?? pct) + '%"></span></span></' + tag + '>';
   }
   function renderDash() {
-    const all = state.items, total = all.length, done = all.filter((i) => i.done).length, left = all.filter((i) => !i.done);
+    const all = state.items.filter((i) => i.page !== "artifacts"), total = all.length, done = all.filter((i) => i.done).length, left = all.filter((i) => !i.done);
     $("k-done").textContent = done; $("k-total").textContent = total;
     $("k-bar").style.width = total ? (done / total * 100) + "%" : "0";
     $("k-bar").parentElement.title = total ? Math.round(done / total * 100) + "% of all bundle items collected" : "";
@@ -887,10 +901,21 @@ Example reply:
   });
 
   // pages: the sidebar switches between them via the address hash
-  const PAGES = ["dashboard", "kilima-bundles", "winters-wonder"];
+  const PAGES = ["dashboard", "kilima-bundles", "winters-wonder", "artifacts"];
   function route() {
     const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
-    document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + page; });
+    const view = page === "artifacts" ? "kilima-bundles" : page;
+    document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + view; });
+    if (view === "kilima-bundles") {
+      $("h1").textContent = page === "artifacts" ? "Artifacts" : "Kilima Bundles";
+      if (state.page !== page) {
+        // switching between the two tables: start with clean filters
+        state.page = page;
+        Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" });
+        $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; $("f-rarity").value = "";
+        ddTime.sync(); ddLoc.sync(); ddRar.sync(); renderControls(); render();
+      }
+    }
     document.querySelectorAll(".nav-item[data-page]").forEach((a) => { if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     $("imp-open").hidden = page === "winters-wonder";
   }
@@ -909,6 +934,7 @@ Example reply:
   // open the table with a fresh set of filters
   function goToTable(f) {
     Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" }, f);
+    state.page = "kilima-bundles";
     state.tab = f.tab || "open";
     $("q").value = state.q; $("f-time").value = state.time; $("f-region").value = state.region; $("f-rarity").value = state.rarity; ddTime.sync(); ddLoc.sync(); ddRar.sync();
     setFilters(!!(state.region || state.time || state.bait || state.rarity || state.bundle));
@@ -977,7 +1003,7 @@ Example reply:
     $("lb-map-note").textContent = note;
     $("lb-map-links").innerHTML = links;
   }
-  const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot" };
+  const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot", Elderwood: "Elderwood", "Royal Highlands": "Royal Highlands" };
   let MAPLINKS = {};
   fetch("maplinks.json").then((r) => r.json()).then((d) => { MAPLINKS = d; }).catch(() => {});
   function openViewer(id) {
@@ -1121,7 +1147,7 @@ Example reply:
     const timer = setTimeout(() => { $("status").textContent = "Still waiting for your saved list…"; }, 10000);
     col.onSnapshot((snap) => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); $("status").textContent = ""; }
-      state.items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      state.items = snap.docs.map((d) => withDefaults({ id: d.id, ...d.data() }));
       preload(); renderControls(); render();
     }, (err) => { clearTimeout(timer); $("status").textContent = "Couldn't load the list (" + err.code + ")."; });
   })();
