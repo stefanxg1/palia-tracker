@@ -40,7 +40,9 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag { flex: none; }
 .art-mode .filter-btn, .art-mode #filters, .art-mode #type-chips, .art-mode #clear { display: none !important; }
-td.rew-cell { font-weight: 600; }
+td.rew-cell { font-weight: 700; }
+.rew { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 8px; background: var(--chip); cursor: default; }
+.rew img { width: 24px; height: 24px; object-fit: contain; }
 #lb-card.single { width: min(480px, 100%); }
 #lb-card.single .lb-cols { grid-template-columns: minmax(0, 1fr); }
 .nav-parent { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
@@ -686,6 +688,13 @@ Example reply:
       details: "Found at random in Rummage Piles around " + r + ". Also from " + bags + ", or by trading with other players at the Artifact Trading Kiosk. Turn in at the " + r + " Central Stables" + (it.collection ? " (" + it.collection + ")" : "") + (it.reward ? "; the full " + it.bundle + " set rewards " + it.reward + "." : "."),
       ...it };
   }
+  // set reward like "3 Elouisa's Fun Bucks": its icon and the number, full name on hover
+  function rewardCell(r) {
+    const m = String(r || "").match(/^(\d+)\s+(.+)$/);
+    if (!m) return '<span class="dim">—</span>';
+    const k = slug(m[2]);
+    return '<span class="rew" data-tip="' + esc(m[1] + " " + m[2]) + '">' + (ICONS.has(k) ? '<img src="icons/' + k + '.png" alt="" width="24" height="24" decoding="sync">' : esc(m[2])) + '<span>' + esc(m[1]) + '</span></span>';
+  }
   const artMode = () => state.page === "elderwood-artifacts" || state.page === "highlands-artifacts";
   const pageItems = () => state.items.filter((i) => state.page === "elderwood-artifacts" ? i.page === "artifacts" && i.region === "Elderwood"
     : state.page === "highlands-artifacts" ? i.page === "artifacts" && i.region === "Royal Highlands" : i.page !== "artifacts");
@@ -874,7 +883,7 @@ Example reply:
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + '</td>' +
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
         (artMode() ? '' : '<td>' + locCell(it) + '</td>') +
-        (artMode() ? '<td class="rew-cell">' + (it.reward ? esc(it.reward) : '<span class="dim">—</span>') + '</td>' :
+        (artMode() ? '<td class="rew-cell">' + rewardCell(it.reward) + '</td>' :
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>') +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
@@ -942,7 +951,7 @@ Example reply:
       // artifact pages: Item, Rarity and Reward share the width equally
       $("cols").innerHTML = art ? '<col class="c-pic"><col><col><col><col class="c-done">'
         : '<col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc"><col class="c-time"><col class="c-bait"><col class="c-done">';
-      $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th>' + (art ? '<th>Reward for the Set</th>' : '<th>Location</th><th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
+      $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th>' + (art ? '<th>Rewards</th>' : '<th>Location</th><th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
       if (state.page !== page) {
         // switching between the two tables: start with clean filters
         state.page = page;
