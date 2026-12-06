@@ -184,6 +184,18 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 button.ing { border: 0; color: inherit; font-family: inherit; cursor: pointer; }
 button.ing:hover, button.ing:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
 .ing-list li[data-ing] { cursor: pointer; border-radius: 6px; }
+/* relic ingredient pills: open button + a checkbox for "I have this" */
+.ing-b { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.ing-b:focus-visible { outline: none; }
+span.ing:has(.ing-b:hover, .ing-b:focus-visible) { box-shadow: inset 0 0 0 1px var(--accent); }
+.ing-ck { appearance: none; flex: none; width: 15px; height: 15px; margin: 0 0 0 3px; border: 1.5px solid var(--muted); border-radius: 4px; background: transparent center / 12px no-repeat; cursor: pointer; transition: background-color .12s, border-color .12s; }
+.ing-ck:hover { border-color: var(--crop); }
+.ing-ck:focus-visible { outline: 2px solid var(--crop); outline-offset: 1px; }
+.ing-ck:checked { background-color: var(--crop); border-color: var(--crop); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%23111317' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ing.have { background: var(--crop-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crop) 45%, transparent); }
+.ing.have .ing-q { color: var(--crop); }
+.ing-list li.have .ing-name { text-decoration: line-through; color: var(--muted); }
+.ing-list li.have .ing-q, .ing-list li.have img { opacity: .5; }
 .ing-list li[data-ing]:hover .ing-name, .ing-list li[data-ing]:focus-visible .ing-name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .ing-list li[data-ing]:focus-visible { outline: none; }
 #ing-pic img { display: block; width: 160px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
@@ -317,6 +329,7 @@ form.grid .dd-btn:hover { background: color-mix(in srgb, var(--fg) 7%, var(--bg)
 .dd-menu li:hover, .dd-menu li:focus { background: var(--chip); }
 .dd-menu li[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
 
+[hidden] { display: none !important; }
 /* picture viewer */
 .lb { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(8 12 10 / .6); padding: 24px; backdrop-filter: blur(3px); }
 .lb-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 28px 22px; width: min(440px, 100%);
@@ -602,10 +615,16 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const relicNamed = (n) => state.items.find((i) => i.page === "relics" && i.name === n);
   const ingKnown = (n) => !!(INGS[slug(n)] || relicNamed(n));
   const ingAttrs = (g, owner) => ingKnown(g.name) ? ' data-ing="' + esc(g.name) + '" data-qty="' + esc(g.qty) + '" data-for="' + esc(owner || "") + '"' : "";
-  const ingCompact = (list, owner) => '<span class="ings">' + list.map((g) => { const a = ingAttrs(g, owner), tag = a ? 'button type="button"' : "span";
-    return '<' + tag + ' class="ing"' + a + ' data-tip="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></' + (a ? "button" : "span") + '>'; }).join("") + '</span>';
-  const ingList = (list, owner) => '<ul class="ing-list">' + list.map((g) => { const a = owner === false ? "" : ingAttrs(g, owner);
-    return '<li' + a + (a ? ' tabindex="0" role="button"' : "") + '>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>'; }).join("") + '</ul>';
+  const hasIt = (it, n) => !!it && Array.isArray(it.have) && it.have.includes(n);
+  // with a relic (it), each pill gets a checkbox to tick off what you already have
+  const ingCompact = (list, owner, it) => '<span class="ings">' + list.map((g) => { const a = ingAttrs(g, owner), tag = a ? 'button type="button"' : "span";
+    const face = (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span>', tip = ' data-tip="' + esc(g.qty + "× " + g.name) + '"';
+    if (it) { const on = hasIt(it, g.name);
+      return '<span class="ing' + (on ? " have" : "") + '"><' + (a ? 'button type="button" class="ing-b"' : 'span class="ing-b"') + a + tip + '>' + face + '</' + (a ? "button" : "span") + '>' +
+        '<input type="checkbox" class="ing-ck" data-have="' + esc(g.name) + '" data-item="' + esc(it.id) + '" aria-label="' + esc("Have " + g.name) + '"' + (on ? " checked" : "") + '></span>'; }
+    return '<' + tag + ' class="ing"' + a + tip + '>' + face + '</' + (a ? "button" : "span") + '>'; }).join("") + '</span>';
+  const ingList = (list, owner, it) => '<ul class="ing-list">' + list.map((g) => { const a = owner === false ? "" : ingAttrs(g, owner), on = hasIt(it, g.name);
+    return '<li' + a + (a ? ' tabindex="0" role="button"' : "") + (on ? ' class="have" title="' + esc("You have this") + '"' : "") + '>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>'; }).join("") + '</ul>';
   // Location column: an icon for the kind of place, plus a short label (full details stay in the item card)
   const LOC_SVG = {
     quest: '<path d="M6 3.5h8.5v13H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M7.5 7h4.5M7.5 10h4.5M7.5 13h3"/>',
@@ -885,7 +904,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div>' + (relic ? '' : '<span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>') + '</td>' +
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
         (artMode() ? '' : '<td>' + locCell(it) + '</td>') +
-        (artMode() ? '' : relicMode() ? '<td>' + (hasIng(it) ? ingCompact(it.ingredients, it.name) : '<span class="dim">—</span>') + '</td>' :
+        (artMode() ? '' : relicMode() ? '<td>' + (hasIng(it) ? ingCompact(it.ingredients, it.name, it) : '<span class="dim">—</span>') + '</td>' :
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>') +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
@@ -926,6 +945,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; $("f-rarity").value = ""; ddTime.sync(); ddLoc.sync(); ddRar.sync(); renderControls(); render();
   });
   $("rows").addEventListener("click", async (e) => {
+    if (e.target.closest(".ing-ck")) return; // ticking an ingredient doesn't open the row
     const t = e.target.closest("[data-toggle]");
     if (t) { toggleDone(t.dataset.toggle); return; }
     const tr = e.target.closest("tr[data-id]");
@@ -991,6 +1011,16 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     try { await col.doc(id).update({ done: it.done, doneAt: it.doneAt }); }
     catch (err) { Object.assign(it, prev); render(); $("status").textContent = "Couldn't save that change. Try again."; }
   }
+  // tick a relic ingredient you already have (saved on the relic as a list of names)
+  async function toggleHave(id, name, on) {
+    const it = state.items.find((i) => i.id === id); if (!it || !col) return;
+    const prev = Array.isArray(it.have) ? it.have.slice() : [];
+    it.have = on ? [...new Set([...prev, name])] : prev.filter((n) => n !== name);
+    render(); if (!$("lb").hidden && viewing === id) fillViewer(it);
+    try { await col.doc(id).update({ have: it.have }); }
+    catch (err) { it.have = prev; render(); $("status").textContent = "Couldn't save that change. Try again."; }
+  }
+  $("rows").addEventListener("change", (e) => { const c = e.target.closest(".ing-ck"); if (c) toggleHave(c.dataset.item, c.dataset.have, c.checked); });
   // open the table with a fresh set of filters
   function goToTable(f) {
     Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" }, f);
@@ -1042,7 +1072,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     $("lb-facts").innerHTML =
       '<dt>Location</dt><dd>' + (loc ? esc(loc) : dash) + '</dd>' +
       (needsBait(it.details) ? '<dt>Details</dt><dd>' + esc(it.details) + '</dd>' : '') +
-      (it.page && !hasIng(it) ? '' : hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients, it.name) + '</dd>' :
+      (it.page && !hasIng(it) ? '' : hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients, it.name, it) + '</dd>' :
       '<dt>Bait</dt><dd>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : dash) + '</dd>' +
       '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>');
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
