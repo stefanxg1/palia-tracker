@@ -138,7 +138,7 @@ h1 { font-family: var(--display); font-size: 2rem; margin: 0; line-height: 1.1; 
 .bar { height: 8px; background: var(--chip); border-radius: 99px; overflow: hidden; }
 .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 
-.tabs { display: flex; gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; width: 100%; }
+.tabs { display: flex; gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; width: 420px; max-width: 100%; }
 .tabs button { border: 0; background: transparent; color: var(--muted); font: 700 .9rem var(--body); padding: 8px 16px; border-radius: 9px; cursor: pointer; flex: 1; }
 .tabs { position: relative; --i: 0; }
 .tabs button { position: relative; z-index: 1; transition: color .2s; }
@@ -153,12 +153,23 @@ h1 { font-family: var(--display); font-size: 2rem; margin: 0; line-height: 1.1; 
   font: 600 .9rem var(--body); color: var(--fg); background: var(--surface);
   border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0;
 }
-.filters input[type=search] { flex: 0 1 300px; width: 300px; }
+.toolbar { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.toolbar input[type=search] { font: 600 .9rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 12px; width: 300px; max-width: 100%; min-width: 0; }
+.toolbar input[type=search]:focus { outline: none; border-color: var(--accent); }
+.toolbar .clear.off { display: none; }
+.filter-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); font: 700 .88rem var(--body); cursor: pointer; transition: border-color .12s, background .12s; }
+.filter-btn svg { width: 17px; height: 17px; color: var(--muted); }
+.filter-btn:hover, .filter-btn[aria-expanded="true"] { border-color: var(--accent); }
+.filter-btn[aria-expanded="true"] { background: var(--accent-soft); }
+.filter-btn[aria-expanded="true"] svg { color: var(--accent); }
+.filter-btn .dot { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: #e5484d; border: 2px solid var(--bg); }
 table { table-layout: fixed; }
 col.c-pic { width: 76px; } col.c-item { width: 26%; } col.c-bait { width: 15%; } col.c-time { width: 16%; } col.c-done { width: 76px; }
 td { overflow-wrap: anywhere; }
 .filters .clear.off { visibility: hidden; }
-.dd-group { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.dd-group { display: flex; flex-wrap: wrap; gap: 10px; }
 .dd-group .dd { width: 175px; }
 .dd-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -328,11 +339,17 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       <button role="tab" id="tab-done" data-tab="done" aria-selected="false">Collected<span class="n" id="n-done"></span></button>
       <button role="tab" id="tab-all" data-tab="all" aria-selected="false">All<span class="n" id="n-all"></span></button>
     </div>
+    <div class="toolbar">
+      <button class="clear off" id="clear" type="button">Clear Filters</button>
+      <button class="filter-btn" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters" title="Filters">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h14l-5.4 6.4v4.6l-3.2 1.6v-6.2z"/></svg>
+        <span class="filter-label">Filters</span><span class="dot" id="filter-dot" hidden></span>
+      </button>
+      <input type="search" id="q" placeholder="Search Item, Location, Bait…" aria-label="Search">
+    </div>
   </div>
 
-  <div class="filters">
-    <input type="search" id="q" placeholder="Search Item, Location, Bait…" aria-label="Search">
-    <button class="clear off" id="clear">Clear Filters</button>
+  <div class="filters" id="filters" hidden>
     <div class="dd-group">
       <select id="f-region" aria-label="Location">
         <option value="">Any Location</option>
@@ -343,6 +360,10 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
         <option>Morning</option><option>Day</option><option>Evening</option><option>Night</option>
       </select>
       <select id="f-bait" aria-label="Bait"></select>
+      <select id="f-rarity" aria-label="Rarity">
+        <option value="">Any Rarity</option>
+        <option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option>
+      </select>
       <select id="f-bundle" aria-label="Bundle"><option value="">All Bundles</option></select>
     </div>
   </div>
@@ -493,7 +514,7 @@ Example reply:
   const timeIcons = (t) => { const s = String(t || "").toLowerCase(); const out = ["morning", "day", "evening", "night"].filter((k) => new RegExp("\\b" + k + "\\b").test(s)).map((k) => TIME_SVG[k]); return out.length ? '<span class="tday">' + out.join("") + '</span>' : ""; };
   const withIcon = (icon, text) => '<span class="iv">' + icon + esc(text) + '</span>';
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
-  const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", confirmDel: null };
+  const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", rarity: "", confirmDel: null };
   const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
   let db = null, col = null;
   const $ = (id) => document.getElementById(id);
@@ -519,6 +540,7 @@ Example reply:
       if (state.tab === "done" && !it.done) return false;
       if (state.type && it.type !== state.type) return false;
       if (state.region && (it.region || "") !== state.region) return false;
+      if (state.rarity && (it.rarity || "") !== state.rarity) return false;
       if (state.time && !(it.time || "").toLowerCase().includes(state.time.toLowerCase())) return false;
       if (state.bait === "__yes" && !needsBait(it.bait)) return false;
       if (state.bait === "__no" && needsBait(it.bait)) return false;
@@ -647,12 +669,15 @@ Example reply:
     $("n-open").textContent = total - done; $("n-done").textContent = done; $("n-all").textContent = total;
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
     document.querySelector(".tabs").style.setProperty("--i", Math.max(0, ["open", "done", "all"].indexOf(state.tab)));
-    $("clear").classList.toggle("off", !(state.q || state.type || state.region || state.time || state.bait || state.bundle));
+    const panelActive = !!(state.region || state.time || state.bait || state.rarity || state.bundle);
+    $("filter-dot").hidden = !panelActive;
+    $("filter-toggle").title = panelActive ? "Filters (some are on)" : "Filters";
+    $("clear").classList.toggle("off", !(state.q || state.type || panelActive));
 
     const list = sorted(filtered());
     if (!list.length) {
       const msg = !total ? "No items yet. Add your first one below." :
-        state.tab === "open" && !(state.q || state.type || state.region || state.time || state.bait) ? "Everything collected. Bundle complete!" :
+        state.tab === "open" && !(state.q || state.type || state.region || state.time || state.bait || state.rarity) ? "Everything collected. Bundle complete!" :
         state.tab === "done" && !done ? "Nothing collected yet. Tick an item when you find it in game." :
         "No items match these filters.";
       $("rows").innerHTML = '<tr><td colspan="6" class="empty">' + msg + '</td></tr>';
@@ -697,10 +722,18 @@ Example reply:
   $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("f-region").addEventListener("change", (e) => { state.region = e.target.value; render(); });
   $("f-time").addEventListener("change", (e) => { state.time = e.target.value; render(); });
+  $("f-rarity").addEventListener("change", (e) => { state.rarity = e.target.value; render(); });
+  // the filter button shows or hides the row of dropdowns; remembered per browser
+  function setFilters(open) {
+    $("filters").hidden = !open; $("filter-toggle").setAttribute("aria-expanded", open);
+    try { localStorage.setItem("filtersOpen", open ? "1" : ""); } catch (_) {}
+  }
+  $("filter-toggle").addEventListener("click", () => setFilters($("filters").hidden));
+  try { if (localStorage.getItem("filtersOpen")) setFilters(true); } catch (_) {}
   $("f-bait").addEventListener("change", (e) => { state.bait = e.target.value; render(); });
   $("clear").addEventListener("click", () => {
-    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", bundle: "" }); try { localStorage.setItem("bundle", ""); } catch (_) {}
-    $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; ddTime.sync(); ddLoc.sync(); renderControls(); render();
+    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" }); try { localStorage.setItem("bundle", ""); } catch (_) {}
+    $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; $("f-rarity").value = ""; ddTime.sync(); ddLoc.sync(); ddRar.sync(); renderControls(); render();
   });
   $("rows").addEventListener("click", async (e) => {
     const t = e.target.closest("[data-toggle]");
@@ -731,9 +764,10 @@ Example reply:
   }
   // open the table with a fresh set of filters
   function goToTable(f) {
-    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", bundle: "" }, f);
+    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" }, f);
     state.tab = f.tab || "open";
-    $("q").value = state.q; $("f-time").value = state.time; $("f-region").value = state.region; ddTime.sync(); ddLoc.sync();
+    $("q").value = state.q; $("f-time").value = state.time; $("f-region").value = state.region; $("f-rarity").value = state.rarity; ddTime.sync(); ddLoc.sync(); ddRar.sync();
+    setFilters(!!(state.region || state.time || state.bait || state.rarity || state.bundle));
     try { localStorage.setItem("bundle", state.bundle); localStorage.setItem("tab", state.tab); } catch (_) {}
     renderControls(); render(); location.hash = "kilima-bundles"; window.scrollTo(0, 0);
   }
@@ -870,7 +904,7 @@ Example reply:
     });
     const d = { wrap, sync, close }; dropdowns.push(d); sync(); return d;
   }
-  const ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait"));
+  const ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait")), ddRar = enhance($("f-rarity"));
   document.addEventListener("click", (e) => dropdowns.forEach((d) => { if (!d.wrap.contains(e.target)) d.close(); }));
   document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("lb").hidden) closeViewer(); else if (!$("imp").hidden) closeImport(); });
 
