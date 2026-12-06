@@ -1,0 +1,1018 @@
+{
+ "amber-echo": {
+  "name": "Amber Echo",
+  "type": "Currency",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Amber Crystals",
+  "details": "Found all over the Royal Highlands as large Amber crystals that encase gatherables, bugs, creatures, mining nodes and fishing hotspots. Break a crystal with a Pick, Axe or Bow (Titan's Brew, Royal Arrows or Amber Bombs break it in one hit), then gather, catch or hunt what was inside to get Amber Echo."
+ },
+ "amber-mantis": {
+  "name": "Amber Mantis",
+  "type": "Bug",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Lantern Ash Groves",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Amber Mantises can be found throughout the Royal Highlands at any time. They spawn among the Lantern Ash groves around the Royal Hunting Grounds and Formae Amphitheatre. Amber Mantises are alerted by nearby player movement and Smoke Bombs and will hop away a short distance before briefly pausing."
+ },
+ "amber-moray": {
+  "name": "Amber Moray",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "Glow Worms",
+  "time": "Night",
+  "details": "Amber Moray is more attracted to Glow Worms, and can be caught in Ponds and Rivers in the Royal Highlands at night (9:00 PM - 3:00 AM)."
+ },
+ "ancient-amber": {
+  "name": "Ancient Amber",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Elderwood – Ancient Trees",
+  "details": "Ancient Amber can be randomly obtained when chopping down ancient trees in the Elderwood."
+ },
+ "ancient-koi": {
+  "name": "Ancient Koi",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Saltwater",
+  "bait": "Worms",
+  "time": "Any Time",
+  "details": "Ancient Koi is more attracted to Worms, and can be caught in the Elderwood Saltwater bodies in the Elderwood, at any time of day. Like other Elderwood fish, Ancient Koi can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "ancient-wood-seed": {
+  "name": "Ancient Wood Seed",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Ancient Trees",
+  "details": "Ancient Wood Seeds can be obtained as a rare drop when Foraging medium and large-sized Ancient Tree, which are found throughout the Elderwood."
+ },
+ "angelfish": {
+  "name": "Angelfish",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Freshwater",
+  "bait": "Glow Worms",
+  "time": "Morning, Day & Evening",
+  "details": "Angelfish is more attracted to Glow Worms, and can be caught in the Elderwood Freshwater rivers and ponds in the Elderwood, during the morning, day and evening (3:00 AM - 9:00 PM). Like other Elderwood fish, Angelfish can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "ashwood-plank": {
+  "name": "Ashwood Plank",
+  "type": "Material",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Crafted – Sawmill",
+  "details": "Craft from Lantern Ashwood (chopped from Lantern Ash trees in the Royal Highlands) once you have the recipe.",
+  "madeFrom": [
+   {
+    "name": "Lantern Ashwood",
+    "qty": 1
+   }
+  ]
+ },
+ "banshee-beetle": {
+  "name": "Banshee Beetle",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rocky Areas",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Banshee Beetles can be caught in the Royal Highlands at any time. They tend to appear alongside Shadvaraak Beetles in rocky areas such as the Steps of Renova, the northwest of Amber Lake, the southern wall of the Royal Hunting Grounds, and the cave inside Dawnspur Canyon. Banshee Beetles are alerted by nearby player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "batterfly-beans": {
+  "name": "Batterfly Beans",
+  "type": "Crop",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Daiya Family Farm",
+  "details": "Buy from the open-air stand at the Daiya Family Farm for 110 Gold, or forage them in the Elderwood in Mitana Grove, Honeymiel Slope, Okanaa Bog and Mauvais Way."
+ },
+ "black-pearl": {
+  "name": "Black Pearl",
+  "type": "Gatherable",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Elderwood – Shallow Water",
+  "details": "Small chance to get one when opening an Elder Clam Mushroom in the Elderwood's shallow water. Also a reward from some quests."
+ },
+ "blood-beetle": {
+  "name": "Blood Beetle",
+  "type": "Bug",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Caves",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Blood Beetles can be found in the Elderwood Caves in the Elderwood, most often in the Red Blossom Cave, at any time of day. Blood Beetles are alerted by nearby player movement and Smoke Bombs, and will attempt to flee. They will slowly crawl away before disappearing, giving players plenty of time to throw additional smoke bombs if needed."
+ },
+ "blue-crab": {
+  "name": "Blue Crab",
+  "type": "Bug",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Shores",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Blue Crabs can be found along the beach and in the water of Enfield Shores, at any time of day. Once alerted by player movement or Smoke Bombs, the Blue Crab will flee in a straight line before eventually burying into the sand and disappearing."
+ },
+ "cave-piksii": {
+  "name": "Cave Piksii",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Caves",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Cave Piksii can be found in the Elderwood Caves in the Elderwood, at any time of day. Cave Piksii dart around in the air, pausing for several seconds before moving again. They are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "charged-cardinal": {
+  "name": "Charged Cardinal",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Worms",
+  "time": "Any Time",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) at any time of day."
+ },
+ "copper-sturgeon": {
+  "name": "Copper Sturgeon",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "time": "Any Time",
+  "details": "Caught in ponds and rivers in the Royal Highlands."
+ },
+ "dari-cloves": {
+  "name": "Dari Cloves",
+  "type": "Gatherable",
+  "rarity": "Epic",
+  "region": "Bahari",
+  "location": "Bahari Bay – North",
+  "time": "Any Time",
+  "details": "Found in northern Bahari Bay (Flooded Steps, Thorny Thicket, Statue Garden) at any time of day. Can also be bought from the Foraging Guild Store once your Foraging level is high enough."
+ },
+ "dart-eel": {
+  "name": "Dart Eel",
+  "type": "Fish",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "Glow Worms",
+  "time": "Night",
+  "details": "Dart Eel is more attracted to Glow Worms, and can be caught in Ponds and Rivers in the Royal Highlands at night (9:00 PM - 3:00 AM)."
+ },
+ "dawnspur-lily": {
+  "name": "Dawnspur Lily",
+  "type": "Gatherable",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands",
+  "details": "Gathered in the Royal Highlands. It can be encased in Amber that you break with a tool first (Titan's Brew, Royal Arrows or Amber Bombs break it in one hit)."
+ },
+ "devilfish": {
+  "name": "Devilfish",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Freshwater",
+  "bait": "Worms",
+  "time": "Morning, Evening & Night",
+  "details": "Devilfish is more attracted to Worms, and can be caught in the Elderwood Freshwater rivers and ponds in the Elderwood, during the morning, evening and night (6:00 PM - 6:00 AM). Like other Elderwood fish, Devilfish can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "draugr-beetle": {
+  "name": "Draugr Beetle",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Swamps",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Draugr Beetles can be found in the Elderwood Swamps in the Elderwood, including Mauvais Way and Okanaa Bog, at any time of day. Draugr Beetles are alerted by nearby player movement and Smoke Bombs, and will attempt to flee. They will slowly crawl away before disappearing, giving players plenty of time to throw additional smoke bombs if needed."
+ },
+ "elder-sernuk-antlers": {
+  "name": "Elder Sernuk Antlers",
+  "type": "Material",
+  "rarity": "Rare",
+  "region": "Kilima",
+  "location": "Hunting – Elder Sernuk",
+  "details": "Chance to drop when hunting an Elder Sernuk in Kilima Valley or Bahari Bay, or a Golden Sernuk in the Royal Highlands. Also a reward from some quests."
+ },
+ "elder-shmole-spore": {
+  "name": "Elder Shmole Spore",
+  "type": "Material",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Hunting – Elder Shmole",
+  "details": "Random drop when hunting an Elder Shmole in the Elderwood."
+ },
+ "elderflower": {
+  "name": "Elderflower",
+  "type": "Gatherable",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Elderwood – Deep Woods",
+  "time": "Any Time",
+  "details": "Elderflowers can be found near the canopy of the trees in the Deep Woods of the Elderwood at any time of day. Like other Elderwood gatherables, Elderflowers can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "elderwood-lotus": {
+  "name": "Elderwood Lotus",
+  "type": "Gatherable",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Swamps",
+  "details": "Elderwood Lotuses can be foraged from the Elderwood, and are often found in Mauvais Way and De Mer Dock. Like other Elderwood gatherables, Elderwood Lotuses can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "elderwood-orchid": {
+  "name": "Elderwood Orchid",
+  "type": "Gatherable",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Elderwood – Forest",
+  "details": "Elderwood Orchids can be obtained from the Elderwood, and are often found in Mitana Grove, Jeunesse Pass, and the Deep Woods. Like other Elderwood gatherables, Elderwood Orchids can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "eleroo-eel": {
+  "name": "Eleroo Eel",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Saltwater",
+  "bait": "Glow Worms",
+  "time": "Morning, Evening & Night",
+  "details": "Eleroo Eel is more attracted to Glow Worms, and can be caught in the Elderwood Saltwater bodies in the Elderwood, during the morning, evening and night (6:00 PM - 6:00 AM). Like other Elderwood fish, Eleroo Eels can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "emerald-ogopuu-scale": {
+  "name": "Emerald Ogopuu Scale",
+  "type": "Material",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Hunting – Emerald Ogopuu",
+  "details": "Chance to drop when hunting an Emerald Ogopuu in the Elderwood. Also a reward from some quests."
+ },
+ "enchanting-runestone": {
+  "name": "Enchanting Runestone",
+  "type": "Material",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Potion Store, Shrine, Quest",
+  "details": "There are four in the game: two from the Potion Store in the Elderwood (paid with Infected Essence), one for giving an offering at an Umbraan Shrine, and one as a reward from the quest Like A Shiprunt."
+ },
+ "enfield-eel": {
+  "name": "Enfield Eel",
+  "type": "Fish",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "No Bait",
+  "time": "Night",
+  "details": "Caught in ponds and rivers in the Royal Highlands at night (9 PM – 3 AM), no bait needed."
+ },
+ "enfield-moth": {
+  "name": "Enfield Moth",
+  "type": "Bug",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Moth Areas",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Enfield Moths can be caught at any time in the Royal Highlands. They are a rare spawn alongside other moths such as the Mossy Moth, appearing in areas such as the Royal Hunting Grounds and inside the grounds of Enfield Manor, at The Forum and Steps of Renova, and the top of The Standing Cliffs. Enfield Moths are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "extremely-aged-cheese": {
+  "name": "Extremely Aged Cheese",
+  "type": "Gatherable",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Random Drop",
+  "details": "Random drop while Mining, Hunting, Bug Catching or Foraging in the Royal Highlands."
+ },
+ "fairy-manta": {
+  "name": "Fairy Manta",
+  "type": "Fish",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Glow Worms",
+  "time": "Morning, Day & Evening",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) with Glow Worms during the morning, day and evening."
+ },
+ "finishing-runestone": {
+  "name": "Finishing Runestone",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Elderwood – Potion Store, Shrine, Quests",
+  "details": "There are five in the game: two from Tamala's Potion Store, one for giving an offering at an Umbraan Shrine, one from completing Top Donator and one from completing Paying Respects."
+ },
+ "flame-horned-rockhopper": {
+  "name": "Flame-Horned Rockhopper",
+  "type": "Bug",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Swamps",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Flame-Horned Rockhoppers can be found in the Elderwood Swamps in the Elderwood, at any time of day. Flame-Horned Rockhoppers are alerted by nearby player movement and Smoke Bombs, and will hop away a short distance before briefly pausing."
+ },
+ "flame-queen": {
+  "name": "Flame Queen",
+  "type": "Bug",
+  "rarity": "Legendary",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Hunting Grounds & Cliffs",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "The Flame Queen is the rarest insect in Palia, being the only one with a Legendary rarity. It is found exclusively within the Royal Highlands, typically near or within areas such as Royal Hunting Grounds, Formae Amphitheatre, House of Nightshade, and around coordinate I7 of The Standing Cliffs on the map. The Flame Queen flies in a gentle straight line, having a fairly predictable flight pattern that makes it easy to hit before it notices the Player."
+ },
+ "floatfish-mushroom": {
+  "name": "Floatfish Mushroom",
+  "type": "Gatherable",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Elderwood – Deep Woods (on Trees)",
+  "time": "Any Time",
+  "details": "Floatfish Mushrooms can be found on the sides of giant trees in the Deep Woods of Elderwood during any time of day. Like other Elderwood gatherables, Floatfish Mushrooms can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "flow-infused-plank": {
+  "name": "Flow-Infused Plank",
+  "type": "Material",
+  "rarity": "Common",
+  "location": "Crafted – Sawmill",
+  "details": "Craft from Flow-Infused Wood once you have the recipe, or buy it from the Foraging Guild Store.",
+  "madeFrom": [
+   {
+    "name": "Flow-Infused Wood",
+    "qty": 1
+   }
+  ]
+ },
+ "flowtato": {
+  "name": "Flowtato",
+  "type": "Gatherable",
+  "rarity": "Rare",
+  "region": "Elderwood",
+  "location": "Elderwood – Deep Woods",
+  "time": "Any Time",
+  "details": "Flowtatoes can be found on the ground around the Deep Woods and The Fallen Aqueduct within the Elderwood, as well as throughout the Royal Highlands. Like other Elderwood gatherables, Flowtatoes can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "fossilized-lantern-resin": {
+  "name": "Fossilized Lantern Resin",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Lantern Ash Trees",
+  "details": "Fossilized Lantern Resin can be randomly obtained when chopping down Lantern Ash trees in the Royal Highlands."
+ },
+ "gold-bar": {
+  "name": "Gold Bar",
+  "type": "Material",
+  "rarity": "Epic",
+  "location": "Crafted – Smelter",
+  "details": "Smelt from 5 Gold Ore once you have the recipe, or buy it from the Mining Guild Store.",
+  "madeFrom": [
+   {
+    "name": "Gold Ore",
+    "qty": 5
+   }
+  ]
+ },
+ "golden-fern": {
+  "name": "Golden Fern",
+  "type": "Gatherable",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands",
+  "details": "Gathered in the Royal Highlands. It can be encased in Amber that you break with a tool first (Titan's Brew, Royal Arrows or Amber Bombs break it in one hit)."
+ },
+ "green-anchovy": {
+  "name": "Green Anchovy",
+  "type": "Fish",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "No Bait",
+  "time": "Any Time",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) at any time, no bait needed."
+ },
+ "grumpy-granite-rockhopper": {
+  "name": "Grumpy Granite Rockhopper",
+  "type": "Bug",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Elderwood – Swamps, Forest",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Grumpy Granite Rockhoppers can be commonly found near bodies of water in the Elderwood Swamps and the Elderwood Forest in the Elderwood, at any time of day. Grumpy Granite Rockhoppers are alerted by nearby player movement and Smoke Bombs, and will hop away a short distance before briefly pausing."
+ },
+ "heartdrop-mantis": {
+  "name": "Heartdrop Mantis",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Lantern Ash Groves",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Heartdrop Mantises can be found at any time of day throughout the Royal Highlands, including among the Lantern Ash groves around Royal Hunting Grounds and Formae Amphitheatre. Heartdrop Mantises are alerted by nearby player movement and Smoke Bombs, and will attempt to jump away once startled."
+ },
+ "heat-root": {
+  "name": "Heat Root",
+  "type": "Gatherable",
+  "rarity": "Rare",
+  "region": "Bahari",
+  "location": "Bahari Bay – Cliff Walls",
+  "time": "Any Time",
+  "details": "Grows on cliff walls throughout Bahari Bay at any time of day. Can also be bought from the Foraging Guild Store once your Foraging level is high enough."
+ },
+ "heather-manta": {
+  "name": "Heather Manta",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Glow Worms",
+  "time": "Morning, Day & Evening",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) with Glow Worms during the morning, day and evening."
+ },
+ "highland-floatfish": {
+  "name": "Highland Floatfish",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) at any time of day; Glow Worms work best."
+ },
+ "highland-sturgeon": {
+  "name": "Highland Sturgeon",
+  "type": "Fish",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "time": "Any Time",
+  "details": "Caught in ponds and rivers in the Royal Highlands at any time."
+ },
+ "highland-swiftscale": {
+  "name": "Highland Swiftscale",
+  "type": "Fish",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "No Bait",
+  "time": "Any Time",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) at any time of day, no bait needed."
+ },
+ "hollow-jaakcat-floof": {
+  "name": "Hollow Jaakcat Floof",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Hunting – Hollow Jaakcat",
+  "details": "Hollow Jaakcat Floof has a chance of being dropped when Hunting a Hollow Jaakcat in the Royal Highlands."
+ },
+ "honey": {
+  "name": "Honey",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Bahari",
+  "location": "Bahari Bay – Honeycombs on Trees",
+  "details": "Knock honeycombs off trees (arrow, Smoke Bomb, or chop the tree) in Bahari Bay, on Pine Trees in Mitana Grove in the Elderwood, and on trees in the Royal Highlands."
+ },
+ "inyrevn-mermaid": {
+  "name": "Inyrevn Mermaid",
+  "type": "Fish",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Elderwood – Freshwater",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Inyrevn Mermaid is more attracted to Glow Worms, and can be caught in the Elderwood Freshwater rivers and ponds in the Elderwood, at any time of day. Like other Elderwood fish, Inyrevn Mermaids can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "iron-bar": {
+  "name": "Iron Bar",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "location": "Crafted – Smelter",
+  "details": "Smelt from 5 Iron Ore once you have the recipe, or buy it from the Blacksmith in Kilima Village.",
+  "madeFrom": [
+   {
+    "name": "Iron Ore",
+    "qty": 5
+   }
+  ]
+ },
+ "jaakcat-floof": {
+  "name": "Jaakcat Floof",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Hunting – Jaakcat",
+  "details": "Jaakcat Floof has a chance of being dropped when Hunting a Jaakcat in the Royal Highlands."
+ },
+ "jaakcat-fur": {
+  "name": "Jaakcat Fur",
+  "type": "Material",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Hunting – Any Jaakcat",
+  "details": "Chance to drop when hunting any Jaakcat in the Royal Highlands. Not sold in any store."
+ },
+ "jade-koi": {
+  "name": "Jade Koi",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Jade Koi is more attracted to Glow Worms, and can be caught in Ponds and Rivers in Royal Highlands at any time of day."
+ },
+ "jadium-bar": {
+  "name": "Jadium Bar",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Crafted – Smelter",
+  "details": "Smelt from 5 Jadium Ore (mined in the Royal Highlands) once you have the recipe.",
+  "madeFrom": [
+   {
+    "name": "Jadium Ore",
+    "qty": 5
+   }
+  ]
+ },
+ "jewelled-mantis": {
+  "name": "Jewelled Mantis",
+  "type": "Bug",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Jadium & Gold Ore",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Random chance to appear when mining Jadium Ore or Gold Ore in the Royal Highlands, at any time of day."
+ },
+ "kestra-eel": {
+  "name": "Kestra Eel",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "Worms or Glow Worms",
+  "time": "Night",
+  "details": "Kestra Eel is more attracted to Worms and Glow Worms, and can be caught in Ponds and Rivers in the Royal Highlands at night (9:00 PM - 3:00 AM)."
+ },
+ "king-crab": {
+  "name": "King Crab",
+  "type": "Bug",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Shores",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "King Crabs can be found in the Royal Highlands while collecting shells, which spawn on the beaches up and down the Enfield Shores. King Crabs are alerted by nearby player movement and Smoke Bombs, and will attempt to jump away once startled."
+ },
+ "lake-shark": {
+  "name": "Lake Shark",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Saltwater",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Lake Shark is more attracted to Glow Worms, and can be caught in the Elderwood Saltwater bodies in the Elderwood, at any time of day. Like other Elderwood fish, Lake Sharks can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "lantern-ash-seed": {
+  "name": "Lantern Ash Seed",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Lantern Ash Trees",
+  "details": "Rare drop when chopping medium and large Lantern Ash trees, found throughout the Royal Highlands."
+ },
+ "lesser-snakehead": {
+  "name": "Lesser Snakehead",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Worms or Glow Worms",
+  "time": "Any Time",
+  "details": "Caught in the Royal Highlands bay at any time of day; Worms or Glow Worms work best."
+ },
+ "major-manta": {
+  "name": "Major Manta",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Any Bait",
+  "time": "Morning, Day & Evening",
+  "details": "Caught in the Royal Highlands bay during the morning, day and evening (3 AM – 9 PM) with any bait."
+ },
+ "maws": {
+  "name": "Maws",
+  "type": "Fish",
+  "rarity": "Legendary",
+  "region": "Elderwood",
+  "location": "Elderwood – Saltwater",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Maws is more attracted to Glow Worms, and can be caught in the Elderwood Saltwater bodies in the Elderwood, at any time of day. There is a bigger chance to catch this fish by using an Angler's Fortune."
+ },
+ "midnight-floatfish": {
+  "name": "Midnight Floatfish",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Saltwater",
+  "bait": "Worms",
+  "time": "Evening & Night",
+  "details": "Midnight Floatfish is more attracted to Worms, and can be caught in the Elderwood Saltwater bodies in the Elderwood, during the evening and night (6:00 PM - 3:00 AM). Like other Elderwood fish, Midnight Floatfish can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "midnight-jaakcat-floof": {
+  "name": "Midnight Jaakcat Floof",
+  "type": "Material",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Hunting – Midnight Jaakcat",
+  "details": "Midnight Jaakcat Floof has a chance of being dropped when Hunting a Midnight Jaakcat in the Royal Highlands."
+ },
+ "mossy-moth": {
+  "name": "Mossy Moth",
+  "type": "Bug",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Moth Areas",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Mossy Moths can be caught in the Royal Highlands at any time. They spawn alongside Phoenix Moths and Whispering Widow Moths in areas such as the The Forum, the Steps of Renova, the Royal Hunting Grounds, the Lonely Glen, around Amber Lake, and inside the grounds of Enfield Manor. Mossy Moths are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "muddy-manta": {
+  "name": "Muddy Manta",
+  "type": "Fish",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "No Bait or Worms",
+  "time": "Morning, Day & Evening",
+  "details": "Caught in the Royal Highlands bay during the morning, day and evening (3 AM – 9 PM), no bait or Worms."
+ },
+ "muskin": {
+  "name": "Muskin",
+  "type": "Material",
+  "rarity": "Common",
+  "location": "Crafted – Fabric Loom",
+  "details": "Make on a Fabric Loom from any mushroom once you have the recipe (5 minutes each).",
+  "madeFrom": [
+   {
+    "name": "Any Mushroom",
+    "qty": 1
+   }
+  ]
+ },
+ "nightshadow-batterfly": {
+  "name": "Nightshadow Batterfly",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Forest, Caves",
+  "bait": "Smoke Bomb",
+  "time": "Evening & Night",
+  "details": "Nightshadow Batterflies can be found in the Elderwood Caves and the Elderwood Forest in the Elderwood, including the Deep Woods, during the evening and night (6:00 PM - 3:00 AM). Nightshadow Batterflies dart around in the air, pausing for several seconds before moving again. They are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "ogopuu-scale": {
+  "name": "Ogopuu Scale",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Hunting – Ogopuu",
+  "details": "Ogopuu Scale has a chance of being dropped when Hunting an Ogopuu in the Elderwood."
+ },
+ "ogopuu-skin": {
+  "name": "Ogopuu Skin",
+  "type": "Material",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Hunting – Any Ogopuu",
+  "details": "Ogopuu Skin has a chance of being dropped when Hunting any type of Ogopuu in Elderwood."
+ },
+ "ooh-barracuda": {
+  "name": "Ooh Barracuda",
+  "type": "Fish",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Bay",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Caught in the Royal Highlands bay (Enfield Shores) at any time of day; Glow Worms work best."
+ },
+ "palian-betta": {
+  "name": "Palian Betta",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Freshwater",
+  "bait": "Worms",
+  "time": "Any Time",
+  "details": "Palian Betta is more attracted to Worms, and can be caught in the Elderwood Freshwater rivers and ponds in the Elderwood, at any time of day. Like other Elderwood fish, Palian Bettas can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "palium-bar": {
+  "name": "Palium Bar",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "location": "Crafted – Smelter",
+  "details": "Smelt from 5 Palium Ore (mined in the Elderwood) once you have the recipe, or buy it from the Mining Guild Store.",
+  "madeFrom": [
+   {
+    "name": "Palium Ore",
+    "qty": 5
+   }
+  ]
+ },
+ "phoenix-moth": {
+  "name": "Phoenix Moth",
+  "type": "Bug",
+  "rarity": "Rare",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Moth Areas",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Phoenix Moths can be caught in the Royal Highlands at any time. They spawn alongside Mossy Moths and Whispering Widow Moths in areas such as the The Forum, the Steps of Renova, the Royal Hunting Grounds, the Lonely Glen, around Amber Lake, and inside the grounds of Enfield Manor. Phoenix Moths are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "piksii-berries": {
+  "name": "Piksii Berries",
+  "type": "Gatherable",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Elderwood – Swamps, The Fallen Aqueduct",
+  "details": "Piksii Berries can be foraged from the Elderwood, and are often found in Mauvais Way, De Mer Dock, and The Fallen Aqueduct. Like other Elderwood gatherables, Piksii Berries can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "piksii-shmole-spore": {
+  "name": "Piksii Shmole Spore",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Hunting – Piksii Shmole",
+  "details": "Piksii Shmole Spores have a random chance of being dropped when Hunting a Piksii Shmole in the Elderwood."
+ },
+ "platinum-bar": {
+  "name": "Platinum Bar",
+  "type": "Material",
+  "rarity": "Legendary",
+  "location": "Crafted – Smelter",
+  "details": "Smelt from 5 Platinum Ore once you have the recipe.",
+  "madeFrom": [
+   {
+    "name": "Platinum Ore",
+    "qty": 5
+   }
+  ]
+ },
+ "proudhorned-sernuk-antlers": {
+  "name": "Proudhorned Sernuk Antlers",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Bahari",
+  "location": "Hunting – Proudhorned Sernuk",
+  "details": "Rare drop when hunting a Proudhorned Sernuk in northern Bahari Bay, or a Royal Sernuk in the Royal Highlands. Also a quest reward."
+ },
+ "ragdoll-sturgeon": {
+  "name": "Ragdoll Sturgeon",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "time": "Any Time",
+  "details": "Caught in the rivers and ponds of the Royal Highlands."
+ },
+ "rockhopper-pumpkin-seed": {
+  "name": "Rockhopper Pumpkin Seed",
+  "type": "Seed",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Potion Store",
+  "details": "Buy from the Potion Store in the Elderwood, or make 4 at a time from 1 Rockhopper Pumpkin in a Seed Collector.",
+  "madeFrom": [
+   {
+    "name": "Rockhopper Pumpkin",
+    "qty": 1
+   }
+  ]
+ },
+ "royal-betta": {
+  "name": "Royal Betta",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "Glow Worms",
+  "time": "Any Time",
+  "details": "Royal Betta is more attracted to Glow Worms, and can be caught in Ponds and Rivers in Royal Highlands at any time of day."
+ },
+ "royal-heather": {
+  "name": "Royal Heather",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands",
+  "details": "Gathered in the Royal Highlands. It can be encased in Amber that you break with a tool first (Titan's Brew, Royal Arrows or Amber Bombs break it in one hit)."
+ },
+ "royal-wisteria": {
+  "name": "Royal Wisteria",
+  "type": "Gatherable",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands",
+  "details": "Gathered in the Royal Highlands. It can be encased in Amber that you break with a tool first (Titan's Brew, Royal Arrows or Amber Bombs break it in one hit)."
+ },
+ "sapwood-plank": {
+  "name": "Sapwood Plank",
+  "type": "Material",
+  "rarity": "Common",
+  "location": "Crafted – Sawmill",
+  "details": "Craft from Sapwood in a Basic Sawmill, or buy it from the Blacksmith in Kilima Village.",
+  "madeFrom": [
+   {
+    "name": "Sapwood",
+    "qty": 1
+   }
+  ]
+ },
+ "sernuk-antlers": {
+  "name": "Sernuk Antlers",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "region": "Kilima",
+  "location": "Hunting – Sernuk",
+  "details": "Chance to drop when hunting a Sernuk in Kilima Valley or Bahari Bay, or a Highlands Sernuk in the Royal Highlands. Also a quest reward."
+ },
+ "sernuk-hide": {
+  "name": "Sernuk Hide",
+  "type": "Material",
+  "rarity": "Common",
+  "region": "Kilima",
+  "location": "Hunting – Any Sernuk",
+  "details": "Chance to drop when hunting any Sernuk in Kilima Valley, Bahari Bay or the Royal Highlands. Can also be bought from the General Store in Kilima Village."
+ },
+ "shadvaraak-beetle": {
+  "name": "Shadvaraak Beetle",
+  "type": "Bug",
+  "rarity": "Epic",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rocky Areas",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Caught in rocky areas of the Royal Highlands alongside Banshee Beetles: Steps of Renova, northwest Amber Lake, the southern wall of the Royal Hunting Grounds and the cave in Dawnspur Canyon. They crawl away slowly when startled."
+ },
+ "shmole-spore": {
+  "name": "Shmole Spore",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Hunting – Shmole",
+  "details": "Shmole Spores have a random chance of being dropped when Hunting a regular Shmole in the Elderwood."
+ },
+ "sillyfin": {
+  "name": "Sillyfin",
+  "type": "Fish",
+  "rarity": "Common",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Rivers and Ponds",
+  "bait": "No Bait or Worms",
+  "time": "Any Time",
+  "details": "Caught in rivers and ponds in the Royal Highlands at any time of day, with no bait or Worms. Can also drop when hunting a Jaakcat."
+ },
+ "spice-sprouts": {
+  "name": "Spice Sprouts",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Kilima",
+  "location": "Kilima – Mirror Fields & Leafhopper Hills",
+  "time": "Any Time",
+  "details": "Found near Mirror Fields and Leafhopper Hills in Kilima Valley. Can also be bought from the General Store in Kilima Village."
+ },
+ "staircase-mushroom": {
+  "name": "Staircase Mushroom",
+  "type": "Gatherable",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Elderwood – Caves",
+  "time": "Any Time",
+  "details": "Staircase Mushrooms can be found in Elderwood Caves in the Elderwood, at any time of day. Like other Elderwood gatherables, Staircase Mushrooms can be infected with Infected Essence and require an Elderwood Potion or the Bag of Illusion to be collected."
+ },
+ "sunburst-batterfly": {
+  "name": "Sunburst Batterfly",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Forest",
+  "bait": "Smoke Bomb",
+  "time": "Day",
+  "details": "Sunburst Batterflies can be found in the Elderwood Forest in the Elderwood, including Mitana Grove, during the day (6:00 AM - 6:00 PM). Sunburst Batterflies dart around in the air, pausing for several seconds before moving again. They are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "sweet-leaf": {
+  "name": "Sweet Leaf",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Bahari",
+  "location": "Bahari Bay – North",
+  "time": "Any Time",
+  "details": "Found all around northern Bahari Bay (Statue Garden, Thorny Thicket, the Outskirts, Proudhorn Pass, Flooded Steps, Ancient Aqueduct) at any time. Can also be bought from the Foraging Guild Store once your Foraging level is high enough."
+ },
+ "umbraan-betta": {
+  "name": "Umbraan Betta",
+  "type": "Fish",
+  "rarity": "Uncommon",
+  "region": "Elderwood",
+  "location": "Elderwood – Freshwater",
+  "bait": "Glow Worms",
+  "time": "Evening & Night",
+  "details": "Umbraan Betta is more attracted to Glow Worms, and can be caught in the Elderwood Freshwater rivers and ponds in the Elderwood, during the evening and night (6:00 PM - 3:00 AM). Like other Elderwood fish, Umbraan Bettas can be infected with Infected Essence, and require either an Elderwood Lure or the Bag of Illusion III at an infected fishing hotspot to catch."
+ },
+ "veil-piksii": {
+  "name": "Veil Piksii",
+  "type": "Bug",
+  "rarity": "Common",
+  "region": "Elderwood",
+  "location": "Elderwood – Forest, Caves",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Veil Piksii can be found at any time of day in the Elderwood Forest in the Elderwood, most frequently spawning near and on the large trees in the Deep Woods. They can also be found in the Elderwood Caves, around the Central Stables, and in Mitana Grove, at any time of day."
+ },
+ "waveback-ogopuu-scale": {
+  "name": "Waveback Ogopuu Scale",
+  "type": "Material",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Hunting – Waveback Ogopuu",
+  "details": "Waveback Ogopuu Scale has a chance of being dropped when Hunting a Waveback Ogopuu in the Elderwood."
+ },
+ "whispering-widow-moth": {
+  "name": "Whispering Widow Moth",
+  "type": "Bug",
+  "rarity": "Uncommon",
+  "region": "Royal Highlands",
+  "location": "Royal Highlands – Moth Areas",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Whispering Widow Moths can be caught in the Royal Highlands at any time. They spawn alongside Mossy Moths and Phoenix Moths in areas such as the The Forum, the Steps of Renova, the Royal Hunting Grounds, the Lonely Glen, around Amber Lake, and inside the grounds of Enfield Manor. Whispering Widow Moths are alerted by player movement and Smoke Bombs, and will attempt to flee."
+ },
+ "whitestone-slab": {
+  "name": "Whitestone Slab",
+  "type": "Material",
+  "rarity": "Uncommon",
+  "location": "Crafted – Stonecutter",
+  "details": "Cut from 2 Whitestone once you have the recipe, or buy it from the Blacksmith in Kilima Village.",
+  "madeFrom": [
+   {
+    "name": "Whitestone",
+    "qty": 2
+   }
+  ]
+ },
+ "wild-garlic": {
+  "name": "Wild Garlic",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Kilima",
+  "location": "Kilima – Most Areas",
+  "time": "Any Time",
+  "details": "Found in most areas of Kilima Valley and in southern Bahari Bay at any time. Can also be bought from the General Store for 46 Gold."
+ },
+ "wild-ginger": {
+  "name": "Wild Ginger",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Kilima",
+  "location": "Kilima – East",
+  "time": "Any Time",
+  "details": "Found at the Whispering Banks, Chapaa Crossing, Maji's Hollow and near Phoenix Falls in Kilima Valley, and on The Standing Cliffs in the Royal Highlands (where it can be encased in Amber that you break first)."
+ },
+ "wild-green-onion": {
+  "name": "Wild Green Onion",
+  "type": "Gatherable",
+  "rarity": "Uncommon",
+  "region": "Kilima",
+  "location": "Kilima – East",
+  "time": "Any Time",
+  "details": "Found at the Whispering Banks, Chapaa Crossing, Maji's Hollow and near Phoenix Falls in Kilima Valley."
+ },
+ "will-o-wisp-rockhopper": {
+  "name": "Will-o-wisp Rockhopper",
+  "type": "Bug",
+  "rarity": "Epic",
+  "region": "Elderwood",
+  "location": "Elderwood – Swamps, Forest",
+  "bait": "Smoke Bomb",
+  "time": "Any Time",
+  "details": "Will-o-wisp Rockhoppers can be commonly found near bodies of water in the Elderwood Swamps and the Elderwood Forest in the Elderwood, at any time of day. Will-o-wisp Rockhoppers are alerted by nearby player movement and Smoke Bombs, and will hop away a short distance before briefly pausing."
+ }
+}

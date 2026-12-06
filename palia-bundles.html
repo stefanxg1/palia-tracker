@@ -181,6 +181,15 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .loc-ic { width: 18px; height: 18px; flex: none; color: var(--accent); }
 .ings { display: flex; flex-wrap: wrap; gap: 4px; }
 .ing { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 5px; border-radius: 8px; background: var(--chip); font-size: .88rem; cursor: default; }
+button.ing { border: 0; color: inherit; font-family: inherit; cursor: pointer; }
+button.ing:hover, button.ing:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+.ing-list li[data-ing] { cursor: pointer; border-radius: 6px; }
+.ing-list li[data-ing]:hover .ing-name, .ing-list li[data-ing]:focus-visible .ing-name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ing-list li[data-ing]:focus-visible { outline: none; }
+#ing-pic img { display: block; width: 160px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
+#ing-pic .ph { width: 160px; height: 160px; font-size: 2.5rem; }
+.ing-need { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 4px; padding: 4px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .9rem; }
+.ing-need b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .ing img.ticon { width: 22px; height: 22px; }
 .ing:hover { background: color-mix(in srgb, var(--fg) 9%, var(--chip)); }
 .tip { position: fixed; z-index: 60; pointer-events: none; padding: 5px 9px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 700 .8rem var(--body); white-space: nowrap; box-shadow: 0 6px 18px rgb(0 0 0 / .35); transform: translate(-50%, calc(-100% - 8px)); }
@@ -528,6 +537,16 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     </div>
   </div>
 </div>
+<div class="lb" id="ing" hidden role="dialog" aria-modal="true" aria-labelledby="ing-name">
+  <div class="lb-card" id="ing-card" tabindex="-1">
+    <button class="lb-x" id="ing-x" aria-label="Close">×</button>
+    <div id="ing-pic"></div>
+    <div class="lb-name" id="ing-name"></div>
+    <div class="ing-need" id="ing-need"></div>
+    <div class="lb-chips" id="ing-meta"></div>
+    <dl class="lb-facts" id="ing-facts"></dl>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -568,8 +587,15 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const ingIcon = (name) => { let k = slug(name).replace(/^any-/, ""); k = ING_ALIAS[k] || k; return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : ""; };
   const hasIng = (it) => Array.isArray(it.ingredients) && it.ingredients.length > 0;
   // compact form for the table: icon (or name) with the amount, full name on hover
-  const ingCompact = (list) => '<span class="ings">' + list.map((g) => '<span class="ing" data-tip="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></span>').join("") + '</span>';
-  const ingList = (list) => '<ul class="ing-list">' + list.map((g) => '<li>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>').join("") + '</ul>';
+  // relic ingredients open their own card (where to find them, bait, time); INGS comes from ingredients.json
+  let INGS = {};
+  const relicNamed = (n) => state.items.find((i) => i.page === "relics" && i.name === n);
+  const ingKnown = (n) => !!(INGS[slug(n)] || relicNamed(n));
+  const ingAttrs = (g, owner) => ingKnown(g.name) ? ' data-ing="' + esc(g.name) + '" data-qty="' + esc(g.qty) + '" data-for="' + esc(owner || "") + '"' : "";
+  const ingCompact = (list, owner) => '<span class="ings">' + list.map((g) => { const a = ingAttrs(g, owner), tag = a ? 'button type="button"' : "span";
+    return '<' + tag + ' class="ing"' + a + ' data-tip="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></' + (a ? "button" : "span") + '>'; }).join("") + '</span>';
+  const ingList = (list, owner) => '<ul class="ing-list">' + list.map((g) => { const a = owner === false ? "" : ingAttrs(g, owner);
+    return '<li' + a + (a ? ' tabindex="0" role="button"' : "") + '>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>'; }).join("") + '</ul>';
   // Location column: an icon for the kind of place, plus a short label (full details stay in the item card)
   const LOC_SVG = {
     quest: '<path d="M6 3.5h8.5v13H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M7.5 7h4.5M7.5 10h4.5M7.5 13h3"/>',
@@ -849,7 +875,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div>' + (relic ? '' : '<span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>') + '</td>' +
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
         (artMode() ? '' : '<td>' + locCell(it) + '</td>') +
-        (artMode() ? '' : relicMode() ? '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : '<span class="dim">—</span>') + '</td>' :
+        (artMode() ? '' : relicMode() ? '<td>' + (hasIng(it) ? ingCompact(it.ingredients, it.name) : '<span class="dim">—</span>') + '</td>' :
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>') +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
@@ -975,7 +1001,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   });
   // press / to jump to the search box
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden) return;
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden || !$("ing").hidden) return;
     e.preventDefault(); if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
   });
 
@@ -1004,7 +1030,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     $("lb-facts").innerHTML =
       '<dt>Location</dt><dd>' + (loc ? esc(loc) : dash) + '</dd>' +
       (needsBait(it.details) ? '<dt>Details</dt><dd>' + esc(it.details) + '</dd>' : '') +
-      (it.page && !hasIng(it) ? '' : hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients) + '</dd>' :
+      (it.page && !hasIng(it) ? '' : hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients, it.name) + '</dd>' :
       '<dt>Bait</dt><dd>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : dash) + '</dd>' +
       '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>');
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
@@ -1075,6 +1101,40 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     } else if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" });
   });
   function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
+  fetch("ingredients.json").then((r) => r.json()).then((d) => { INGS = d; render(); if (viewing && !$("lb").hidden) { const it = state.items.find((i) => i.id === viewing); if (it) fillViewer(it); } }).catch(() => {});
+  let ingFocus = null;
+  function openIngredient(name, qty, owner) {
+    const rel = relicNamed(name);
+    if (rel) { closeIngredient(false); openViewer(rel.id); return; }
+    const g = INGS[slug(name)] || { name };
+    if ($("ing").hidden) ingFocus = document.activeElement;
+    const k = (() => { let s = slug(name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
+    $("ing-pic").innerHTML = ICONS.has(k) ? '<img src="icons/' + k + '.png" alt="' + esc(name) + '">' : '<span class="ph">?</span>';
+    $("ing-name").textContent = g.name || name;
+    $("ing-need").innerHTML = "Need <b>×" + esc(qty) + "</b>" + (owner ? " for " + esc(owner) : "");
+    $("ing-meta").innerHTML = (g.type ? '<span class="chip-sm">' + typeIcon(g.type) + esc(g.type) + "</span>" : "") + rarityChip(g.rarity);
+    const dash = '<span class="dim">—</span>', isCritter = g.type === "Fish" || g.type === "Bug";
+    $("ing-facts").innerHTML =
+      "<dt>Where</dt><dd>" + (g.location ? esc(g.location) : dash) + "</dd>" +
+      (isCritter ? "<dt>Bait</dt><dd>" + (needsBait(g.bait) ? withIcon(baitIcon(g.bait), g.bait) : dash) + "</dd>" : "") +
+      (isCritter || g.time ? "<dt>Time</dt><dd>" + (needsBait(g.time) ? withIcon(timeIcons(g.time), g.time) : dash) + "</dd>" : "") +
+      (Array.isArray(g.madeFrom) && g.madeFrom.length ? "<dt>Made From</dt><dd>" + ingList(g.madeFrom, false) + "</dd>" : "") +
+      "<dt>How to Get</dt><dd>" + (g.details ? esc(g.details) : "No details for this one yet.") + "</dd>";
+    $("ing").hidden = false; $("ing-card").focus({ preventScroll: true });
+  }
+  function closeIngredient(refocus = true) { $("ing").hidden = true; if (refocus) ingFocus?.focus?.(); }
+  $("ing").addEventListener("click", (e) => { if (e.target === $("ing") || e.target.closest("#ing-x")) closeIngredient(); });
+  // capture first, so clicking an ingredient chip in a table row does not also open the row
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest?.("[data-ing]"); if (!g) return;
+    e.stopPropagation(); e.preventDefault(); tip.hidden = true;
+    openIngredient(g.dataset.ing, g.dataset.qty, g.dataset.for);
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const g = e.target.closest?.("li[data-ing]"); if (!g) return;
+    e.preventDefault(); openIngredient(g.dataset.ing, g.dataset.qty, g.dataset.for);
+  });
   $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.closest("#lb-x")) closeViewer(); });
 
 
@@ -1120,7 +1180,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   }
   const ddGroup = enhance($("f-group")), ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait")), ddRar = enhance($("f-rarity"));
   document.addEventListener("click", (e) => dropdowns.forEach((d) => { if (!d.wrap.contains(e.target)) d.close(); }));
-  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("lb").hidden) closeViewer(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("ing").hidden) closeIngredient(); else if (!$("lb").hidden) closeViewer(); });
 
   try { const t = localStorage.getItem("tab"); if (t) state.tab = t; state.bundle = localStorage.getItem("bundle") || ""; } catch (_) {}
   render();
