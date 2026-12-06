@@ -696,7 +696,9 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const timeIcons = (t) => { const s = String(t || "").toLowerCase(); const out = ["morning", "day", "evening", "night"].filter((k) => new RegExp("\\b" + k + "\\b").test(s)).map((k) => TIME_SVG[k]); return out.length ? '<span class="tday">' + out.join("") + '</span>' : ""; };
   // recipe ingredients: icon from the library when there is one ("Any Salt" uses the salt icon)
   const ING_ALIAS = { mushroom: "mushrooms" };
-  const ingIcon = (name) => { let k = slug(name).replace(/^any-/, ""); k = ING_ALIAS[k] || k; return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : ""; };
+  // icons/pack.json: villager gift pictures in one file (the artifact can't hold that many separate files); loaded with the Weekly Gifts page
+  var PACK = {}, packAsked = false;
+  const ingIcon = (name) => { let k = slug(name).replace(/^any-/, ""); k = ING_ALIAS[k] || k; return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : PACK[k] ? '<img class="ticon" src="' + PACK[k] + '" alt="" width="16" height="16">' : ""; };
   const hasIng = (it) => Array.isArray(it.ingredients) && it.ingredients.length > 0;
   // compact form for the table: icon (or name) with the amount, full name on hover
   // relic ingredients open their own card (where to find them, bait, time); INGS comes from ingredients.json
@@ -1105,7 +1107,12 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   var VIL = { villagers: [], icons: {} }, WEEK = null, VG = { q: "", cat: "", tab: "open" }; // var: render() can run before this line
   Promise.all([fetch("villagers.json", { cache: "no-cache" }).then((r) => r.json()), fetch("weekly.json", { cache: "no-cache" }).then((r) => r.json())])
     .then(([v, w]) => { VIL = v; WEEK = w; renderGifts(); }).catch(() => { $("vg-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the villagers.</td></tr>'; });
-  const giftIcon = (name, icon) => { const k = icon || slug(name); return ICONS.has(k) ? "icons/" + k + ".png" : VIL.icons[k] || ""; };
+  const giftIcon = (name, icon) => { const k = icon || slug(name); return ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || VIL.icons[k] || ""; };
+  let vilCur = null;
+  function loadPack() {
+    if (packAsked) return; packAsked = true;
+    fetch("icons/pack.json").then((r) => r.json()).then((d) => { PACK = d; renderGifts(); if (!$("vil").hidden && vilCur) openVillager(vilCur, true); }).catch(() => { packAsked = false; });
+  }
   const giftDone = (v) => { const it = state.items.find((i) => i.id === v.id); return !!(it && it.done && WEEK && it.week === WEEK.start); };
   const HEART = '<svg class="vg-heart" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14z" fill="currentColor"/></svg>';
   // opt.check: villager id, adds a checkbox (weekly wants in the table); opt.got: crossed out (weekly wants in the card)
@@ -1118,6 +1125,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const wantHave = (v, n) => { const it = state.items.find((i) => i.id === v.id); return !!(it && WEEK && it.wantsWeek === WEEK.start && Array.isArray(it.wantsHave) && it.wantsHave.includes(n)); };
   const fmtDay = (ms) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short" });
   function renderGifts() {
+    if (location.hash === "#weekly-gifts") loadPack();
     if (!VIL) return;
     const vs = VIL.villagers, total = vs.length, done = vs.filter(giftDone).length;
     $("vg-count").textContent = total ? done + "/" + total : "–/–";
@@ -1174,9 +1182,10 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     catch (err) { Object.assign(it, prev); render(); }
   }
   let vilFocus = null;
-  function openVillager(id) {
+  function openVillager(id, refresh) {
     const v = VIL.villagers.find((x) => x.id === id); if (!v) return;
-    vilFocus = document.activeElement;
+    if (!refresh) vilFocus = document.activeElement;
+    vilCur = id;
     $("vil-pic").src = v.pic; $("vil-name").textContent = v.name;
     $("vil-loves").innerHTML = v.loves.map((g) => giftPill(g, true, { for: v.name })).join("");
     const wants = (WEEK && WEEK.wants[v.name]) || [];
@@ -1355,7 +1364,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     const g = INGS[slug(name)] || GIFTS[slug(name)] || { name };
     if ($("ing").hidden) ingFocus = document.activeElement;
     const k = (() => { let s = slug(name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
-    const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : (VIL.icons && VIL.icons[k]) || "";
+    const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || "";
     $("ing-pic").innerHTML = gsrc ? '<img src="' + esc(gsrc) + '" alt="' + esc(name) + '">' : '<span class="ph">?</span>';
     $("ing-name").textContent = g.name || name;
     // relic ingredients: how many you need; villager gifts: who it's for

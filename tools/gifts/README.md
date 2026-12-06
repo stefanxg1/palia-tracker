@@ -14,3 +14,9 @@ python tools/gifts/build_gifts.py <work dir> .
 
 Items already in `ingredients.json` (hand-written) and existing `maplinks.json` entries are kept as they are.
 `thgl_nodes.py` decodes the node files (packed CBOR) into spawn counts per map.
+
+## Pictures
+
+The artifact can hold at most 512 files, so gift pictures that aren't in `icons/` live in **`icons/pack.json`**
+(`{slug: data URL}`): small th.gl WebP icons where they exist, otherwise the wiki picture resized to 96px.
+The page loads it when the Weekly Gifts page opens. `tools/villagers/build.py` treats pack entries as present.
