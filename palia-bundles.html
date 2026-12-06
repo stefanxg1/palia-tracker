@@ -69,8 +69,8 @@ col.c-aitem { width: 340px; }
 .grp .rew { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 700; font-size: .85rem; }
 .rew { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 8px; background: var(--chip); cursor: default; }
 .rew img { width: 24px; height: 24px; object-fit: contain; }
-#lb-card.single { width: min(480px, 100%); }
-#lb-card.single .lb-cols { grid-template-columns: minmax(0, 1fr); }
+#lb-card.single, #ing-card.single { width: min(480px, 100%); }
+#lb-card.single .lb-cols, #ing-card.single .lb-cols { grid-template-columns: minmax(0, 1fr); }
 .nav-parent { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
 .nav-parent.has-current { color: var(--fg); }
 .nav-chev { width: 12px; height: 12px; flex: none; transition: transform .2s; }
@@ -148,7 +148,7 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .recent .undo:hover { background: var(--accent-soft); }
 .recent .dash-empty { grid-column: 1 / -1; border: 0; display: block; padding: 0; }
 .lb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-#lb-card { width: min(860px, 100%); padding: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+#lb-card, #ing-card { width: min(860px, 100%); padding: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
 .lb-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; width: 100%; align-items: stretch; }
 .lb-info { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; padding-top: 8px; }
 .lb-map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px 22px; border-radius: 14px;
@@ -540,11 +540,21 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 <div class="lb" id="ing" hidden role="dialog" aria-modal="true" aria-labelledby="ing-name">
   <div class="lb-card" id="ing-card" tabindex="-1">
     <button class="lb-x" id="ing-x" aria-label="Close">×</button>
-    <div id="ing-pic"></div>
-    <div class="lb-name" id="ing-name"></div>
-    <div class="ing-need" id="ing-need"></div>
-    <div class="lb-chips" id="ing-meta"></div>
-    <dl class="lb-facts" id="ing-facts"></dl>
+    <div class="lb-cols">
+      <div class="lb-info">
+        <div id="ing-pic"></div>
+        <div class="lb-name" id="ing-name"></div>
+        <div class="ing-need" id="ing-need"></div>
+        <div class="lb-chips" id="ing-meta"></div>
+        <dl class="lb-facts" id="ing-facts"></dl>
+      </div>
+      <aside class="lb-map" id="ing-map" aria-labelledby="ing-map-title">
+        <div class="lb-map-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <div class="lb-map-title" id="ing-map-title">View on Map</div>
+        <p class="lb-map-note" id="ing-map-note"></p>
+        <div class="lb-map-links" id="ing-map-links"></div>
+      </aside>
+    </div>
   </div>
 </div>
 
@@ -1017,6 +1027,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 
   // picture viewer
   let lastFocus = null, viewing = null;
+  const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
+  const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" ? ext : "") + '</a>';
   function fillViewer(it) {
     // artifacts have no map spots: show the details on their own
     const noMap = !!it.page;
@@ -1037,9 +1049,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     $("lb-toggle").hidden = !col;
     // map links to palia.th.gl, searched for this item; the item's own area first
     // map links come from maplinks.json (palia.th.gl item pages and a spot on their map for each item)
-    const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
     const ml = MAPLINKS[slug(it.name)];
-    const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" ? ext : "") + '</a>';
     let links, note;
     if (ml && ml.spots.length) {
       const n = ml.spots.reduce((a, p) => a + p.count, 0);
@@ -1071,18 +1081,18 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     const o = e.target.closest("[data-open]"); if (o) openViewer(o.dataset.open);
   });
   // Map links: try opening a new tab ourselves; if the viewer blocks it, show the link ready to copy
-  const showLink = (url, why) => {
-    const note = $("lb-map-note");
+  const showLink = (url, why, pane) => {
+    const note = pane.querySelector(".lb-map-note");
     note.innerHTML = esc(why) + '<span class="map-url">' + esc(url) + '</span>';
     const r = document.createRange(); r.selectNodeContents(note.querySelector(".map-url")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
   };
-  document.querySelector(".lb-map").addEventListener("click", (e) => {
-    const copy = e.target.closest("#lb-map-copy");
+  const mapClick = (e) => {
+    const pane = e.currentTarget, copy = e.target.closest("#lb-map-copy");
     if (copy) {
       const url = copy.dataset.url;
       try { navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied! Paste it in your browser"; setTimeout(() => { copy.textContent = "Copy link"; }, 2200); },
-        () => showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ")); }
-      catch (_) { showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: "); }
+        () => showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ", pane)); }
+      catch (_) { showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ", pane); }
       return;
     }
     const link = e.target.closest("a.map-link, a.map-chip"); if (!link) return;
@@ -1090,8 +1100,9 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     let w = null;
     try { w = window.open(link.href, "_blank"); } catch (_) {}
     if (w) { try { w.opener = null; } catch (_) {} }
-    else showLink(link.href, "This view can't open other websites. Copy the link below into your browser: ");
-  });
+    else showLink(link.href, "This view can't open other websites. Copy the link below into your browser: ", pane);
+  };
+  document.querySelectorAll(".lb-map").forEach((m) => m.addEventListener("click", mapClick));
   $("lb-goto").addEventListener("click", () => {
     const it = state.items.find((i) => i.id === viewing); closeViewer();
     if (it && (it.page === "artifacts" || it.page === "relics")) {
@@ -1120,6 +1131,15 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       (isCritter || g.time ? "<dt>Time</dt><dd>" + (needsBait(g.time) ? withIcon(timeIcons(g.time), g.time) : dash) + "</dd>" : "") +
       (Array.isArray(g.madeFrom) && g.madeFrom.length ? "<dt>Made From</dt><dd>" + ingList(g.madeFrom, false) + "</dd>" : "") +
       "<dt>How to Get</dt><dd>" + (g.details ? esc(g.details) : "No details for this one yet.") + "</dd>";
+    // map pane for things you can gather, catch or hunt out in the world (spots from maplinks.json)
+    const ml = MAPLINKS[slug(name)], spots = ml ? ml.spots : [];
+    $("ing-map").hidden = !spots.length; $("ing-card").classList.toggle("single", !spots.length);
+    if (spots.length) {
+      const n = spots.reduce((a, p) => a + (p.count || 0), 0), more = spots.some((p) => p.count == null || p.count >= 50);
+      const count = n ? n + (more ? "+" : "") + (n === 1 && !more ? " spot" : " spots") : "Marked on the map";
+      $("ing-map-note").textContent = (ml.via ? "From " + ml.via + " · " : "") + count;
+      $("ing-map-links").innerHTML = spots.map((p) => link("map-link", p.url, "Open " + p.map + " Map")).join("");
+    }
     $("ing").hidden = false; $("ing-card").focus({ preventScroll: true });
   }
   function closeIngredient(refocus = true) { $("ing").hidden = true; if (refocus) ingFocus?.focus?.(); }
