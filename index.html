@@ -75,6 +75,9 @@ col.c-aitem { width: 340px; }
 @media (max-width: 1100px) { .acards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .acards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #page-kilima-bundles:not(.art-mode):not(.relic-mode) .toolbar .dd { display: none; }
+.art-mode .toolbar .dd { display: none; }
+#page-kilima-bundles:not(.art-mode) #art-groups { display: none; }
+#art-groups { margin-bottom: 18px; }
 .toolbar .dd { width: 220px; }
 .grp { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .grp .rew { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 700; font-size: .85rem; }
@@ -598,6 +601,7 @@ col.c-sused { width: 30%; }
     </div>
   </div>
   <div class="chips" id="type-chips" aria-label="Item type"></div>
+  <div class="chips" id="art-groups" aria-label="Group"></div>
 
   <div class="table-box">
     <table>
@@ -812,10 +816,11 @@ col.c-sused { width: 30%; }
     const shown = {};
     list.forEach((i) => { if (!shown[i.bundle]) { shown[i.bundle] = []; order.push(i.bundle); } shown[i.bundle].push(i); });
     // sets are grouped into families by their first word: "Ancient Machine" → Ancient, "Eloine's Crest" → Eloine
-    const fam = (b) => String(b || "").split(" ")[0].replace(/['’]s?$/, "");
     const fams = {}, famOrder = [];
     pageItems().forEach((i) => { const f = (fams[fam(i.bundle)] ||= { done: 0, total: 0, sets: [] }); f.total++; if (i.done) f.done++; });
-    order.forEach((b) => { const f = fams[fam(b)]; if (!f.sets.length) famOrder.push(fam(b)); f.sets.push(b); });
+    // families, their sets and the cards in each set go A to Z
+    order.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach((b) => { const f = fams[fam(b)]; if (!f.sets.length) famOrder.push(fam(b)); f.sets.push(b); shown[b].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })); });
+    famOrder.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     return famOrder.map((f) => '<section class="acat"><div class="acat-head"><span class="acat-name">' + esc(f) + '</span><span class="acat-count">' + fams[f].done + '/' + fams[f].total + '</span></div>' + fams[f].sets.map((b) => '<section class="aset"><div class="aset-head"><span class="aset-name">' + esc(b) + '</span><span class="aset-count">(' + sets[b].done + '/' + sets[b].total + ')</span>' + rewardCell(sets[b].reward) + '</div><div class="acards">' +
       shown[b].map((it) => '<div class="acard' + (it.done ? " done" : "") + '"><button class="acard-main" type="button" data-open="' + esc(it.id) + '" title="Show details for ' + esc(it.name) + '">' +
         (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="96" height="96" decoding="sync">' : '<span class="ph">?</span>') + '<span class="acard-name">' + esc(it.name) + '</span></button>' +
@@ -826,7 +831,10 @@ col.c-sused { width: 30%; }
   const pageItems = () => state.items.filter((i) => state.page === "elderwood-artifacts" ? i.page === "artifacts" && i.region === "Elderwood"
     : state.page === "highlands-artifacts" ? i.page === "artifacts" && i.region === "Royal Highlands" : state.page === "elderwood-relics" ? i.page === "relics" && i.region === "Elderwood"
     : state.page === "highlands-relics" ? i.page === "relics" && i.region === "Royal Highlands" : !i.page);
-  const inBundle = () => pageItems().filter((i) => !state.bundle || i.bundle === state.bundle);
+  // artifact sets are grouped into families by their first word: "Ancient Machine" → Ancient, "Eloine's Crest" → Eloine
+  const fam = (b) => String(b || "").split(" ")[0].replace(/['’]s?$/, "");
+  // artifact pages: the group pills (one family) narrow everything, counts and tabs included
+  const inBundle = () => pageItems().filter((i) => (!state.bundle || i.bundle === state.bundle) && (!state.fam || !artMode() || fam(i.bundle) === state.fam));
   let db = null, col = null;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -862,6 +870,14 @@ col.c-sused { width: 30%; }
     });
   }
 
+  // artifact pages: All Groups plus one pill per family, each with collected/total
+  function renderArtGroups() {
+    if (!artMode()) return;
+    const fams = {}; pageItems().forEach((i) => { const f = (fams[fam(i.bundle)] ||= { done: 0, total: 0 }); f.total++; if (i.done) f.done++; });
+    if (state.fam && !fams[state.fam]) state.fam = "";
+    const all = pageItems(), pill = (v, label, d, t) => '<button class="chip" data-fam="' + esc(v) + '" aria-pressed="' + (state.fam === v) + '">' + esc(label) + '<span class="n">' + d + '/' + t + '</span></button>';
+    $("art-groups").innerHTML = pill("", "All Groups", all.filter((i) => i.done).length, all.length) + Object.keys(fams).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((f) => pill(f, f, fams[f].done, fams[f].total)).join("");
+  }
   function renderControls() {
     const bundles = [...new Set(pageItems().map((i) => i.bundle).filter(Boolean))].sort();
     if (state.bundle && !bundles.includes(state.bundle)) state.bundle = "";
@@ -880,7 +896,7 @@ col.c-sused { width: 30%; }
   }
 
   function render() {
-    renderGifts(); if (typeof renderSearch === "function") renderSearch();
+    renderArtGroups(); renderGifts(); if (typeof renderSearch === "function") renderSearch();
     const scope = inBundle();
     const total = scope.length, done = scope.filter((i) => i.done).length;
     $("count").textContent = done + "/" + total;
@@ -953,6 +969,7 @@ col.c-sused { width: 30%; }
   $("f-region").addEventListener("change", (e) => { state.region = e.target.value; render(); });
   $("f-time").addEventListener("change", (e) => { state.time = e.target.value; render(); });
   $("f-group").addEventListener("change", (e) => { state.bundle = e.target.value; render(); });
+  $("art-groups").addEventListener("click", (e) => { const b = e.target.closest("[data-fam]"); if (!b) return; state.fam = b.dataset.fam; renderControls(); render(); });
   $("f-rarity").addEventListener("change", (e) => { state.rarity = e.target.value; render(); });
   // the filter button shows or hides the row of dropdowns; remembered per browser
   function setFilters(open) {
@@ -963,7 +980,7 @@ col.c-sused { width: 30%; }
   try { if (localStorage.getItem("filtersOpen")) setFilters(true); } catch (_) {}
   $("f-bait").addEventListener("change", (e) => { state.bait = e.target.value; render(); });
   $("clear").addEventListener("click", () => {
-    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" }); try { localStorage.setItem("bundle", ""); } catch (_) {}
+    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "", fam: "" }); try { localStorage.setItem("bundle", ""); } catch (_) {}
     $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; $("f-rarity").value = ""; ddTime.sync(); ddLoc.sync(); ddRar.sync(); renderControls(); render();
   });
   $("rows").addEventListener("click", async (e) => {
@@ -1009,7 +1026,7 @@ col.c-sused { width: 30%; }
       if (state.page !== page) {
         // switching between the two tables: start with clean filters
         state.page = page;
-        Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" });
+        Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "", fam: "" });
         $("q").value = ""; $("f-time").value = ""; $("f-region").value = ""; $("f-rarity").value = "";
         ddTime.sync(); ddLoc.sync(); ddRar.sync(); renderControls(); render();
       }
@@ -1156,7 +1173,7 @@ col.c-sused { width: 30%; }
   $("rows").addEventListener("change", (e) => { const c = e.target.closest(".ing-ck"); if (c) toggleHave(c.dataset.item, c.dataset.have, c.checked); });
   // open the table with a fresh set of filters
   function goToTable(f) {
-    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "" }, f);
+    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", rarity: "", bundle: "", fam: "" }, f);
     state.page = "kilima-bundles";
     state.tab = f.tab || "open";
     $("q").value = state.q; $("f-time").value = state.time; $("f-region").value = state.region; $("f-rarity").value = state.rarity; ddTime.sync(); ddLoc.sync(); ddRar.sync();
