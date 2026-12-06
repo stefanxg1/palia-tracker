@@ -199,6 +199,7 @@ span.ing:has(.ing-b:hover, .ing-b:focus-visible) { box-shadow: inset 0 0 0 1px v
 .ing-ck:checked { background-color: var(--crop); border-color: var(--crop); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%23111317' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .ing.have { background: var(--crop-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crop) 45%, transparent); }
 .ing.have .ing-q { color: var(--crop); }
+.ing.ing.hit { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .ing-list li.have .ing-name { text-decoration: line-through; color: var(--muted); }
 .ing-list li.have .ing-q, .ing-list li.have img { opacity: .5; }
 .ing-list li[data-ing]:hover .ing-name, .ing-list li[data-ing]:focus-visible .ing-name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -698,7 +699,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const ingCompact = (list, owner, it) => '<span class="ings">' + list.map((g) => { const a = ingAttrs(g, owner), tag = a ? 'button type="button"' : "span";
     const face = (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span>', tip = ' data-tip="' + esc(g.qty + "× " + g.name) + '"';
     if (it) { const on = hasIt(it, g.name);
-      return '<span class="ing' + (on ? " have" : "") + '"><' + (a ? 'button type="button" class="ing-b"' : 'span class="ing-b"') + a + tip + '>' + face + '</' + (a ? "button" : "span") + '>' +
+      const hit = state.q.trim() && g.name.toLowerCase().includes(state.q.trim().toLowerCase());
+      return '<span class="ing' + (on ? " have" : "") + (hit ? " hit" : "") + '"><' + (a ? 'button type="button" class="ing-b"' : 'span class="ing-b"') + a + tip + '>' + face + '</' + (a ? "button" : "span") + '>' +
         '<input type="checkbox" class="ing-ck" data-have="' + esc(g.name) + '" data-item="' + esc(it.id) + '" aria-label="' + esc("Have " + g.name) + '"' + (on ? " checked" : "") + '></span>'; }
     return '<' + tag + ' class="ing"' + a + tip + '>' + face + '</' + (a ? "button" : "span") + '>'; }).join("") + '</span>';
   const ingList = (list, owner, it) => '<ul class="ing-list">' + list.map((g) => { const a = owner === false ? "" : ingAttrs(g, owner), on = hasIt(it, g.name);
@@ -822,7 +824,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       if (state.bait === "__yes" && !needsBait(it.bait)) return false;
       if (state.bait === "__no" && needsBait(it.bait)) return false;
       if (state.bait && !state.bait.startsWith("__") && it.bait !== state.bait) return false;
-      if (q && ![it.name, it.type, it.location, it.bait, it.time, it.region].join(" ").toLowerCase().includes(q)) return false;
+      // relics (and recipes) also match by ingredient name
+      if (q && ![it.name, it.type, it.location, it.bait, it.time, it.region].concat(hasIng(it) ? it.ingredients.map((g) => g.name) : []).join(" ").toLowerCase().includes(q)) return false;
       return true;
     });
   }
@@ -1061,6 +1064,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       const art = page.endsWith("-artifacts"), relic = page.endsWith("-relics");
       $("page-kilima-bundles").classList.toggle("art-mode", art);
       $("page-kilima-bundles").classList.toggle("relic-mode", relic);
+      $("q").placeholder = relic ? "Search Relic or Ingredient…" : "Search Item, Location, Bait…";
       // artifact pages: Item, Rarity and Reward share the width equally
       $("cols").innerHTML = art ? '<col class="c-pic"><col class="c-aitem"><col><col class="c-done">'
         : relic ? '<col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc"><col class="c-ing"><col class="c-done">'
