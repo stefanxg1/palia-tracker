@@ -25,7 +25,7 @@
 }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; }
-.app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; }
 .side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line);
   padding: 24px 14px 24px max(14px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 22px; }
 .brand { font-family: var(--display); font-size: 1.35rem; font-weight: 700; padding: 0 10px; letter-spacing: .01em; }
@@ -36,7 +36,8 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
 .main { min-width: 0; }
 .nav-item { display: flex; align-items: center; gap: 10px; }
-.nav-txt { flex: 1; min-width: 0; }
+.nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-tag { flex: none; }
 .nav-ic { width: 18px; height: 18px; flex: none; opacity: .85; }
 .nav-item[aria-current="page"] .nav-ic { color: var(--accent); opacity: 1; }
 .nav-group { padding-top: 14px; }
@@ -266,7 +267,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.2 10 3.5l6.8 5.7"/><path d="M5 8v8.5h3.8v-4.6h2.4v4.6H15V8"/></svg><span class="nav-txt">Kilima Bundles</span></a>
     <a href="#winters-wonder" class="nav-item" data-page="winters-wonder"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6M3.2 8.6l2.5-.4-.9-2.4M16.8 11.4l-2.5.4.9 2.4M3.2 11.4l2.5.4-.9 2.4M16.8 8.6l-2.5-.4.9-2.4"/></svg><span class="nav-txt">Winter's Wonder</span><span class="nav-tag">Soon</span></a>
   </nav>
-  <button class="nav-item nav-btn" id="imp-open" type="button">Import Items</button>
+  <button class="nav-item nav-btn" id="imp-open" type="button"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M6.2 8.8 10 12.6l3.8-3.8"/><path d="M3.5 12.5v2.7a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-2.7"/></svg><span class="nav-txt">Import Items</span></button>
 </aside>
 <main class="main">
 <div class="wrap page" id="page-dashboard" hidden>
