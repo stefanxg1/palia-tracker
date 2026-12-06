@@ -40,8 +40,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag { flex: none; }
 .art-mode .filter-btn, .art-mode #filters, .art-mode #type-chips, .art-mode #clear { display: none !important; }
-td.det-cell { color: var(--muted); font-size: .85rem; line-height: 1.5; }
-col.c-det { width: 46%; }
+td.rew-cell { font-weight: 600; }
 #lb-card.single { width: min(480px, 100%); }
 #lb-card.single .lb-cols { grid-template-columns: minmax(0, 1fr); }
 .nav-parent { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
@@ -857,7 +856,7 @@ Example reply:
         state.tab === "open" && !filtering ? emptyState("done", "Everything collected. Bundle complete!", true) :
         state.tab === "done" && !done ? emptyState("clock", "Nothing collected yet. Tick an item when you find it in game.") :
         emptyState("search", "No items match these filters.");
-      $("rows").innerHTML = '<tr><td colspan="7" class="empty">' + es + '</td></tr>';
+      $("rows").innerHTML = '<tr><td colspan="' + (artMode() ? 5 : 7) + '" class="empty">' + es + '</td></tr>';
       return;
     }
     let html = "", region = null;
@@ -867,15 +866,15 @@ Example reply:
       const r = it.region || "";
       if (r !== region) {
         region = r;
-        html += '<tr class="group"><td colspan="7">' + esc(r || "Location Not Specified") + '<span class="gc">' + counts[r] + '</span></td></tr>';
+        html += '<tr class="group"><td colspan="' + (artMode() ? 5 : 7) + '">' + esc(r || "Location Not Specified") + '<span class="gc">' + counts[r] + '</span></td></tr>';
       }
       const c = state.confirmDel === it.id;
       html += '<tr class="' + (it.done ? "done" : "") + '" data-id="' + esc(it.id) + '">' +
         '<td class="pic">' + (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + '</td>' +
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
-        '<td>' + locCell(it) + '</td>' +
-        (artMode() ? '<td class="det-cell">' + cell(it.details) + '</td>' :
+        (artMode() ? '' : '<td>' + locCell(it) + '</td>') +
+        (artMode() ? '<td class="rew-cell">' + (it.reward ? esc(it.reward) : '<span class="dim">—</span>') + '</td>' :
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>') +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
@@ -940,8 +939,10 @@ Example reply:
       // artifact pages: no filters, and a Details column instead of Time and Bait
       const art = page !== "kilima-bundles";
       $("page-kilima-bundles").classList.toggle("art-mode", art);
-      $("cols").innerHTML = '<col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc">' + (art ? '<col class="c-det">' : '<col class="c-time"><col class="c-bait">') + '<col class="c-done">';
-      $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th><th>Location</th>' + (art ? '<th>Details</th>' : '<th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
+      // artifact pages: Item, Rarity and Reward share the width equally
+      $("cols").innerHTML = art ? '<col class="c-pic"><col><col><col><col class="c-done">'
+        : '<col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc"><col class="c-time"><col class="c-bait"><col class="c-done">';
+      $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th>' + (art ? '<th>Reward for the Set</th>' : '<th>Location</th><th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
       if (state.page !== page) {
         // switching between the two tables: start with clean filters
         state.page = page;
