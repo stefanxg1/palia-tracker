@@ -134,6 +134,16 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
   border-top: 1px solid var(--line); padding-top: 14px; }
 .lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+.ings { display: flex; flex-wrap: wrap; gap: 4px; }
+.ing { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 4px; border-radius: 8px; background: var(--chip); font-size: .8rem; }
+.ing .ticon { width: 18px; height: 18px; }
+.ing-n { font-weight: 600; padding-left: 3px; }
+.ing-q { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ing-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; width: 100%; }
+.ing-list li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; }
+.ing-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ing-list .ing-q { white-space: nowrap; }
+.ing-dot { width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--chip); }
 .lb-facts dd { margin: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .lb-actions { display: flex; gap: 10px; align-items: stretch; margin-top: 22px; width: 100%; }
 .lb-actions > button { flex: 1 1 0; min-width: 0; }
@@ -163,7 +173,7 @@ td.empty .es { padding: 44px 16px; }
   .nav { flex-direction: row; align-items: center; gap: 6px; }
   .nav-label { display: none; }
 }
-.wrap { max-width: 1640px; margin: 0 auto; padding-block: 28px 48px;
+.wrap { max-width: 1800px; margin: 0 auto; padding-block: 28px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex; flex-direction: column; gap: 18px; }
 
@@ -206,7 +216,7 @@ h1 { font-family: var(--display); font-size: 2rem; margin: 0; line-height: 1.1; 
 .filter-btn[aria-expanded="true"] svg { color: var(--accent); }
 .filter-btn .dot { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: #e5484d; border: 2px solid var(--bg); }
 table { table-layout: fixed; }
-col.c-pic { width: 76px; } col.c-item { width: 270px; } col.c-bait { width: 15%; } col.c-time { width: 250px; }
+col.c-pic { width: 76px; } col.c-item { width: 270px; } col.c-bait { width: 22%; } col.c-time { width: 250px; }
 td.time-cell { white-space: nowrap; } col.c-done { width: 76px; } col.c-rar { width: 150px; }
 td { overflow-wrap: anywhere; }
 .filters .clear.off { visibility: hidden; }
@@ -421,7 +431,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   <div class="table-box">
     <table>
       <colgroup><col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc"><col class="c-time"><col class="c-bait"><col class="c-done"></colgroup>
-      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th><th>Location</th><th>Time</th><th>Bait</th><th class="c">Done</th></tr></thead>
+      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th><th>Location</th><th>Time</th><th>Bait / Ingredients</th><th class="c">Done</th></tr></thead>
       <tbody id="rows"><tr><td colspan="7" class="empty" id="loading">Loading your bundle list…</td></tr></tbody>
     </table>
   </div>
@@ -471,6 +481,10 @@ I will send you screenshots from the game. For every item in them, reply with ON
             "Morning, Day & Evening". Use "" if not mentioned.
   rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
             "Legendary". Leave "" for quest items or if not shown.
+  ingredients  Food Recipes only: the base ingredients and amounts needed to cook it,
+            as a list like [{ "name": "Potato", "qty": 1 }, { "name": "Wild Garlic", "qty": 1 }].
+            Use the raw ingredients from the recipe on palia.wiki.gg (e.g. "Any Salt",
+            "Chapaa Meat"), not half-cooked steps. Leave it out for everything else.
   qty       How many the bundle needs, only if more than 1 (e.g. medallions need 6).
             Leave it out otherwise.
 
@@ -573,6 +587,13 @@ Example reply:
     night: '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.8 13.6A6.2 6.2 0 0 1 8.4 3.2a6.6 6.6 0 1 0 8.4 8.4 6.2 6.2 0 0 1-3 2z" fill="#a9b9ec"/><circle cx="15" cy="5" r=".9" fill="#a9b9ec"/></svg>'
   };
   const timeIcons = (t) => { const s = String(t || "").toLowerCase(); const out = ["morning", "day", "evening", "night"].filter((k) => new RegExp("\\b" + k + "\\b").test(s)).map((k) => TIME_SVG[k]); return out.length ? '<span class="tday">' + out.join("") + '</span>' : ""; };
+  // recipe ingredients: icon from the library when there is one ("Any Salt" uses the salt icon)
+  const ING_ALIAS = { mushroom: "mushrooms" };
+  const ingIcon = (name) => { let k = slug(name).replace(/^any-/, ""); k = ING_ALIAS[k] || k; return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : ""; };
+  const hasIng = (it) => Array.isArray(it.ingredients) && it.ingredients.length > 0;
+  // compact form for the table: icon (or name) with the amount, full name on hover
+  const ingCompact = (list) => '<span class="ings">' + list.map((g) => '<span class="ing" title="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></span>').join("") + '</span>';
+  const ingList = (list) => '<ul class="ing-list">' + list.map((g) => '<li>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>').join("") + '</ul>';
   const withIcon = (icon, text) => '<span class="iv">' + icon + esc(text) + '</span>';
   // empty states: an icon with a short line of text under it
   const ES_ICONS = {
@@ -770,7 +791,7 @@ Example reply:
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
         '<td>' + cell(it.location) + '</td>' +
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
-        '<td>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>' +
+        '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>' +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
         '</tr>';
     }
@@ -868,8 +889,9 @@ Example reply:
     const dash = '<span class="dim">—</span>';
     $("lb-facts").innerHTML =
       '<dt>Location</dt><dd>' + (loc ? esc(loc) : dash) + '</dd>' +
+      (hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients) + '</dd>' :
       '<dt>Bait</dt><dd>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : dash) + '</dd>' +
-      '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>';
+      '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>');
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
     $("lb-toggle").hidden = !col;
     // map links to palia.th.gl, searched for this item; the item's own area first
@@ -934,7 +956,7 @@ Example reply:
 
   // import items pasted from an AI
   const REGIONS = { kilima: "Kilima", bahari: "Bahari", "bahari bay": "Bahari", "home plot": "Home Plot", home: "Home Plot" };
-  const FIELDS = ["name", "type", "bundle", "region", "location", "bait", "time", "rarity", "qty", "icon"];
+  const FIELDS = ["name", "type", "bundle", "region", "location", "bait", "time", "rarity", "qty", "icon", "ingredients"];
   function parseImport(text) {
     const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
     let data = JSON.parse((fence ? fence[1] : text).trim());
@@ -954,7 +976,7 @@ Example reply:
       const name = String(raw?.name ?? "").trim();
       if (!name || !String(raw?.bundle ?? "").trim()) { skipped.push(name || "an item without a name"); continue; }
       const id = slug(name), data = {};
-      for (const f of FIELDS) if (raw[f] !== undefined && raw[f] !== null) data[f] = f === "qty" ? (Number(raw[f]) || 1) : String(raw[f]).trim();
+      for (const f of FIELDS) if (raw[f] !== undefined && raw[f] !== null) data[f] = f === "qty" ? (Number(raw[f]) || 1) : f === "ingredients" ? (Array.isArray(raw[f]) ? raw[f].filter((g) => g && g.name).map((g) => ({ name: String(g.name).trim(), qty: Number(g.qty) || 1 })) : []) : String(raw[f]).trim();
       if ("region" in data) data.region = REGIONS[data.region.toLowerCase()] || "";
       try {
         if (state.items.some((i) => i.id === id)) { await col.doc(id).update(data); updated++; }

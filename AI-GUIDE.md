@@ -55,6 +55,10 @@ I will send you screenshots from the game. For every item in them, reply with ON
             "Morning, Day & Evening". Use "" if not mentioned.
   rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
             "Legendary". Leave "" for quest items or if not shown.
+  ingredients  Food Recipes only: the base ingredients and amounts needed to cook it,
+            as a list like [{ "name": "Potato", "qty": 1 }, { "name": "Wild Garlic", "qty": 1 }].
+            Use the raw ingredients from the recipe on palia.wiki.gg (e.g. "Any Salt",
+            "Chapaa Meat"), not half-cooked steps. Leave it out for everything else.
   qty       How many the bundle needs, only if more than 1 (e.g. medallions need 6).
             Leave it out otherwise.
 
