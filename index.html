@@ -392,7 +392,6 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 /* Search: centered start screen, then a results table */
 .s-home { min-height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px 0 8vh; }
 .s-logo { width: min(340px, 80%); height: auto; }
-.s-title { font-family: var(--display); font-size: 2.4rem; line-height: 1.1; margin: 0; }
 .s-form { width: min(680px, 100%); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: border-color .15s, box-shadow .15s; }
 .s-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
 .s-form > svg { width: 22px; height: 22px; flex: none; color: var(--muted); }
@@ -494,10 +493,9 @@ col.c-sused { width: 30%; }
 <div class="wrap page" id="page-search" hidden>
   <section class="s-home" id="s-home">
     <img class="s-logo" src="logo.webp" alt="Palia Tracker" width="340" height="113">
-    <h1 class="s-title">Search for Anything</h1>
     <form class="s-form" id="s-form" role="search">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="m12.8 12.8 4 4"/></svg>
-      <input type="search" id="s-q" placeholder="Items, artifacts, relics, villagers, fish, bugs…" aria-label="Search for anything" autocomplete="off" enterkeyhint="search">
+      <input type="search" id="s-q" placeholder="Search for anything..." aria-label="Search for anything" autocomplete="off" enterkeyhint="search">
       <button type="button" class="s-mic" id="s-mic" aria-label="Search by voice" title="Search by voice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
       <button type="submit" class="s-go">Search</button>
     </form>
@@ -718,8 +716,7 @@ col.c-sused { width: 30%; }
   const timeIcons = (t) => { const s = String(t || "").toLowerCase(); const out = ["morning", "day", "evening", "night"].filter((k) => new RegExp("\\b" + k + "\\b").test(s)).map((k) => TIME_SVG[k]); return out.length ? '<span class="tday">' + out.join("") + '</span>' : ""; };
   // recipe ingredients: icon from the library when there is one ("Any Salt" uses the salt icon)
   const ING_ALIAS = { mushroom: "mushrooms" };
-  // icons/pack.json: villager gift pictures in one file (the artifact can't hold that many separate files); loaded with the Weekly Gifts page
-  var PACK = {}, packAsked = false;
+  var PACK = {}, packAsked = false; // old picture pack, no longer used: every gift picture is a file in icons/
   const ingIcon = (name) => { let k = slug(name).replace(/^any-/, ""); k = ING_ALIAS[k] || k; return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : PACK[k] ? '<img class="ticon" src="' + PACK[k] + '" alt="" width="16" height="16">' : ""; };
   const hasIng = (it) => Array.isArray(it.ingredients) && it.ingredients.length > 0;
   // compact form for the table: icon (or name) with the amount, full name on hover
@@ -1035,10 +1032,8 @@ col.c-sused { width: 30%; }
     .then(([v, w]) => { VIL = v; WEEK = w; renderGifts(); }).catch(() => { $("vg-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the villagers.</td></tr>'; });
   const giftIcon = (name, icon) => { const k = icon || slug(name); return ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || VIL.icons[k] || ""; };
   let vilCur = null;
-  function loadPack() {
-    if (packAsked) return; packAsked = true;
-    fetch("icons/pack.json").then((r) => r.json()).then((d) => { PACK = d; renderGifts(); renderSearch(); if (!$("vil").hidden && vilCur) openVillager(vilCur, true); }).catch(() => { packAsked = false; });
-  }
+  // every gift picture is a file in icons/ now (PACK stays empty; kept so older lookups still work)
+  function loadPack() {}
   const giftDone = (v) => { const it = state.items.find((i) => i.id === v.id); return !!(it && it.done && WEEK && it.week === WEEK.start); };
   const HEART = '<svg class="vg-heart" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14z" fill="currentColor"/></svg>';
   // opt.check: villager id, adds a checkbox (weekly wants in the table); opt.got: crossed out (weekly wants in the card)

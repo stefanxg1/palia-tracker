@@ -17,6 +17,5 @@ Items already in `ingredients.json` (hand-written) and existing `maplinks.json` 
 
 ## Pictures
 
-The artifact can hold at most 512 files, so gift pictures that aren't in `icons/` live in **`icons/pack.json`**
-(`{slug: data URL}`): small th.gl WebP icons where they exist, otherwise the wiki picture resized to 96px.
-The page loads it when the Weekly Gifts page opens. `tools/villagers/build.py` treats pack entries as present.
+Gift pictures are files in `icons/<slug>.png` (128px, from the wiki's File:<Name>.png) and are listed in `icons/index.json`.
+They used to be packed into `icons/pack.json` as small compressed images because claude.ai artifacts limited the file count; that file is gone.

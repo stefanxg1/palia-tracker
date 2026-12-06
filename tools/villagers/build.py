@@ -126,9 +126,6 @@ week = {"start": wd["timestamp"] // 1000 * 1000, "end": wd["timestamp"] // 1000 
 
 # icons: reuse icons/<slug>.png, else wiki 128px thumb into icons/, else th.gl webp into icons/<slug>.webp
 have = set(json.load(open(R + "/icons/index.json", encoding="utf-8")))
-# pictures already in icons/pack.json (one file holding many gift pictures) count as present too
-try: have |= set(json.load(open(R + "/icons/pack.json", encoding="utf-8")))
-except OSError: pass
 rev = {}
 for k, v in names.items():
     if k.startswith("DA_ItemType"): rev.setdefault(v, k)
