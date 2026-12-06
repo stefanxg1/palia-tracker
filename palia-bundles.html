@@ -50,14 +50,17 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .card-head h2 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
 .card-note { font-size: .8rem; color: var(--muted); }
 .easy { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.easy-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; text-align: left; padding: 8px; border: 0; border-radius: 10px;
-  background: none; color: var(--fg); font: inherit; cursor: pointer; transition: background .12s; }
+.easy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border-radius: 10px; transition: background .12s; }
 .easy-row:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.easy-main { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; text-align: left; padding: 8px; border: 0;
+  background: none; color: var(--fg); font: inherit; cursor: pointer; border-radius: 10px; }
+.easy-row .check { margin-right: 10px; width: 28px; height: 28px; }
+.easy-text { display: flex; flex-direction: column; min-width: 0; }
 .easy-row img, .easy-row .ph { width: 44px; height: 44px; border-radius: 9px; background: var(--chip); padding: 3px; object-fit: contain; }
-.easy-name { font-weight: 700; }
-.easy-loc { font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.easy-name { font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.easy-loc { display: block; font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chips-sm { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.chip-sm { font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+.chip-sm { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--chip); color: var(--muted); }
 .hbars { display: flex; flex-direction: column; gap: 4px; }
 .hbar { display: grid; grid-template-columns: minmax(0, 1fr) 54px; grid-template-areas: "name num" "track track"; gap: 5px 10px; padding: 6px 8px; border-radius: 9px;
   border: 0; background: none; color: var(--fg); font: inherit; text-align: left; width: 100%; }
@@ -69,7 +72,26 @@ button.hbar:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surfa
 .hbar-fill { display: block; height: 100%; border-radius: 4px; background: var(--accent); min-width: 0; transition: width .3s; }
 .hbar.complete .hbar-num { color: var(--crop); font-weight: 700; }
 .hbar.complete .hbar-fill { background: var(--crop); }
-.type-line { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.type-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.type-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--fg); font: 600 .8rem var(--body); cursor: pointer; transition: border-color .12s, background .12s; }
+.type-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ticon { width: 16px; height: 16px; flex: none; object-fit: contain; vertical-align: -3px; }
+.tag .ticon { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+.chip .ticon { margin-right: 6px; }
+.card-full { grid-column: 1 / -1; }
+.recent { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.recent li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.recent img, .recent .ph { width: 40px; height: 40px; border-radius: 8px; background: var(--chip); padding: 3px; object-fit: contain; }
+.recent-name { font-weight: 700; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent-when { font-size: .78rem; color: var(--muted); }
+.recent .undo { border: 0; background: none; color: var(--accent); font: 700 .8rem var(--body); cursor: pointer; padding: 6px; border-radius: 8px; }
+.recent .undo:hover { background: var(--accent-soft); }
+.recent .dash-empty { grid-column: 1 / -1; border: 0; display: block; }
+.lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 8px 0 0; width: 100%; text-align: left; font-size: .88rem; }
+.lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+.lb-facts dd { margin: 0; overflow-wrap: anywhere; }
+.lb-actions { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
 .dash-empty { color: var(--muted); font-size: .9rem; padding: 8px; }
 @media (max-width: 900px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } .card-tall { grid-row: auto; } }
 .nav-tag { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
@@ -157,7 +179,7 @@ form.grid .dd-btn { background: var(--bg); border-radius: 8px; padding: 8px 10px
 
 /* picture viewer */
 .lb { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(8 12 10 / .6); padding: 24px; backdrop-filter: blur(3px); }
-.lb-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 28px 22px; width: min(380px, 100%);
+.lb-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 28px 22px; width: min(440px, 100%);
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
 .lb-card img { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
 .lb-card .ph { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; font-size: 2.5rem; }
@@ -254,7 +276,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 
   <div class="dash-grid">
     <section class="card card-tall" aria-labelledby="easy-title">
-      <div class="card-head"><h2 id="easy-title">Easiest Next Items</h2><span class="card-note">Most common first; no bait, no cooking, any time of day</span></div>
+      <div class="card-head"><h2 id="easy-title">Easiest Next Items</h2><span class="card-note">Common, no bait, any time of day first. Click one to see it in the table.</span></div>
       <ol class="easy" id="easy"></ol>
     </section>
     <section class="card" aria-labelledby="bp-title">
@@ -265,6 +287,10 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       <div class="card-head"><h2 id="where-title">Where to Go</h2><span class="card-note">Items still to find in each area</span></div>
       <div class="hbars" id="region-bars"></div>
       <div class="type-line" id="type-line"></div>
+    </section>
+    <section class="card card-full" aria-labelledby="recent-title">
+      <div class="card-head"><h2 id="recent-title">Recently Collected</h2><span class="card-note">Ticked something by mistake? Undo it here.</span></div>
+      <ul class="recent" id="recent"></ul>
     </section>
   </div>
 </div>
@@ -406,6 +432,11 @@ Example reply:
     <div id="lb-pic"></div>
     <div class="lb-name" id="lb-name"></div>
     <div class="lb-meta" id="lb-meta"></div>
+    <dl class="lb-facts" id="lb-facts"></dl>
+    <div class="lb-actions">
+      <button class="btn" id="lb-toggle" type="button"></button>
+      <button class="clear" id="lb-goto" type="button">Show in Table</button>
+    </div>
   </div>
 </div>
 
@@ -423,6 +454,11 @@ Example reply:
     for (const it of state.items) { const src = iconOf(it); if (src && !preloaded.has(src)) { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); preloaded.set(src, im); } }
   }
   fetch("icons/index.json").then((r) => r.json()).then((list) => { ICONS = new Set(list); preload(); render(); }).catch(() => {});
+  // Skill icons from the game (palia.wiki.gg) mark each item type; medallions get a simple drawn medal
+  const TYPE_ICONS = { fish: "fish", bug: "bug", crop: "crop", "food recipe": "food-recipe", other: "other" };
+  const MEDAL_SVG = '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#c9a24a"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#7a5c1c" stroke-width="1.4"/><path d="M10 6.6l1 2.1 2.3.3-1.7 1.6.4 2.3L10 11.8l-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#7a5c1c"/></svg>';
+  const typeIcon = (t) => { const k = TYPE_ICONS[String(t || "").toLowerCase()]; return k ? '<img class="ticon" src="icons/types/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : String(t || "").toLowerCase() === "medallion" ? MEDAL_SVG : ""; };
+  Object.values(TYPE_ICONS).forEach((k) => { const im = new Image(); im.src = "icons/types/" + k + ".png"; });
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
   const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", confirmDel: null };
   const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
@@ -466,7 +502,7 @@ Example reply:
     $("f-bundle").value = state.bundle; ddBundle.sync();
     const types = [...new Set(state.items.map((i) => i.type).filter(Boolean))].sort();
     $("type-chips").innerHTML = ['<button class="chip" data-type="" aria-pressed="' + (!state.type) + '">All Types</button>']
-      .concat(types.map((t) => '<button class="chip" data-type="' + esc(t) + '" aria-pressed="' + (state.type === t) + '">' + esc(t) + '</button>')).join("");
+      .concat(types.map((t) => '<button class="chip" data-type="' + esc(t) + '" aria-pressed="' + (state.type === t) + '">' + typeIcon(t) + esc(t) + '</button>')).join("");
     const baits = [...new Set(state.items.map((i) => i.bait).filter(needsBait))].sort();
     const sel = $("f-bait");
     sel.innerHTML = '<option value="">Any Bait</option><option value="__yes">Needs Bait</option><option value="__no">No Bait Needed</option>' +
@@ -500,7 +536,7 @@ Example reply:
     const pct = total ? Math.round(done / total * 100) : 0;
     const tag = opts.button ? "button" : "div";
     const label = opts.label ?? (done + "/" + total);
-    return '<' + tag + ' class="hbar' + (opts.complete ? " complete" : "") + '"' + (opts.button ? ' type="button" data-bundle="' + esc(name) + '"' : "") +
+    return '<' + tag + ' class="hbar' + (opts.complete ? " complete" : "") + '"' + (opts.button ? ' type="button" ' + opts.button : "") +
       ' title="' + esc(opts.title || "") + '"><span class="hbar-name">' + esc(name) + '</span><span class="hbar-num">' + esc(label) + '</span>' +
       '<span class="hbar-track"><span class="hbar-fill" style="width:' + (opts.width ?? pct) + '%"></span></span></' + tag + '>';
   }
@@ -524,10 +560,11 @@ Example reply:
     // easiest next items
     const easy = left.slice().sort((a, b) => effort(a) - effort(b) || String(a.name).localeCompare(b.name)).slice(0, 7);
     $("easy").innerHTML = easy.length ? easy.map((it) =>
-      '<li><button class="easy-row" type="button" data-open="' + esc(it.id) + '">' +
+      '<li class="easy-row"><button class="easy-main" type="button" data-goto="' + esc(it.id) + '" title="Show ' + esc(it.name) + ' in the table">' +
       (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="44" height="44" decoding="sync">' : '<span class="ph">?</span>') +
-      '<span><span class="easy-name">' + esc(it.name) + '</span><span class="easy-loc" title="' + esc(it.location || "") + '">' + esc([it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ") || "—") + '</span>' +
-      '<span class="chips-sm">' + chipsFor(it).map((c) => '<span class="chip-sm">' + esc(c) + '</span>').join("") + '</span></span></button></li>').join("")
+      '<span class="easy-text"><span class="easy-name">' + esc(it.name) + '</span><span class="easy-loc" title="' + esc(it.location || "") + '">' + esc([it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ") || "—") + '</span>' +
+      '<span class="chips-sm"><span class="chip-sm">' + typeIcon(it.type) + esc(it.type) + '</span>' + chipsFor(it).map((c) => '<span class="chip-sm">' + esc(c) + '</span>').join("") + '</span></span></button>' +
+      '<button class="check" role="checkbox" aria-checked="false" aria-label="Mark ' + esc(it.name) + ' as collected" title="Mark as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></li>').join("")
       : '<li class="dash-empty">' + (total ? "Nothing left to find. Every item is collected!" : "No items yet.") + '</li>';
 
     // bundle progress: unfinished bundles closest to done first, finished ones last
@@ -538,7 +575,7 @@ Example reply:
     });
     $("bundle-bars").innerHTML = order.length ? order.map((b) => {
       const { done: d, total: t } = bundles[b], c = d === t;
-      return hbar(b, d, t, { button: true, complete: c, label: c ? "Done" : d + "/" + t, title: b + ": " + d + " of " + t + " collected (" + Math.round(d / t * 100) + "%)" });
+      return hbar(b, d, t, { button: 'data-bundle="' + esc(b) + '"', complete: c, label: c ? "Done" : d + "/" + t, title: b + ": " + d + " of " + t + " collected (" + Math.round(d / t * 100) + "%)" });
     }).join("") : '<div class="dash-empty">No bundles yet.</div>';
 
     // where to go: remaining items per area, scaled to the busiest area
@@ -546,9 +583,22 @@ Example reply:
     for (const it of left) { const r = it.region || "Not Specified"; regions[r] = (regions[r] || 0) + 1; }
     const rKeys = Object.keys(regions).sort((a, b) => (REGION_ORDER[a] ?? 9) - (REGION_ORDER[b] ?? 9));
     const max = Math.max(1, ...Object.values(regions));
-    $("region-bars").innerHTML = rKeys.length ? rKeys.map((r) => hbar(r, regions[r], max, { label: regions[r] + (regions[r] === 1 ? " item" : " items"), width: regions[r] / max * 100, title: regions[r] + " items still to find in " + r })).join("")
+    $("region-bars").innerHTML = rKeys.length ? rKeys.map((r) => hbar(r, regions[r], max, { button: r in REGION_ORDER ? 'data-region="' + esc(r) + '"' : "", label: regions[r] + (regions[r] === 1 ? " item" : " items"), width: regions[r] / max * 100, title: regions[r] + " items still to find in " + r })).join("")
       : '<div class="dash-empty">Nothing left to find.</div>';
-    $("type-line").textContent = left.length ? "Still to find: " + Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => n + " " + t).join(" · ") : "";
+    $("type-line").innerHTML = left.length ? Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([t, n]) =>
+      '<button class="type-pill" type="button" data-type="' + esc(t) + '" title="Show ' + esc(t) + ' still to find">' + typeIcon(t) + n + " " + esc(t) + '</button>').join("") : "";
+
+    // recently collected (items ticked since this feature arrived carry a doneAt time)
+    const recent = all.filter((i) => i.done && i.doneAt).sort((a, b) => b.doneAt - a.doneAt).slice(0, 6);
+    $("recent").innerHTML = recent.length ? recent.map((it) => '<li>' +
+      (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="40" height="40" decoding="sync">' : '<span class="ph">?</span>') +
+      '<div style="min-width:0"><div class="recent-name">' + esc(it.name) + '</div><div class="recent-when">' + esc(ago(it.doneAt)) + (it.bundle ? " · " + esc(it.bundle) : "") + '</div></div>' +
+      '<button class="undo" type="button" data-toggle="' + esc(it.id) + '">Undo</button></li>').join("")
+      : '<li class="dash-empty">Items you tick off will show up here.</li>';
+  }
+  function ago(ts) {
+    const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000);
+    return days <= 0 ? "Today" : days === 1 ? "Yesterday" : days + " days ago";
   }
 
   function render() {
@@ -583,7 +633,7 @@ Example reply:
       const c = state.confirmDel === it.id;
       html += '<tr class="' + (it.done ? "done" : "") + '" data-id="' + esc(it.id) + '">' +
         '<td class="pic">' + (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
-        '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + esc(it.type) + '</span>' + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
+        '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
         '<td>' + cell(it.location) + '</td>' +
         '<td>' + cell(it.bait) + '</td>' +
         '<td>' + cell(it.time) + '</td>' +
@@ -617,13 +667,7 @@ Example reply:
   });
   $("rows").addEventListener("click", async (e) => {
     const t = e.target.closest("[data-toggle]");
-    if (t && col) {
-      const it = state.items.find((i) => i.id === t.dataset.toggle); if (!it) return;
-      it.done = !it.done; render();
-      try { await col.doc(it.id).update({ done: it.done }); }
-      catch (err) { it.done = !it.done; render(); $("status").textContent = "Couldn't save that change. Try again."; }
-      return;
-    }
+    if (t) { toggleDone(t.dataset.toggle); return; }
     const tr = e.target.closest("tr[data-id]");
     if (tr) openViewer(tr.dataset.id);
   });
@@ -639,23 +683,59 @@ Example reply:
   window.addEventListener("hashchange", route);
   route();
 
-  $("easy").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openViewer(b.dataset.open); });
-  $("bundle-bars").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-bundle]"); if (!b) return;
-    state.bundle = b.dataset.bundle; state.tab = "open"; try { localStorage.setItem("bundle", state.bundle); } catch (_) {}
-    renderControls(); render(); location.hash = "kilima-bundles";
+  // tick an item on or off from anywhere (table, dashboard, picture card)
+  async function toggleDone(id) {
+    const it = state.items.find((i) => i.id === id); if (!it || !col) return;
+    const prev = { done: it.done, doneAt: it.doneAt };
+    it.done = !it.done; it.doneAt = it.done ? Date.now() : null;
+    render(); if (!$("lb").hidden && viewing === id) fillViewer(it);
+    try { await col.doc(id).update({ done: it.done, doneAt: it.doneAt }); }
+    catch (err) { Object.assign(it, prev); render(); $("status").textContent = "Couldn't save that change. Try again."; }
+  }
+  // open the table with a fresh set of filters
+  function goToTable(f) {
+    Object.assign(state, { q: "", type: "", region: "", time: "", bait: "", bundle: "" }, f);
+    state.tab = f.tab || "open";
+    $("q").value = state.q; $("f-time").value = state.time; $("f-region").value = state.region; ddTime.sync(); ddLoc.sync();
+    try { localStorage.setItem("bundle", state.bundle); localStorage.setItem("tab", state.tab); } catch (_) {}
+    renderControls(); render(); location.hash = "kilima-bundles"; window.scrollTo(0, 0);
+  }
+  $("page-dashboard").addEventListener("click", (e) => {
+    const el = e.target.closest("[data-toggle],[data-goto],[data-bundle],[data-region],[data-type]"); if (!el) return;
+    if (el.dataset.toggle) toggleDone(el.dataset.toggle);
+    else if (el.dataset.goto) { const it = state.items.find((i) => i.id === el.dataset.goto); if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" }); }
+    else if (el.dataset.bundle) goToTable({ bundle: el.dataset.bundle });
+    else if (el.dataset.region) goToTable({ region: el.dataset.region });
+    else if (el.dataset.type) goToTable({ type: el.dataset.type });
+  });
+  // press / to jump to the search box
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden || !$("imp").hidden) return;
+    e.preventDefault(); if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
   });
 
   // picture viewer
-  let lastFocus = null;
-  function openViewer(id) {
-    const it = state.items.find((i) => i.id === id); if (!it) return;
-    lastFocus = document.activeElement;
+  let lastFocus = null, viewing = null;
+  function fillViewer(it) {
     $("lb-pic").innerHTML = iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
     $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
-    $("lb-meta").textContent = [it.type, it.bundle].filter(Boolean).join(" · ") + (iconOf(it) ? "" : " · No picture yet");
+    $("lb-meta").innerHTML = typeIcon(it.type) + " " + esc([it.type, it.rarity, it.bundle].filter(Boolean).join(" · ")) + (iconOf(it) ? "" : " · No picture yet");
+    const facts = [["Location", [it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ")], ["Bait", it.bait], ["Time", it.time]];
+    $("lb-facts").innerHTML = facts.map(([k, v]) => '<dt>' + k + '</dt><dd>' + (needsBait(v) ? esc(v) : '<span class="dim">—</span>') + '</dd>').join("");
+    $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
+    $("lb-toggle").hidden = !col;
+  }
+  function openViewer(id) {
+    const it = state.items.find((i) => i.id === id); if (!it) return;
+    lastFocus = document.activeElement; viewing = id;
+    fillViewer(it);
     $("lb").hidden = false; $("lb-card").focus({ preventScroll: true });
   }
+  $("lb-toggle").addEventListener("click", () => { if (viewing) toggleDone(viewing); });
+  $("lb-goto").addEventListener("click", () => {
+    const it = state.items.find((i) => i.id === viewing); closeViewer();
+    if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" });
+  });
   function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
   $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.closest("#lb-x")) closeViewer(); });
 
