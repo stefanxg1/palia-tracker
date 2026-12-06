@@ -40,6 +40,9 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag { flex: none; }
 .art-mode .filter-btn, .art-mode #filters, .art-mode #type-chips, .art-mode #clear { display: none !important; }
+col.c-aitem { width: 340px; }
+#page-kilima-bundles:not(.art-mode) .toolbar .dd { display: none; }
+.toolbar .dd { width: 220px; }
 .grp { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .grp .rew { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 700; font-size: .85rem; }
 .rew { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 8px; background: var(--chip); cursor: default; }
@@ -435,6 +438,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h14l-5.4 6.4v4.6l-3.2 1.6v-6.2z"/></svg>
         <span class="filter-label">Filters</span><span class="dot" id="filter-dot" hidden></span>
       </button>
+      <select id="f-group" aria-label="Group"><option value="">All Groups</option></select>
       <input type="search" id="q" placeholder="Search Item, Location, Bait…" aria-label="Search">
     </div>
   </div>
@@ -739,6 +743,8 @@ Example reply:
     if (state.bundle && !bundles.includes(state.bundle)) state.bundle = "";
     $("f-bundle").innerHTML = '<option value="">All Bundles</option>' + bundles.map((b) => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join("");
     $("f-bundle").value = state.bundle; ddBundle.sync();
+    $("f-group").innerHTML = '<option value="">All Groups</option>' + bundles.map((b) => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join("");
+    $("f-group").value = state.bundle; ddGroup.sync();
     const types = [...new Set(pageItems().map((i) => i.type).filter(Boolean))].sort();
     $("type-chips").innerHTML = ['<button class="chip" data-type="" aria-pressed="' + (!state.type) + '">All Types</button>']
       .concat(types.map((t) => '<button class="chip" data-type="' + esc(t) + '" aria-pressed="' + (state.type === t) + '">' + typeIcon(t) + esc(t) + '</button>')).join("");
@@ -916,6 +922,7 @@ Example reply:
   $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("f-region").addEventListener("change", (e) => { state.region = e.target.value; render(); });
   $("f-time").addEventListener("change", (e) => { state.time = e.target.value; render(); });
+  $("f-group").addEventListener("change", (e) => { state.bundle = e.target.value; render(); });
   $("f-rarity").addEventListener("change", (e) => { state.rarity = e.target.value; render(); });
   // the filter button shows or hides the row of dropdowns; remembered per browser
   function setFilters(open) {
@@ -956,7 +963,7 @@ Example reply:
       const art = page !== "kilima-bundles";
       $("page-kilima-bundles").classList.toggle("art-mode", art);
       // artifact pages: Item, Rarity and Reward share the width equally
-      $("cols").innerHTML = art ? '<col class="c-pic"><col><col><col class="c-done">'
+      $("cols").innerHTML = art ? '<col class="c-pic"><col class="c-aitem"><col><col class="c-done">'
         : '<col class="c-pic"><col class="c-item"><col class="c-rar"><col class="c-loc"><col class="c-time"><col class="c-bait"><col class="c-done">';
       $("thead").innerHTML = '<tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Rarity</th>' + (art ? '' : '<th>Location</th><th>Time</th><th>Bait / Ingredients</th>') + '<th class="c">Done</th></tr>';
       if (state.page !== page) {
@@ -1094,7 +1101,11 @@ Example reply:
   });
   $("lb-goto").addEventListener("click", () => {
     const it = state.items.find((i) => i.id === viewing); closeViewer();
-    if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" });
+    if (it && it.page === "artifacts") {
+      // stay on the artifact page and search for it there
+      state.q = it.name; $("q").value = it.name; state.tab = it.done ? "all" : "open";
+      location.hash = it.region === "Elderwood" ? "elderwood-artifacts" : "highlands-artifacts"; render();
+    } else if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" });
   });
   function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
   $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.closest("#lb-x")) closeViewer(); });
@@ -1190,7 +1201,7 @@ Example reply:
     });
     const d = { wrap, sync, close }; dropdowns.push(d); sync(); return d;
   }
-  const ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait")), ddRar = enhance($("f-rarity"));
+  const ddGroup = enhance($("f-group")), ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait")), ddRar = enhance($("f-rarity"));
   document.addEventListener("click", (e) => dropdowns.forEach((d) => { if (!d.wrap.contains(e.target)) d.close(); }));
   document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("lb").hidden) closeViewer(); else if (!$("imp").hidden) closeImport(); });
 
