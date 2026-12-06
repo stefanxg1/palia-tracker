@@ -56,7 +56,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
   background: none; color: var(--fg); font: inherit; cursor: pointer; border-radius: 10px; }
 .easy-row .check { margin-right: 10px; width: 28px; height: 28px; }
 .easy-text { display: flex; flex-direction: column; min-width: 0; }
-.easy-row img, .easy-row .ph { width: 44px; height: 44px; border-radius: 9px; background: var(--chip); padding: 3px; object-fit: contain; }
+.easy-main > img, .easy-main > .ph { width: 44px; height: 44px; border-radius: 9px; background: var(--chip); padding: 3px; object-fit: contain; }
 .easy-name { font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .easy-loc { display: block; font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chips-sm { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
@@ -77,6 +77,16 @@ button.hbar:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surfa
   color: var(--fg); font: 600 .8rem var(--body); cursor: pointer; transition: border-color .12s, background .12s; }
 .type-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
 .ticon { width: 16px; height: 16px; flex: none; object-fit: contain; vertical-align: -3px; }
+img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; border-radius: 0; aspect-ratio: auto; }
+.iv { display: inline-flex; align-items: center; gap: 5px; }
+.tday { display: inline-flex; gap: 2px; }
+.rar { display: inline-flex; align-items: center; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+.rar-common { background: #2a2d33; color: #b5bbc4; }
+.rar-uncommon { background: #1d3125; color: #8fd8a0; }
+.rar-rare { background: #172c42; color: #82bdf5; }
+.rar-epic { background: #2c2244; color: #c7a2f7; }
+.rar-legendary { background: #3a2a12; color: #f4bd5c; }
+.tag + .rar { margin-left: 4px; vertical-align: 1px; }
 .tag .ticon { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
 .chip .ticon { margin-right: 6px; }
 .card-full { grid-column: 1 / -1; }
@@ -88,10 +98,13 @@ button.hbar:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surfa
 .recent .undo { border: 0; background: none; color: var(--accent); font: 700 .8rem var(--body); cursor: pointer; padding: 6px; border-radius: 8px; }
 .recent .undo:hover { background: var(--accent-soft); }
 .recent .dash-empty { grid-column: 1 / -1; border: 0; display: block; }
-.lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 8px 0 0; width: 100%; text-align: left; font-size: .88rem; }
+.lb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
+  border-top: 1px solid var(--line); padding-top: 14px; }
 .lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
-.lb-facts dd { margin: 0; overflow-wrap: anywhere; }
-.lb-actions { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.lb-facts dd { margin: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lb-actions { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 12px; flex-wrap: wrap; width: 100%; }
+.lb-actions .btn { flex: 1 1 auto; }
 .dash-empty { color: var(--muted); font-size: .9rem; padding: 8px; }
 @media (max-width: 900px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } .card-tall { grid-row: auto; } }
 .nav-tag { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
@@ -181,8 +194,8 @@ form.grid .dd-btn { background: var(--bg); border-radius: 8px; padding: 8px 10px
 .lb { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(8 12 10 / .6); padding: 24px; backdrop-filter: blur(3px); }
 .lb-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 28px 22px; width: min(440px, 100%);
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
-.lb-card img { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
-.lb-card .ph { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; font-size: 2.5rem; }
+#lb-pic img { display: block; width: 200px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
+#lb-pic .ph { width: 200px; max-width: 100%; height: auto; aspect-ratio: 1; font-size: 2.5rem; }
 .lb-card:focus { outline: none; }
 .imp-card { width: min(600px, 100%); align-items: stretch; text-align: left; gap: 10px; }
 .imp-card .lb-name { margin-top: 0; }
@@ -284,7 +297,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       <div class="hbars" id="bundle-bars"></div>
     </section>
     <section class="card" aria-labelledby="where-title">
-      <div class="card-head"><h2 id="where-title">Where to Go</h2><span class="card-note">Items still to find in each area</span></div>
+      <div class="card-head"><h2 id="where-title">Where to Go</h2><span class="card-note">Collected per area, fewest left first. Click one to open it.</span></div>
       <div class="hbars" id="region-bars"></div>
       <div class="type-line" id="type-line"></div>
     </section>
@@ -431,7 +444,7 @@ Example reply:
     <button class="lb-x" id="lb-x" aria-label="Close">×</button>
     <div id="lb-pic"></div>
     <div class="lb-name" id="lb-name"></div>
-    <div class="lb-meta" id="lb-meta"></div>
+    <div class="lb-chips" id="lb-meta"></div>
     <dl class="lb-facts" id="lb-facts"></dl>
     <div class="lb-actions">
       <button class="btn" id="lb-toggle" type="button"></button>
@@ -459,6 +472,22 @@ Example reply:
   const MEDAL_SVG = '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#c9a24a"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#7a5c1c" stroke-width="1.4"/><path d="M10 6.6l1 2.1 2.3.3-1.7 1.6.4 2.3L10 11.8l-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#7a5c1c"/></svg>';
   const typeIcon = (t) => { const k = TYPE_ICONS[String(t || "").toLowerCase()]; return k ? '<img class="ticon" src="icons/types/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : String(t || "").toLowerCase() === "medallion" ? MEDAL_SVG : ""; };
   Object.values(TYPE_ICONS).forEach((k) => { const im = new Image(); im.src = "icons/types/" + k + ".png"; });
+  // rarity chip in the game's colours
+  const rarityChip = (r) => r ? '<span class="rar rar-' + esc(String(r).toLowerCase()) + '">' + esc(r) + '</span>' : "";
+  // bait icon: the bait's own item picture when the library has it
+  const baitIcon = (b) => {
+    const k = /glow/i.test(b || "") ? "glow-worm" : /worm/i.test(b || "") ? "worm" : /honey/i.test(b || "") ? "honey-lure" : slug(b);
+    return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : "";
+  };
+  // time of day icons: sunrise, sun, sunset, moon
+  const TIME_SVG = {
+    morning: '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14h14" stroke="#f2b56b" stroke-width="1.8" stroke-linecap="round"/><path d="M6 14a4 4 0 0 1 8 0" fill="#f2b56b"/><path d="M10 4.5v2M4.6 7.6l1.4 1.2M15.4 7.6 14 8.8" stroke="#f2b56b" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 17h3" stroke="#f2b56b" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    day: '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.8" fill="#f5cf4a"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4" stroke="#f5cf4a" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    evening: '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13h14" stroke="#ec8f6a" stroke-width="1.8" stroke-linecap="round"/><path d="M6 13a4 4 0 0 1 8 0" fill="#ec8f6a"/><path d="M5 16.2h10M7.5 18.6h5" stroke="#ec8f6a" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><path d="M10 4v2.2M4.6 6.8l1.4 1.2M15.4 6.8 14 8" stroke="#ec8f6a" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    night: '<svg class="ticon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.8 13.6A6.2 6.2 0 0 1 8.4 3.2a6.6 6.6 0 1 0 8.4 8.4 6.2 6.2 0 0 1-3 2z" fill="#a9b9ec"/><circle cx="15" cy="5" r=".9" fill="#a9b9ec"/></svg>'
+  };
+  const timeIcons = (t) => { const s = String(t || "").toLowerCase(); const out = ["morning", "day", "evening", "night"].filter((k) => new RegExp("\\b" + k + "\\b").test(s)).map((k) => TIME_SVG[k]); return out.length ? '<span class="tday">' + out.join("") + '</span>' : ""; };
+  const withIcon = (icon, text) => '<span class="iv">' + icon + esc(text) + '</span>';
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
   const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", confirmDel: null };
   const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
@@ -524,13 +553,14 @@ Example reply:
     return e;
   }
   function chipsFor(it) {
-    const t = (it.type || "").toLowerCase(), c = [];
-    if (it.rarity) c.push(it.rarity);
-    if (t === "fish") c.push(needsBait(it.bait) ? it.bait : "No Bait");
-    if (t === "fish" || t === "bug") c.push(needsBait(it.time) ? it.time : "Any Time");
-    if (t.includes("recipe")) c.push("Cooking");
-    if ((it.qty || 1) > 1) c.push("×" + it.qty);
-    return c;
+    const t = (it.type || "").toLowerCase(), c = [], chip = (h) => '<span class="chip-sm">' + h + '</span>';
+    c.push(chip(typeIcon(it.type) + esc(it.type)));
+    if (it.rarity) c.push(rarityChip(it.rarity));
+    if (t === "fish") c.push(chip(needsBait(it.bait) ? baitIcon(it.bait) + esc(it.bait) : "No Bait"));
+    if (t === "fish" || t === "bug") c.push(chip(needsBait(it.time) ? timeIcons(it.time) + esc(it.time) : "Any Time"));
+    if (t.includes("recipe")) c.push(chip("Cooking"));
+    if ((it.qty || 1) > 1) c.push(chip("×" + esc(it.qty)));
+    return c.join("");
   }
   function hbar(name, done, total, opts = {}) {
     const pct = total ? Math.round(done / total * 100) : 0;
@@ -563,7 +593,7 @@ Example reply:
       '<li class="easy-row"><button class="easy-main" type="button" data-goto="' + esc(it.id) + '" title="Show ' + esc(it.name) + ' in the table">' +
       (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="44" height="44" decoding="sync">' : '<span class="ph">?</span>') +
       '<span class="easy-text"><span class="easy-name">' + esc(it.name) + '</span><span class="easy-loc" title="' + esc(it.location || "") + '">' + esc([it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ") || "—") + '</span>' +
-      '<span class="chips-sm"><span class="chip-sm">' + typeIcon(it.type) + esc(it.type) + '</span>' + chipsFor(it).map((c) => '<span class="chip-sm">' + esc(c) + '</span>').join("") + '</span></span></button>' +
+      '<span class="chips-sm">' + chipsFor(it) + '</span></span></button>' +
       '<button class="check" role="checkbox" aria-checked="false" aria-label="Mark ' + esc(it.name) + ' as collected" title="Mark as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></li>').join("")
       : '<li class="dash-empty">' + (total ? "Nothing left to find. Every item is collected!" : "No items yet.") + '</li>';
 
@@ -578,13 +608,16 @@ Example reply:
       return hbar(b, d, t, { button: 'data-bundle="' + esc(b) + '"', complete: c, label: c ? "Done" : d + "/" + t, title: b + ": " + d + " of " + t + " collected (" + Math.round(d / t * 100) + "%)" });
     }).join("") : '<div class="dash-empty">No bundles yet.</div>';
 
-    // where to go: remaining items per area, scaled to the busiest area
+    // where to go: collected out of total per area; fewest items left first, finished areas last
     const regions = {};
-    for (const it of left) { const r = it.region || "Not Specified"; regions[r] = (regions[r] || 0) + 1; }
-    const rKeys = Object.keys(regions).sort((a, b) => (REGION_ORDER[a] ?? 9) - (REGION_ORDER[b] ?? 9));
-    const max = Math.max(1, ...Object.values(regions));
-    $("region-bars").innerHTML = rKeys.length ? rKeys.map((r) => hbar(r, regions[r], max, { button: r in REGION_ORDER ? 'data-region="' + esc(r) + '"' : "", label: regions[r] + (regions[r] === 1 ? " item" : " items"), width: regions[r] / max * 100, title: regions[r] + " items still to find in " + r })).join("")
-      : '<div class="dash-empty">Nothing left to find.</div>';
+    for (const it of all) { const r = it.region || "Not Specified"; (regions[r] ||= { done: 0, total: 0 }).total++; if (it.done) regions[r].done++; }
+    const leftIn = (r) => regions[r].total - regions[r].done;
+    const rKeys = Object.keys(regions).sort((a, b) => ((leftIn(a) === 0) - (leftIn(b) === 0)) || leftIn(a) - leftIn(b) || (REGION_ORDER[a] ?? 9) - (REGION_ORDER[b] ?? 9));
+    $("region-bars").innerHTML = rKeys.length ? rKeys.map((r) => {
+      const { done: d, total: t } = regions[r], c = d === t;
+      return hbar(r, d, t, { button: r in REGION_ORDER ? 'data-region="' + esc(r) + '"' : "", complete: c, label: c ? "Done" : d + "/" + t,
+        title: r + ": " + d + " of " + t + " collected, " + (t - d) + " left" });
+    }).join("") : '<div class="dash-empty">No items yet.</div>';
     $("type-line").innerHTML = left.length ? Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([t, n]) =>
       '<button class="type-pill" type="button" data-type="' + esc(t) + '" title="Show ' + esc(t) + ' still to find">' + typeIcon(t) + n + " " + esc(t) + '</button>').join("") : "";
 
@@ -633,10 +666,10 @@ Example reply:
       const c = state.confirmDel === it.id;
       html += '<tr class="' + (it.done ? "done" : "") + '" data-id="' + esc(it.id) + '">' +
         '<td class="pic">' + (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
-        '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
+        '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + rarityChip(it.rarity) + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
         '<td>' + cell(it.location) + '</td>' +
-        '<td>' + cell(it.bait) + '</td>' +
-        '<td>' + cell(it.time) + '</td>' +
+        '<td>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>' +
+        '<td>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
         '</tr>';
     }
@@ -719,9 +752,14 @@ Example reply:
   function fillViewer(it) {
     $("lb-pic").innerHTML = iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
     $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
-    $("lb-meta").innerHTML = typeIcon(it.type) + " " + esc([it.type, it.rarity, it.bundle].filter(Boolean).join(" · ")) + (iconOf(it) ? "" : " · No picture yet");
-    const facts = [["Location", [it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ")], ["Bait", it.bait], ["Time", it.time]];
-    $("lb-facts").innerHTML = facts.map(([k, v]) => '<dt>' + k + '</dt><dd>' + (needsBait(v) ? esc(v) : '<span class="dim">—</span>') + '</dd>').join("");
+    $("lb-meta").innerHTML = '<span class="chip-sm">' + typeIcon(it.type) + esc(it.type) + '</span>' + rarityChip(it.rarity) +
+      (it.bundle ? '<span class="chip-sm">' + esc(it.bundle) + '</span>' : "") + (iconOf(it) ? "" : '<span class="chip-sm">No picture yet</span>');
+    const loc = [it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ");
+    const dash = '<span class="dim">—</span>';
+    $("lb-facts").innerHTML =
+      '<dt>Location</dt><dd>' + (loc ? esc(loc) : dash) + '</dd>' +
+      '<dt>Bait</dt><dd>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : dash) + '</dd>' +
+      '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>';
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
     $("lb-toggle").hidden = !col;
   }
