@@ -103,6 +103,28 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .recent .undo:hover { background: var(--accent-soft); }
 .recent .dash-empty { grid-column: 1 / -1; border: 0; display: block; padding: 0; }
 .lb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#lb-card { width: min(860px, 100%); padding: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.lb-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; width: 100%; align-items: stretch; }
+.lb-info { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; padding-top: 8px; }
+.lb-map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px 22px; border-radius: 14px;
+  border: 1px solid var(--line); min-width: 0;
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px, var(--bg); }
+.lb-map-ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.lb-map-ic svg { width: 28px; height: 28px; }
+.lb-map-title { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; }
+.lb-map-note { margin: 0; color: var(--muted); font-size: .88rem; max-width: 32ch; }
+.lb-map-links { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 280px; margin-top: 4px; }
+.map-link { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--surface);
+  font: 700 .9rem var(--body); text-decoration: none; transition: filter .15s; }
+.map-link:hover { filter: brightness(1.08); }
+.map-link svg { width: 15px; height: 15px; }
+.lb-map-more { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px; }
+.lb-map-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lb-map-other { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.map-chip { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 600 .8rem var(--body); text-decoration: none; transition: background .15s; }
+.map-chip:hover { background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
+.lb-map-src { margin: 6px 0 0; font-size: .74rem; color: var(--muted); max-width: 34ch; }
+@media (max-width: 720px) { .lb-cols { grid-template-columns: minmax(0, 1fr); } }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
   border-top: 1px solid var(--line); padding-top: 14px; }
 .lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
@@ -484,13 +506,25 @@ Example reply:
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-name">
   <div class="lb-card" id="lb-card" tabindex="-1">
     <button class="lb-x" id="lb-x" aria-label="Close">×</button>
-    <div id="lb-pic"></div>
-    <div class="lb-name" id="lb-name"></div>
-    <div class="lb-chips" id="lb-meta"></div>
-    <dl class="lb-facts" id="lb-facts"></dl>
-    <div class="lb-actions">
-      <button class="btn-sec" id="lb-goto" type="button">Show in Table</button>
-      <button class="btn" id="lb-toggle" type="button"></button>
+    <div class="lb-cols">
+      <div class="lb-info">
+        <div id="lb-pic"></div>
+        <div class="lb-name" id="lb-name"></div>
+        <div class="lb-chips" id="lb-meta"></div>
+        <dl class="lb-facts" id="lb-facts"></dl>
+        <div class="lb-actions">
+          <button class="btn-sec" id="lb-goto" type="button">Show in Table</button>
+          <button class="btn" id="lb-toggle" type="button"></button>
+        </div>
+      </div>
+      <aside class="lb-map" aria-labelledby="lb-map-title">
+        <div class="lb-map-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <div class="lb-map-title" id="lb-map-title">View on Map</div>
+        <p class="lb-map-note" id="lb-map-note"></p>
+        <div class="lb-map-links" id="lb-map-links"></div>
+        <div class="lb-map-more"><span class="lb-map-label">Other maps</span><div class="lb-map-other" id="lb-map-other"></div></div>
+        <p class="lb-map-src">Opens the interactive map on palia.th.gl in a new tab, already searched for this item.</p>
+      </aside>
     </div>
   </div>
 </div>
@@ -827,7 +861,16 @@ Example reply:
       '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>';
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
     $("lb-toggle").hidden = !col;
+    // map links to palia.th.gl, searched for this item; the item's own area first
+    const main = it.region && MAPS_BY_REGION[it.region] ? [MAPS_BY_REGION[it.region]] : ["Kilima Village", "Bahari Bay"];
+    const mapUrl = (m) => "https://palia.th.gl/maps/" + encodeURIComponent(m) + "?search=" + encodeURIComponent(it.name);
+    const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
+    $("lb-map-note").textContent = "See where to find " + it.name + (main.length === 1 ? " in " + main[0] + "." : ".");
+    $("lb-map-links").innerHTML = main.map((m) => '<a class="map-link" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener">Open ' + esc(m) + ' Map' + ext + '</a>').join("");
+    $("lb-map-other").innerHTML = ALL_MAPS.filter((m) => !main.includes(m)).map((m) => '<a class="map-chip" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener">' + esc(m) + '</a>').join("");
   }
+  const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot" };
+  const ALL_MAPS = ["Kilima Village", "Bahari Bay", "Elderwood", "Housing Plot"];
   function openViewer(id) {
     const it = state.items.find((i) => i.id === id); if (!it) return;
     lastFocus = document.activeElement; viewing = id;
