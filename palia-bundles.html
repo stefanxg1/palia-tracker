@@ -108,7 +108,8 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .lb-info { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; padding-top: 8px; }
 .lb-map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px 22px; border-radius: 14px;
   border: 1px solid var(--line); min-width: 0;
-  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px, var(--bg); }
+  --grid: color-mix(in srgb, var(--line) 45%, transparent);
+  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, var(--bg); }
 .lb-map-ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
 .lb-map-ic svg { width: 28px; height: 28px; }
 .lb-map-title { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; }
@@ -528,8 +529,6 @@ Example reply:
         <div class="lb-map-title" id="lb-map-title">View on Map</div>
         <p class="lb-map-note" id="lb-map-note"></p>
         <div class="lb-map-links" id="lb-map-links"></div>
-        <div class="lb-map-more"><span class="lb-map-label">More</span><div class="lb-map-other" id="lb-map-other"></div></div>
-        <p class="lb-map-src" id="lb-map-src">Opens the interactive map on palia.th.gl, already searched for this item.</p>
       </aside>
     </div>
   </div>
@@ -872,27 +871,23 @@ Example reply:
     const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
     const ml = MAPLINKS[slug(it.name)];
     const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" ? ext : "") + '</a>';
-    let links = "", other = "", note, copyUrl = "";
+    let links, note;
     if (ml && ml.spots.length) {
-      note = it.name + " has " + ml.spots.map((p) => p.count + (p.count === 1 ? " spot" : " spots") + " in " + p.map).join(" and ") + ". The map opens with all of them marked and nothing else.";
+      const n = ml.spots.reduce((a, p) => a + p.count, 0);
+      note = n + (n === 1 ? " spot" : " spots");
       links = ml.spots.map((p) => link("map-link", p.url, "Open " + p.map + " Map")).join("");
-      other = link("map-chip", ml.db, "All spots and details");
-      copyUrl = ml.spots[0].url;
     } else if (ml) {
-      note = it.name + " isn't found out in the world. Its page shows how to get it.";
+      note = "Not found out in the world";
       links = link("map-link", ml.db, "Open Item Page");
-      copyUrl = ml.db;
     } else {
-      note = "There's no map link for " + it.name + " yet. You can still open a map and look around.";
-      other = ALL_MAPS.map((m) => link("map-chip", "https://palia.th.gl/maps/" + encodeURIComponent(m), m)).join("");
+      const m = MAPS_BY_REGION[it.region] || "Kilima Village";
+      note = "No spots yet";
+      links = link("map-link", "https://palia.th.gl/maps/" + encodeURIComponent(m), "Open " + m + " Map");
     }
     $("lb-map-note").textContent = note;
-    $("lb-map-links").innerHTML = links + (copyUrl ? '<button class="map-copy" type="button" id="lb-map-copy" data-url="' + esc(copyUrl) + '">Copy link</button>' : "");
-    $("lb-map-other").innerHTML = other;
-    $("lb-map-other").parentElement.hidden = !other;
-    $("lb-map-src").textContent = "Opens palia.th.gl in a new tab.";
+    $("lb-map-links").innerHTML = links;
   }
-  const ALL_MAPS = ["Kilima Village", "Bahari Bay", "Elderwood", "Housing Plot"];
+  const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot" };
   let MAPLINKS = {};
   fetch("maplinks.json").then((r) => r.json()).then((d) => { MAPLINKS = d; }).catch(() => {});
   function openViewer(id) {
@@ -904,7 +899,7 @@ Example reply:
   $("lb-toggle").addEventListener("click", () => { if (viewing) toggleDone(viewing); });
   // Map links: try opening a new tab ourselves; if the viewer blocks it, show the link ready to copy
   const showLink = (url, why) => {
-    const note = $("lb-map-src");
+    const note = $("lb-map-note");
     note.innerHTML = esc(why) + '<span class="map-url">' + esc(url) + '</span>';
     const r = document.createRange(); r.selectNodeContents(note.querySelector(".map-url")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
   };
