@@ -41,7 +41,9 @@ I will send you screenshots from the game. For every item in them, reply with ON
   region    Where to get it: "Kilima", "Bahari" or "Home Plot" (things you grow).
             Leave "" if unknown.
   location  Where exactly. For fish and bugs, the place from the description, written like
-            "Kilima Lake", "Bahari Rivers", "Bahari Bay – Caves", "Fields of Kilima".
+            "Kilima Lake", "Fields of Kilima", "Bahari Bay – Rivers", "Bahari Bay – Caves".
+            Anything in Bahari always starts with "Bahari Bay", then a dash and the
+            specific place.
             For Food Recipes, where to GET THE RECIPE, e.g.
             "Recipe: Reth's Cooking Guild Store, 1,500 Gold (Cooking Lv 6)". Search the web
             (the official wiki is palia.wiki.gg) if the screenshot doesn't say.
