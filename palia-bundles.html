@@ -135,8 +135,10 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   border-top: 1px solid var(--line); padding-top: 14px; }
 .lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
 .ings { display: flex; flex-wrap: wrap; gap: 4px; }
-.ing { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 4px; border-radius: 8px; background: var(--chip); font-size: .8rem; }
-.ing .ticon { width: 18px; height: 18px; }
+.ing { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 5px; border-radius: 8px; background: var(--chip); font-size: .88rem; cursor: default; }
+.ing img.ticon { width: 22px; height: 22px; }
+.ing:hover { background: color-mix(in srgb, var(--fg) 9%, var(--chip)); }
+.tip { position: fixed; z-index: 60; pointer-events: none; padding: 5px 9px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 700 .8rem var(--body); white-space: nowrap; box-shadow: 0 6px 18px rgb(0 0 0 / .35); transform: translate(-50%, calc(-100% - 8px)); }
 .ing-n { font-weight: 600; padding-left: 3px; }
 .ing-q { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 .ing-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; width: 100%; }
@@ -592,7 +594,7 @@ Example reply:
   const ingIcon = (name) => { let k = slug(name).replace(/^any-/, ""); k = ING_ALIAS[k] || k; return ICONS.has(k) ? '<img class="ticon" src="icons/' + k + '.png" alt="" width="16" height="16" decoding="sync">' : ""; };
   const hasIng = (it) => Array.isArray(it.ingredients) && it.ingredients.length > 0;
   // compact form for the table: icon (or name) with the amount, full name on hover
-  const ingCompact = (list) => '<span class="ings">' + list.map((g) => '<span class="ing" title="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></span>').join("") + '</span>';
+  const ingCompact = (list) => '<span class="ings">' + list.map((g) => '<span class="ing" data-tip="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></span>').join("") + '</span>';
   const ingList = (list) => '<ul class="ing-list">' + list.map((g) => '<li>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>').join("") + '</ul>';
   const withIcon = (icon, text) => '<span class="iv">' + icon + esc(text) + '</span>';
   // empty states: an icon with a short line of text under it
@@ -877,6 +879,16 @@ Example reply:
     if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden || !$("imp").hidden) return;
     e.preventDefault(); if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
   });
+
+  // instant tooltip for anything with data-tip (ingredient tiles)
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest?.("[data-tip]");
+    if (!el) { tip.hidden = true; return; }
+    const r = el.getBoundingClientRect();
+    tip.textContent = el.dataset.tip; tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = r.top + "px"; tip.hidden = false;
+  });
+  document.addEventListener("scroll", () => { tip.hidden = true; }, true);
 
   // picture viewer
   let lastFocus = null, viewing = null;
