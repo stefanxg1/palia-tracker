@@ -134,6 +134,8 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
   border-top: 1px solid var(--line); padding-top: 14px; }
 .lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+.loc { display: inline-flex; align-items: center; gap: 8px; }
+.loc-ic { width: 18px; height: 18px; flex: none; color: var(--accent); }
 .ings { display: flex; flex-wrap: wrap; gap: 4px; }
 .ing { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 5px; border-radius: 8px; background: var(--chip); font-size: .88rem; cursor: default; }
 .ing img.ticon { width: 22px; height: 22px; }
@@ -597,6 +599,36 @@ Example reply:
   // compact form for the table: icon (or name) with the amount, full name on hover
   const ingCompact = (list) => '<span class="ings">' + list.map((g) => '<span class="ing" data-tip="' + esc(g.qty + "× " + g.name) + '">' + (ingIcon(g.name) || '<span class="ing-n">' + esc(g.name) + '</span>') + '<span class="ing-q">×' + esc(g.qty) + '</span></span>').join("") + '</span>';
   const ingList = (list) => '<ul class="ing-list">' + list.map((g) => '<li>' + (ingIcon(g.name) || '<i class="ing-dot"></i>') + '<span class="ing-name" title="' + esc(g.name) + '">' + esc(g.name) + '</span><span class="ing-q">×' + esc(g.qty) + '</span></li>').join("") + '</ul>';
+  // Location column: an icon for the kind of place, plus a short label (full details stay in the item card)
+  const LOC_SVG = {
+    kilima: '<path d="M3.2 9.2 10 3.5l6.8 5.7"/><path d="M5 8v8.5h3.8v-4.6h2.4v4.6H15V8"/>',
+    bahari: '<path d="M10 4.5V16"/><path d="M3.5 9.5a6.5 5 0 0 1 13 0z"/><path d="M2.5 16.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1"/>',
+    elderwood: '<path d="M10 2.8 5 9.2h2.4L4.2 13.5h11.6l-3.2-4.3H15z"/><path d="M10 13.5v3.7"/>',
+    highlands: '<path d="m2.5 16.5 5.3-9.3 3.4 5.6 1.8-3 4.5 6.7z"/><path d="m6.4 9.6 1.4 1 1.3-1.1"/>',
+    plot: '<path d="M10 17v-6"/><path d="M10 11c0-3 2-5 5.5-5 0 3.4-2 5-5.5 5z"/><path d="M10 13c0-2.4-1.6-4-4.5-4 0 2.7 1.6 4 4.5 4z"/><path d="M4 17h12"/>',
+    person: '<circle cx="10" cy="6.8" r="3.2"/><path d="M3.8 17c.6-3.4 3.1-5.2 6.2-5.2s5.6 1.8 6.2 5.2"/>',
+    guild: '<circle cx="10" cy="10" r="6.8"/><circle cx="10" cy="10" r="4.2"/><path d="M10 7.8v4.4"/>',
+    shop: '<path d="M3.5 8.2 4.8 3.8h10.4l1.3 4.4"/><path d="M3.5 8.2a2.2 2.2 0 0 0 4.3 0 2.2 2.2 0 0 0 4.4 0 2.2 2.2 0 0 0 4.3 0"/><path d="M4.6 10v6.5h10.8V10"/><path d="M8.3 16.5v-3.8h3.4v3.8"/>'
+  };
+  const REGION_KIND = { Kilima: "kilima", Bahari: "bahari", Elderwood: "elderwood", "Royal Highlands": "highlands", "Home Plot": "plot" };
+  const LOC_TITLE = { kilima: "Kilima", bahari: "Bahari Bay", elderwood: "Elderwood", highlands: "Royal Highlands", plot: "Home Plot", person: "From a person", guild: "Guild store", shop: "Shop" };
+  // spot = { kind, text } when set on the item; otherwise worked out from the region and location
+  function spotOf(it) {
+    if (it.spot && it.spot.kind) return it.spot;
+    const loc = String(it.location || "").trim();
+    const m = loc.match(/^recipe:\s*([^,(]+)/i);
+    if (m) {
+      const who = m[1].trim();
+      return { kind: /guild/i.test(who) ? "guild" : /shop|store|stall/i.test(who) ? "shop" : "person", text: who };
+    }
+    return { kind: REGION_KIND[it.region] || "", text: needsBait(loc) ? loc : (it.region || "") };
+  }
+  function locCell(it) {
+    const sp = spotOf(it);
+    if (!needsBait(sp.text)) return '<span class="dim">—</span>';
+    const ic = LOC_SVG[sp.kind] ? '<svg class="loc-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="' + esc(LOC_TITLE[sp.kind]) + '">' + LOC_SVG[sp.kind] + '</svg>' : "";
+    return '<span class="loc" data-tip="' + esc(LOC_TITLE[sp.kind] || "") + '">' + ic + '<span>' + esc(sp.text) + '</span></span>';
+  }
   const withIcon = (icon, text) => '<span class="iv">' + icon + esc(text) + '</span>';
   // empty states: an icon with a short line of text under it
   const ES_ICONS = {
@@ -793,7 +825,7 @@ Example reply:
         '<td class="pic">' + (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + '</td>' +
         '<td>' + (it.rarity ? rarityChip(it.rarity) : '<span class="dim">—</span>') + '</td>' +
-        '<td>' + cell(it.location) + '</td>' +
+        '<td>' + locCell(it) + '</td>' +
         '<td class="time-cell">' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
         '<td>' + (hasIng(it) ? ingCompact(it.ingredients) : needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>' +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
@@ -886,7 +918,7 @@ Example reply:
   const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
   document.addEventListener("mouseover", (e) => {
     const el = e.target.closest?.("[data-tip]");
-    if (!el) { tip.hidden = true; return; }
+    if (!el || !el.dataset.tip) { tip.hidden = true; return; }
     const r = el.getBoundingClientRect();
     tip.textContent = el.dataset.tip; tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = r.top + "px"; tip.hidden = false;
   });
