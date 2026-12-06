@@ -101,7 +101,7 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .recent-when { font-size: .78rem; color: var(--muted); }
 .recent .undo { border: 0; background: none; color: var(--accent); font: 700 .8rem var(--body); cursor: pointer; padding: 6px; border-radius: 8px; }
 .recent .undo:hover { background: var(--accent-soft); }
-.recent .dash-empty { grid-column: 1 / -1; border: 0; display: block; }
+.recent .dash-empty { grid-column: 1 / -1; border: 0; display: block; padding: 0; }
 .lb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
   border-top: 1px solid var(--line); padding-top: 14px; }
@@ -112,6 +112,12 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .btn-sec { background: var(--chip); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; font: 700 .9rem var(--body); padding: 10px 18px; cursor: pointer; transition: background .15s; }
 .btn-sec:hover { background: color-mix(in srgb, var(--fg) 9%, var(--chip)); }
 .dash-empty { color: var(--muted); font-size: .9rem; padding: 8px; }
+.es { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 16px; text-align: center; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.es-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--chip); display: grid; place-items: center; color: var(--muted); }
+.es-ic svg { width: 22px; height: 22px; }
+.es-ic.good { background: var(--crop-bg); color: var(--crop); }
+td.empty { padding: 0; }
+td.empty .es { padding: 44px 16px; }
 @media (max-width: 900px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } .card-tall { grid-row: auto; } }
 .nav-tag { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
 .soon { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 56px 24px;
@@ -524,6 +530,15 @@ Example reply:
   };
   const timeIcons = (t) => { const s = String(t || "").toLowerCase(); const out = ["morning", "day", "evening", "night"].filter((k) => new RegExp("\\b" + k + "\\b").test(s)).map((k) => TIME_SVG[k]); return out.length ? '<span class="tday">' + out.join("") + '</span>' : ""; };
   const withIcon = (icon, text) => '<span class="iv">' + icon + esc(text) + '</span>';
+  // empty states: an icon with a short line of text under it
+  const ES_ICONS = {
+    box: '<path d="M3.5 7.2 10 4l6.5 3.2v6.6L10 17l-6.5-3.2z"/><path d="M3.5 7.2 10 10.4l6.5-3.2M10 10.4V17"/>',
+    search: '<circle cx="9" cy="9" r="5"/><path d="m16.5 16.5-3.9-3.9"/>',
+    done: '<circle cx="10" cy="10" r="7"/><path d="m6.8 10.2 2.2 2.2 4.4-4.6"/>',
+    clock: '<circle cx="10" cy="10" r="7"/><path d="M10 6.2V10l2.6 1.6"/>',
+    flag: '<path d="M5 17V3.5M5 4h9l-1.8 3.2L14 10.4H5"/>'
+  };
+  const emptyState = (icon, text, good) => '<div class="es"><span class="es-ic' + (good ? " good" : "") + '"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ES_ICONS[icon] + '</svg></span><span>' + esc(text) + '</span></div>';
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
   const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", rarity: "", confirmDel: null };
   const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
@@ -632,7 +647,7 @@ Example reply:
       '<span class="easy-text"><span class="easy-name">' + esc(it.name) + '</span><span class="easy-loc" title="' + esc(it.location || "") + '">' + esc([it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ") || "—") + '</span>' +
       '<span class="chips-sm">' + chipsFor(it) + '</span></span></button>' +
       '<button class="check" role="checkbox" aria-checked="false" aria-label="Mark ' + esc(it.name) + ' as collected" title="Mark as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></li>').join("")
-      : '<li class="dash-empty">' + (total ? "Nothing left to find. Every item is collected!" : "No items yet.") + '</li>';
+      : '<li class="dash-empty">' + (total ? emptyState("done", "Nothing left to find. Every item is collected!", true) : emptyState("box", "No items yet.")) + '</li>';
 
     // bundle progress: unfinished bundles closest to done first, finished ones last
     const order = names.slice().sort((a, b) => {
@@ -643,7 +658,7 @@ Example reply:
     $("bundle-bars").innerHTML = order.length ? order.map((b) => {
       const { done: d, total: t } = bundles[b], c = d === t;
       return hbar(b, d, t, { button: 'data-bundle="' + esc(b) + '"', complete: c, label: c ? "Done" : d + "/" + t, title: b + ": " + d + " of " + t + " collected (" + Math.round(d / t * 100) + "%)" });
-    }).join("") : '<div class="dash-empty">No bundles yet.</div>';
+    }).join("") : emptyState("box", "No bundles yet.");
 
     // where to go: collected out of total per area; fewest items left first, finished areas last
     const regions = {};
@@ -654,7 +669,7 @@ Example reply:
       const { done: d, total: t } = regions[r], c = d === t;
       return hbar(r, d, t, { button: r in REGION_ORDER ? 'data-region="' + esc(r) + '"' : "", complete: c, label: c ? "Done" : d + "/" + t,
         title: r + ": " + d + " of " + t + " collected, " + (t - d) + " left" });
-    }).join("") : '<div class="dash-empty">No items yet.</div>';
+    }).join("") : emptyState("flag", "No items yet.");
     $("type-line").innerHTML = left.length ? Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([t, n]) =>
       '<button class="type-pill" type="button" data-type="' + esc(t) + '" title="Show ' + esc(t) + ' still to find">' + typeIcon(t) + n + " " + esc(t) + '</button>').join("") : "";
 
@@ -664,7 +679,7 @@ Example reply:
       (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="40" height="40" decoding="sync">' : '<span class="ph">?</span>') +
       '<div style="min-width:0"><div class="recent-name">' + esc(it.name) + '</div><div class="recent-when">' + esc(ago(it.doneAt)) + (it.bundle ? " · " + esc(it.bundle) : "") + '</div></div>' +
       '<button class="undo" type="button" data-toggle="' + esc(it.id) + '">Undo</button></li>').join("")
-      : '<li class="dash-empty">Items you tick off will show up here.</li>';
+      : '<li class="dash-empty">' + emptyState("clock", "Items you tick off will show up here.") + '</li>';
   }
   function ago(ts) {
     const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000);
@@ -687,11 +702,12 @@ Example reply:
 
     const list = sorted(filtered());
     if (!list.length) {
-      const msg = !total ? "No items yet. Add your first one below." :
-        state.tab === "open" && !(state.q || state.type || state.region || state.time || state.bait || state.rarity) ? "Everything collected. Bundle complete!" :
-        state.tab === "done" && !done ? "Nothing collected yet. Tick an item when you find it in game." :
-        "No items match these filters.";
-      $("rows").innerHTML = '<tr><td colspan="6" class="empty">' + msg + '</td></tr>';
+      const filtering = !!(state.q || state.type || state.region || state.time || state.bait || state.rarity);
+      const es = !total ? emptyState("box", "No items yet. Use Import Items in the sidebar to add some.") :
+        state.tab === "open" && !filtering ? emptyState("done", "Everything collected. Bundle complete!", true) :
+        state.tab === "done" && !done ? emptyState("clock", "Nothing collected yet. Tick an item when you find it in game.") :
+        emptyState("search", "No items match these filters.");
+      $("rows").innerHTML = '<tr><td colspan="6" class="empty">' + es + '</td></tr>';
       return;
     }
     let html = "", region = null;
