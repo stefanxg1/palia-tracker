@@ -1,5 +1,9 @@
+<meta charset="utf-8">
 <title>Palia Tracker</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111317">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
@@ -433,6 +437,25 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 .btn { transition: background .15s; }
 .btn:hover { background: color-mix(in srgb, var(--accent) 82%, white); }
 .btn:disabled { opacity: .6; cursor: default; }
+/* who is tracking: name, switch, export / import (bottom of the sidebar) */
+.who { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.who-name { font-size: .84rem; color: var(--muted); }
+.who-name b { color: var(--fg); font-weight: 700; }
+.who-btns { display: flex; gap: 6px; }
+.who-btns button { flex: 1; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; transition: background .15s; }
+.who-btns button:hover { background: var(--accent-soft); }
+.who-btns button:focus-visible, .pick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.credit { font-size: .72rem; color: var(--muted); padding: 0 4px; line-height: 1.4; }
+.credit a { color: inherit; }
+/* first visit: pick whose progress this browser keeps */
+.pick { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(4px); }
+.pick[hidden] { display: none; }
+.pick-card { width: min(420px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+.pick-card h2 { font-family: var(--display); font-size: 1.6rem; margin: 0; }
+.pick-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.pick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pick-btn { font: inherit; font-family: var(--display); font-size: 1.2rem; font-weight: 700; padding: 18px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; transition: background .15s; }
+.pick-btn:hover { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -460,7 +483,27 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="nav-label nav-group">Events</div>
     <a href="#winters-wonder" class="nav-item" data-page="winters-wonder"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6M3.2 8.6l2.5-.4-.9-2.4M16.8 11.4l-2.5.4.9 2.4M3.2 11.4l2.5.4-.9 2.4M16.8 8.6l-2.5-.4.9-2.4"/></svg><span class="nav-txt">Winter's Wonder</span><span class="nav-tag">Soon</span></a>
   </nav>
+  <div class="who" id="who" hidden>
+    <div class="who-name">Tracking as <b id="who-name"></b></div>
+    <div class="who-btns">
+      <button type="button" id="who-switch" title="Switch to the other person's progress">Switch</button>
+      <button type="button" id="who-export" title="Download your progress as a file (a backup, or to move it to another PC)">Export</button>
+      <button type="button" id="who-import" title="Load progress from an exported file">Import</button>
+    </div>
+    <input type="file" id="who-file" accept=".json,application/json" hidden>
+  </div>
+  <div class="credit">Fan project, not affiliated with Singularity 6. Game icons &copy; Singularity 6, via <a href="https://palia.wiki.gg" target="_blank" rel="noopener">palia.wiki.gg</a>.</div>
 </aside>
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pick-title" hidden>
+  <div class="pick-card">
+    <h2 id="pick-title">Who's tracking?</h2>
+    <p>Your check-offs are saved in this browser. You can switch later from the bottom of the sidebar.</p>
+    <div class="pick-btns">
+      <button type="button" class="pick-btn" data-profile="stefan">Stefan</button>
+      <button type="button" class="pick-btn" data-profile="rajko">Rajko</button>
+    </div>
+  </div>
+</div>
 <main class="main">
 <div class="wrap page" id="page-dashboard" hidden>
   <header><div class="title-row"><h1>Dashboard</h1></div></header>
@@ -1221,7 +1264,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     it.done = !it.done; it.doneAt = it.done ? Date.now() : null;
     render(); if (!$("lb").hidden && viewing === id) fillViewer(it);
     try { await col.doc(id).update({ done: it.done, doneAt: it.doneAt }); }
-    catch (err) { Object.assign(it, prev); render(); $("status").textContent = "Couldn't save that change. Try again."; }
+    catch (err) { Object.assign(it, prev); render(); $("status").textContent = "Couldn't save that change (browser storage is full or blocked)."; }
   }
   // tick a relic ingredient you already have (saved on the relic as a list of names)
   async function toggleHave(id, name, on) {
@@ -1230,7 +1273,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     it.have = on ? [...new Set([...prev, name])] : prev.filter((n) => n !== name);
     render(); if (!$("lb").hidden && viewing === id) fillViewer(it);
     try { await col.doc(id).update({ have: it.have }); }
-    catch (err) { it.have = prev; render(); $("status").textContent = "Couldn't save that change. Try again."; }
+    catch (err) { it.have = prev; render(); $("status").textContent = "Couldn't save that change (browser storage is full or blocked)."; }
   }
   $("rows").addEventListener("change", (e) => { const c = e.target.closest(".ing-ck"); if (c) toggleHave(c.dataset.item, c.dataset.have, c.checked); });
   // open the table with a fresh set of filters
@@ -1452,16 +1495,48 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   try { const t = localStorage.getItem("tab"); if (t) state.tab = t; state.bundle = localStorage.getItem("bundle") || ""; } catch (_) {}
   render();
 
+  // The item list is shared (items.json). Each person's check-offs are saved in this browser
+  // (localStorage), one set per person; the first time, they start from progress/<name>.json.
+  const PROFILES = { stefan: "Stefan", rajko: "Rajko" };
+  const progKey = (p) => "progress:" + p;
+  let BASE = null, who = null, prog = {};
+  const saveProg = () => localStorage.setItem(progKey(who), JSON.stringify(prog));
+  col = { doc: (id) => ({ update: async (patch) => { prog[id] = { ...(prog[id] || {}), ...patch }; saveProg(); } }) };
+  function applyProgress() {
+    state.items = BASE.map((it) => withDefaults({ ...it, done: false, ...(prog[it.id] || {}) }));
+    preload(); renderControls(); render();
+  }
+  async function useProfile(p) {
+    who = p; try { localStorage.setItem("profile", p); } catch (_) {}
+    let raw = null; try { raw = localStorage.getItem(progKey(p)); } catch (_) {}
+    if (raw) prog = JSON.parse(raw);
+    else { prog = await fetch("progress/" + p + ".json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})); try { saveProg(); } catch (_) {} }
+    $("who-name").textContent = PROFILES[p]; $("who").hidden = false; $("pick").hidden = true;
+    if (BASE) applyProgress();
+  }
+  $("pick").addEventListener("click", (e) => { const b = e.target.closest("[data-profile]"); if (b) useProfile(b.dataset.profile); });
+  $("who-switch").addEventListener("click", () => { $("pick").hidden = false; $("pick").querySelector('[data-profile="' + (who === "stefan" ? "rajko" : "stefan") + '"]').focus(); });
+  $("who-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ profile: who, exportedAt: new Date().toISOString(), progress: prog }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "palia-progress-" + who + "-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $("who-import").addEventListener("click", () => $("who-file").click());
+  $("who-file").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    let data; try { data = JSON.parse(await f.text()); } catch (_) { alert("That file isn't a progress export."); return; }
+    const next = data && typeof data.progress === "object" ? data.progress : data;
+    if (!next || typeof next !== "object" || Array.isArray(next)) { alert("That file isn't a progress export."); return; }
+    const from = data.profile && PROFILES[data.profile] && data.profile !== who ? " (it was exported by " + PROFILES[data.profile] + ")" : "";
+    if (!confirm("Replace " + PROFILES[who] + "'s progress in this browser with this file" + from + "?")) return;
+    prog = next; saveProg(); applyProgress(); $("status").textContent = "Progress imported.";
+  });
   (async () => {
-    db = await window.claude?.use?.("db");
-    if (!db) { $("loading").textContent = "Open this page signed in to claude.ai to load and save your list."; return; }
-    col = db.collection("items");
-    const timer = setTimeout(() => { $("status").textContent = "Still waiting for your saved list…"; }, 10000);
-    col.onSnapshot((snap) => {
-      if (!snap.metadata.fromCache) { clearTimeout(timer); $("status").textContent = ""; }
-      state.items = snap.docs.map((d) => withDefaults({ id: d.id, ...d.data() }));
-      preload(); renderControls(); render();
-    }, (err) => { clearTimeout(timer); $("status").textContent = "Couldn't load the list (" + err.code + ")."; });
+    try { BASE = await fetch("items.json", { cache: "no-cache" }).then((r) => r.json()); }
+    catch (_) { $("loading").textContent = "Couldn't load the item list. Refresh to try again."; return; }
+    let p = null; try { p = localStorage.getItem("profile"); } catch (_) {}
+    if (PROFILES[p]) useProfile(p); else { $("pick").hidden = false; $("pick").querySelector(".pick-btn").focus(); }
   })();
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
