@@ -51,6 +51,8 @@ I will send you screenshots from the game. For every item in them, reply with ON
             for bugs, and for everything else.
   time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
             "Morning, Day & Evening". Use "" if not mentioned.
+  rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
+            "Legendary". Leave "" for quest items or if not shown.
   qty       How many the bundle needs, only if more than 1 (e.g. medallions need 6).
             Leave it out otherwise.
 
@@ -69,9 +71,11 @@ Example reply:
 ```json
 [
   { "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle",
-    "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "" },
+    "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "",
+    "rarity": "Common" },
   { "name": "Gossamer Veil Moth", "type": "Bug", "bundle": "Fairywind Bundle",
-    "region": "Kilima", "location": "Fields of Kilima", "bait": "", "time": "Evening & Night" },
+    "region": "Kilima", "location": "Fields of Kilima", "bait": "", "time": "Evening & Night",
+    "rarity": "Rare" },
   { "name": "Emberseeker Medallion", "type": "Medallion", "bundle": "Emberseeker's Bundle",
     "region": "Bahari", "location": "1st from Jina (Vault of the Flames quest), other 5 in chests around Bahari Bay",
     "bait": "", "time": "", "qty": 6 }
@@ -92,6 +96,7 @@ If an item shows a dashed **?** box, either:
 - Rows are grouped by region, in the order **Kilima**, **Bahari**, then **Home Plot**.
 - Empty values show as a single dash (—).
 - The filters are search, Location, Time, Bait, Bundle and item type, plus To Find, Collected and All.
+- The Dashboard ranks items by how easy they are to get: rarity first, then extra effort for bait, a time window, cooking, crafting and multi-part items. That's why `rarity` is worth filling in.
 - Clicking a row shows its picture larger.
 
 ## 6. For maintainers: adding a missing picture

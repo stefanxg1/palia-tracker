@@ -36,6 +36,42 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
 .main { min-width: 0; }
 .nav-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-group { padding-top: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.kpi-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-val { font-family: var(--display); font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi-of { font-size: 1.1rem; color: var(--muted); }
+.kpi-sub { font-size: .85rem; color: var(--muted); }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card-tall { grid-row: span 2; }
+.card-head { display: flex; flex-direction: column; gap: 2px; }
+.card-head h2 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
+.card-note { font-size: .8rem; color: var(--muted); }
+.easy { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.easy-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; text-align: left; padding: 8px; border: 0; border-radius: 10px;
+  background: none; color: var(--fg); font: inherit; cursor: pointer; transition: background .12s; }
+.easy-row:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.easy-row img, .easy-row .ph { width: 44px; height: 44px; border-radius: 9px; background: var(--chip); padding: 3px; object-fit: contain; }
+.easy-name { font-weight: 700; }
+.easy-loc { font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chips-sm { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.chip-sm { font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+.hbars { display: flex; flex-direction: column; gap: 4px; }
+.hbar { display: grid; grid-template-columns: minmax(0, 1fr) 54px; grid-template-areas: "name num" "track track"; gap: 5px 10px; padding: 6px 8px; border-radius: 9px;
+  border: 0; background: none; color: var(--fg); font: inherit; text-align: left; width: 100%; }
+button.hbar { cursor: pointer; transition: background .12s; }
+button.hbar:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.hbar-name { grid-area: name; font-weight: 600; font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar-num { grid-area: num; text-align: right; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hbar-track { grid-area: track; height: 8px; border-radius: 4px; background: var(--chip); overflow: hidden; }
+.hbar-fill { display: block; height: 100%; border-radius: 4px; background: var(--accent); min-width: 0; transition: width .3s; }
+.hbar.complete .hbar-num { color: var(--crop); font-weight: 700; }
+.hbar.complete .hbar-fill { background: var(--crop); }
+.type-line { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.dash-empty { color: var(--muted); font-size: .9rem; padding: 8px; }
+@media (max-width: 900px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } .card-tall { grid-row: auto; } }
 .nav-tag { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
 .soon { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 56px 24px;
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
@@ -187,14 +223,53 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 <aside class="side">
   <div class="brand">Palia Tracker</div>
   <nav class="nav" aria-label="Pages">
-    <div class="nav-label">Bundles</div>
-    <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles" aria-current="page">Kilima Bundles</a>
+    <a href="#dashboard" class="nav-item" data-page="dashboard">Dashboard</a>
+    <div class="nav-label nav-group">Bundles</div>
+    <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles">Kilima Bundles</a>
     <a href="#winters-wonder" class="nav-item" data-page="winters-wonder">Winter's Wonder<span class="nav-tag">Soon</span></a>
   </nav>
   <button class="nav-item nav-btn" id="imp-open" type="button">Import Items</button>
 </aside>
 <main class="main">
-<div class="wrap page" id="page-kilima-bundles">
+<div class="wrap page" id="page-dashboard" hidden>
+  <header><div class="title-row"><h1>Dashboard</h1></div></header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Items Collected</div>
+      <div class="kpi-val"><span id="k-done">–</span><span class="kpi-of"> / <span id="k-total">–</span></span></div>
+      <div class="bar" title=""><i id="k-bar"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Bundles Completed</div>
+      <div class="kpi-val"><span id="k-bdone">–</span><span class="kpi-of"> / <span id="k-btotal">–</span></span></div>
+      <div class="kpi-sub" id="k-bsub"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Still to Find</div>
+      <div class="kpi-val" id="k-left">–</div>
+      <div class="kpi-sub" id="k-leftsub"></div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <section class="card card-tall" aria-labelledby="easy-title">
+      <div class="card-head"><h2 id="easy-title">Easiest Next Items</h2><span class="card-note">Most common first; no bait, no cooking, any time of day</span></div>
+      <ol class="easy" id="easy"></ol>
+    </section>
+    <section class="card" aria-labelledby="bp-title">
+      <div class="card-head"><h2 id="bp-title">Bundle Progress</h2><span class="card-note">Closest to done first. Click one to open it.</span></div>
+      <div class="hbars" id="bundle-bars"></div>
+    </section>
+    <section class="card" aria-labelledby="where-title">
+      <div class="card-head"><h2 id="where-title">Where to Go</h2><span class="card-note">Items still to find in each area</span></div>
+      <div class="hbars" id="region-bars"></div>
+      <div class="type-line" id="type-line"></div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap page" id="page-kilima-bundles" hidden>
   <header>
     <div class="title-row">
       <h1 id="h1">Kilima Bundles</h1>
@@ -279,6 +354,8 @@ I will send you screenshots from the game. For every item in them, reply with ON
             for bugs, and for everything else.
   time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
             "Morning, Day & Evening". Use "" if not mentioned.
+  rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
+            "Legendary". Leave "" for quest items or if not shown.
   qty       How many the bundle needs, only if more than 1 (e.g. medallions need 6).
             Leave it out otherwise.
 
@@ -297,9 +374,11 @@ Example reply:
 ```json
 [
   { "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle",
-    "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "" },
+    "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "",
+    "rarity": "Common" },
   { "name": "Gossamer Veil Moth", "type": "Bug", "bundle": "Fairywind Bundle",
-    "region": "Kilima", "location": "Fields of Kilima", "bait": "", "time": "Evening & Night" },
+    "region": "Kilima", "location": "Fields of Kilima", "bait": "", "time": "Evening & Night",
+    "rarity": "Rare" },
   { "name": "Emberseeker Medallion", "type": "Medallion", "bundle": "Emberseeker's Bundle",
     "region": "Bahari", "location": "1st from Jina (Vault of the Flames quest), other 5 in chests around Bahari Bay",
     "bait": "", "time": "", "qty": 6 }
@@ -395,7 +474,85 @@ Example reply:
     sel.value = state.bait; ddBait.sync();
   }
 
+  // dashboard
+  const RARITY = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
+  // Lower = easier: rarity, then extra effort for bait, a time window, cooking, crafting and multi-part items
+  function effort(it) {
+    const t = (it.type || "").toLowerCase();
+    let e = RARITY[(it.rarity || "").toLowerCase()] ?? 2;
+    if (needsBait(it.bait)) e += 1.5;
+    if (needsBait(it.time)) e += 0.5;
+    if (t.includes("recipe")) e += 2;
+    if (t === "medallion") e += 3; else if ((it.qty || 1) > 1) e += 1;
+    if (t === "other") e += 1;
+    return e;
+  }
+  function chipsFor(it) {
+    const t = (it.type || "").toLowerCase(), c = [];
+    if (it.rarity) c.push(it.rarity);
+    if (t === "fish") c.push(needsBait(it.bait) ? it.bait : "No Bait");
+    if (t === "fish" || t === "bug") c.push(needsBait(it.time) ? it.time : "Any Time");
+    if (t.includes("recipe")) c.push("Cooking");
+    if ((it.qty || 1) > 1) c.push("×" + it.qty);
+    return c;
+  }
+  function hbar(name, done, total, opts = {}) {
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const tag = opts.button ? "button" : "div";
+    const label = opts.label ?? (done + "/" + total);
+    return '<' + tag + ' class="hbar' + (opts.complete ? " complete" : "") + '"' + (opts.button ? ' type="button" data-bundle="' + esc(name) + '"' : "") +
+      ' title="' + esc(opts.title || "") + '"><span class="hbar-name">' + esc(name) + '</span><span class="hbar-num">' + esc(label) + '</span>' +
+      '<span class="hbar-track"><span class="hbar-fill" style="width:' + (opts.width ?? pct) + '%"></span></span></' + tag + '>';
+  }
+  function renderDash() {
+    const all = state.items, total = all.length, done = all.filter((i) => i.done).length, left = all.filter((i) => !i.done);
+    $("k-done").textContent = done; $("k-total").textContent = total;
+    $("k-bar").style.width = total ? (done / total * 100) + "%" : "0";
+    $("k-bar").parentElement.title = total ? Math.round(done / total * 100) + "% of all bundle items collected" : "";
+    const bundles = {};
+    for (const it of all) { const b = it.bundle || "No Bundle"; (bundles[b] ||= { done: 0, total: 0 }).total++; if (it.done) bundles[b].done++; }
+    const names = Object.keys(bundles);
+    const complete = names.filter((b) => bundles[b].done === bundles[b].total);
+    $("k-bdone").textContent = complete.length; $("k-btotal").textContent = names.length;
+    const closest = names.filter((b) => !complete.includes(b)).sort((a, b) => (bundles[a].total - bundles[a].done) - (bundles[b].total - bundles[b].done))[0];
+    $("k-bsub").textContent = closest ? "Closest: " + closest + " (" + (bundles[closest].total - bundles[closest].done) + " left)" : (names.length ? "Every bundle is done!" : "");
+    $("k-left").textContent = left.length;
+    const byType = {};
+    for (const it of left) byType[it.type || "Other"] = (byType[it.type || "Other"] || 0) + 1;
+    $("k-leftsub").textContent = Object.entries(byType).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, n]) => n + " " + t).join(" · ");
+
+    // easiest next items
+    const easy = left.slice().sort((a, b) => effort(a) - effort(b) || String(a.name).localeCompare(b.name)).slice(0, 7);
+    $("easy").innerHTML = easy.length ? easy.map((it) =>
+      '<li><button class="easy-row" type="button" data-open="' + esc(it.id) + '">' +
+      (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="44" height="44" decoding="sync">' : '<span class="ph">?</span>') +
+      '<span><span class="easy-name">' + esc(it.name) + '</span><span class="easy-loc" title="' + esc(it.location || "") + '">' + esc([it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ") || "—") + '</span>' +
+      '<span class="chips-sm">' + chipsFor(it).map((c) => '<span class="chip-sm">' + esc(c) + '</span>').join("") + '</span></span></button></li>').join("")
+      : '<li class="dash-empty">' + (total ? "Nothing left to find. Every item is collected!" : "No items yet.") + '</li>';
+
+    // bundle progress: unfinished bundles closest to done first, finished ones last
+    const order = names.slice().sort((a, b) => {
+      const ca = complete.includes(a), cb = complete.includes(b);
+      if (ca !== cb) return ca ? 1 : -1;
+      return (bundles[a].total - bundles[a].done) - (bundles[b].total - bundles[b].done) || a.localeCompare(b);
+    });
+    $("bundle-bars").innerHTML = order.length ? order.map((b) => {
+      const { done: d, total: t } = bundles[b], c = d === t;
+      return hbar(b, d, t, { button: true, complete: c, label: c ? "Done" : d + "/" + t, title: b + ": " + d + " of " + t + " collected (" + Math.round(d / t * 100) + "%)" });
+    }).join("") : '<div class="dash-empty">No bundles yet.</div>';
+
+    // where to go: remaining items per area, scaled to the busiest area
+    const regions = {};
+    for (const it of left) { const r = it.region || "Not Specified"; regions[r] = (regions[r] || 0) + 1; }
+    const rKeys = Object.keys(regions).sort((a, b) => (REGION_ORDER[a] ?? 9) - (REGION_ORDER[b] ?? 9));
+    const max = Math.max(1, ...Object.values(regions));
+    $("region-bars").innerHTML = rKeys.length ? rKeys.map((r) => hbar(r, regions[r], max, { label: regions[r] + (regions[r] === 1 ? " item" : " items"), width: regions[r] / max * 100, title: regions[r] + " items still to find in " + r })).join("")
+      : '<div class="dash-empty">Nothing left to find.</div>';
+    $("type-line").textContent = left.length ? "Still to find: " + Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => n + " " + t).join(" · ") : "";
+  }
+
   function render() {
+    renderDash();
     const scope = inBundle();
     const total = scope.length, done = scope.filter((i) => i.done).length;
     $("count").textContent = done + "/" + total;
@@ -472,15 +629,22 @@ Example reply:
   });
 
   // pages: the sidebar switches between them via the address hash
-  const PAGES = ["kilima-bundles", "winters-wonder"];
+  const PAGES = ["dashboard", "kilima-bundles", "winters-wonder"];
   function route() {
     const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
     document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + page; });
     document.querySelectorAll(".nav-item[data-page]").forEach((a) => { if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    $("imp-open").hidden = page !== "kilima-bundles";
+    $("imp-open").hidden = page === "winters-wonder";
   }
   window.addEventListener("hashchange", route);
   route();
+
+  $("easy").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openViewer(b.dataset.open); });
+  $("bundle-bars").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-bundle]"); if (!b) return;
+    state.bundle = b.dataset.bundle; state.tab = "open"; try { localStorage.setItem("bundle", state.bundle); } catch (_) {}
+    renderControls(); render(); location.hash = "kilima-bundles";
+  });
 
   // picture viewer
   let lastFocus = null;
@@ -497,7 +661,7 @@ Example reply:
 
   // import items pasted from an AI
   const REGIONS = { kilima: "Kilima", bahari: "Bahari", "bahari bay": "Bahari", "home plot": "Home Plot", home: "Home Plot" };
-  const FIELDS = ["name", "type", "bundle", "region", "location", "bait", "time", "qty", "icon"];
+  const FIELDS = ["name", "type", "bundle", "region", "location", "bait", "time", "rarity", "qty", "icon"];
   function parseImport(text) {
     const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
     let data = JSON.parse((fence ? fence[1] : text).trim());
