@@ -117,6 +117,15 @@ form.grid .dd-btn { background: var(--bg); border-radius: 8px; padding: 8px 10px
 .lb-card img { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
 .lb-card .ph { width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; font-size: 2.5rem; }
 .lb-card:focus { outline: none; }
+.imp-card { width: min(600px, 100%); align-items: stretch; text-align: left; gap: 10px; }
+.imp-card .lb-name { margin-top: 0; }
+.imp-card p { margin: 0; }
+#imp-text { width: 100%; min-height: 200px; resize: vertical; font: 500 .82rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+#imp-text:focus { outline: none; border-color: var(--accent); }
+.imp-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nav-btn { margin-top: auto; width: 100%; text-align: left; border: 1px dashed var(--line); background: none; font-family: inherit; cursor: pointer; }
+@media (max-width: 800px) { .nav-btn { margin-top: 0; width: auto; } }
 .lb-x { transition: background .15s, color .15s, box-shadow .15s; }
 .lb-x:hover { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .lb-name { font-family: var(--display); font-size: 1.5rem; margin-top: 8px; line-height: 1.15; }
@@ -169,6 +178,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="nav-label">Bundles</div>
     <a href="#kilima-bundles" class="nav-item" aria-current="page">Kilima Bundles</a>
   </nav>
+  <button class="nav-item nav-btn" id="imp-open" type="button">Import Items</button>
 </aside>
 <main class="main">
 <div class="wrap">
@@ -219,6 +229,16 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 </main>
 </div>
 
+<div class="lb" id="imp" hidden role="dialog" aria-modal="true" aria-labelledby="imp-title">
+  <div class="lb-card imp-card" id="imp-card" tabindex="-1">
+    <button class="lb-x" id="imp-x" aria-label="Close">×</button>
+    <div class="lb-name" id="imp-title">Import Items</div>
+    <p class="lb-meta">Paste the item list your AI gave you. An item whose name is already in your list gets updated, not added twice. Pictures are matched by name automatically.</p>
+    <textarea id="imp-text" rows="10" spellcheck="false" placeholder='[{ "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle", "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "" }]'></textarea>
+    <div class="imp-actions"><span class="lb-meta" id="imp-msg" role="status"></span><button class="btn" id="imp-go" type="button">Import</button></div>
+  </div>
+</div>
+
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-name">
   <div class="lb-card" id="lb-card" tabindex="-1">
     <button class="lb-x" id="lb-x" aria-label="Close">×</button>
@@ -231,13 +251,17 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 <script>
 (function () {
   const REGION_ORDER = { Kilima: 0, Bahari: 1, "Home Plot": 2 };
-  // Official inventory icons (from palia.wiki.gg), published beside the page as icons/<item id>.png
-  const ICONS = new Set(["apple","blue-marlin","chapaa-masala","dawnray","emberseeker-medallion","enchanted-pupfish","firebreathing-dragonfly",
-    "flametongue-ray","giant-kilima-stingray","golden-glory-bee","gossamer-veil-moth","hypnotic-moray","jewelwing-dragonfly","long-nosed-unicorn-fish",
-    "muujin-bahari","palium-bar","phoenixfire-relleno","rainbow-tipped-butterfly","rootseeker-medallion","shepps-pie","spitfire-cicada",
-    "stonefish","stormray","stormseeker-medallion","thundering-eel","trout-dinner","vampire-crab","void-ray"]);
-  // Load every icon up front so pictures are ready before you scroll to them or switch filters
-  const preloaded = [...ICONS].map((id) => { const im = new Image(); im.src = "icons/" + id + ".png"; im.decode?.().catch(() => {}); return im; });
+  // Official inventory icons (palia.wiki.gg) live beside the page as icons/<slug of item name>.png; icons/index.json lists them.
+  // An item can point at a different file with an "icon" field.
+  const slug = (n) => String(n || "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let ICONS = new Set();
+  const iconOf = (it) => { const k = it.icon || slug(it.name); return ICONS.has(k) ? "icons/" + k + ".png" : ""; };
+  // Load the pictures of listed items up front so they are ready before you scroll or switch filters
+  const preloaded = new Map();
+  function preload() {
+    for (const it of state.items) { const src = iconOf(it); if (src && !preloaded.has(src)) { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); preloaded.set(src, im); } }
+  }
+  fetch("icons/index.json").then((r) => r.json()).then((list) => { ICONS = new Set(list); preload(); render(); }).catch(() => {});
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
   const state = { items: [], tab: "open", bundle: "", q: "", type: "", region: "", time: "", bait: "", confirmDel: null };
   const inBundle = () => state.items.filter((i) => !state.bundle || i.bundle === state.bundle);
@@ -319,7 +343,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       }
       const c = state.confirmDel === it.id;
       html += '<tr class="' + (it.done ? "done" : "") + '" data-id="' + esc(it.id) + '">' +
-        '<td class="pic">' + (ICONS.has(it.id) ? '<img src="icons/' + esc(it.id) + '.png" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
+        '<td class="pic">' + (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + esc(it.type) + '</span>' + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
         '<td>' + cell(it.location) + '</td>' +
         '<td>' + cell(it.bait) + '</td>' +
@@ -370,13 +394,52 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   function openViewer(id) {
     const it = state.items.find((i) => i.id === id); if (!it) return;
     lastFocus = document.activeElement;
-    $("lb-pic").innerHTML = ICONS.has(it.id) ? '<img src="icons/' + esc(it.id) + '.png" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
+    $("lb-pic").innerHTML = iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
     $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
-    $("lb-meta").textContent = [it.type, it.bundle].filter(Boolean).join(" · ") + (ICONS.has(it.id) ? "" : " · No picture yet");
+    $("lb-meta").textContent = [it.type, it.bundle].filter(Boolean).join(" · ") + (iconOf(it) ? "" : " · No picture yet");
     $("lb").hidden = false; $("lb-card").focus({ preventScroll: true });
   }
   function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
   $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.closest("#lb-x")) closeViewer(); });
+
+  // import items pasted from an AI
+  const REGIONS = { kilima: "Kilima", bahari: "Bahari", "bahari bay": "Bahari", "home plot": "Home Plot", home: "Home Plot" };
+  const FIELDS = ["name", "type", "bundle", "region", "location", "bait", "time", "qty", "icon"];
+  function parseImport(text) {
+    const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+    let data = JSON.parse((fence ? fence[1] : text).trim());
+    if (!Array.isArray(data)) data = data && data.items;
+    if (!Array.isArray(data)) throw new Error("Expected a list of items.");
+    return data;
+  }
+  async function runImport() {
+    const msg = $("imp-msg");
+    if (!col) { msg.textContent = "Saving isn't available in this view."; return; }
+    let list;
+    try { list = parseImport($("imp-text").value); }
+    catch (err) { msg.textContent = "That doesn't look like an item list. Paste exactly what the AI gave you."; return; }
+    $("imp-go").disabled = true; msg.textContent = "Importing…";
+    let added = 0, updated = 0; const skipped = [];
+    for (const raw of list) {
+      const name = String(raw?.name ?? "").trim();
+      if (!name || !String(raw?.bundle ?? "").trim()) { skipped.push(name || "an item without a name"); continue; }
+      const id = slug(name), data = {};
+      for (const f of FIELDS) if (raw[f] !== undefined && raw[f] !== null) data[f] = f === "qty" ? (Number(raw[f]) || 1) : String(raw[f]).trim();
+      if ("region" in data) data.region = REGIONS[data.region.toLowerCase()] || "";
+      try {
+        if (state.items.some((i) => i.id === id)) { await col.doc(id).update(data); updated++; }
+        else { await col.doc(id).set({ type: "", region: "", location: "", bait: "", time: "", qty: 1, ...data, done: false, order: 500 }); added++; }
+      } catch (err) { skipped.push(name); }
+    }
+    $("imp-go").disabled = false;
+    msg.textContent = "Added " + added + ", updated " + updated + (skipped.length ? ". Skipped: " + skipped.join(", ") + " (needs a name and a bundle)." : ".");
+    if (!skipped.length) $("imp-text").value = "";
+  }
+  const openImport = () => { $("imp").hidden = false; $("imp-msg").textContent = ""; $("imp-text").focus(); };
+  const closeImport = () => { $("imp").hidden = true; $("imp-open").focus(); };
+  $("imp-open").addEventListener("click", openImport);
+  $("imp-go").addEventListener("click", runImport);
+  $("imp").addEventListener("click", (e) => { if (e.target === $("imp") || e.target.closest("#imp-x")) closeImport(); });
 
   // styled dropdowns (the real <select> stays as the source of truth)
   const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
@@ -420,7 +483,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   }
   const ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait"));
   document.addEventListener("click", (e) => dropdowns.forEach((d) => { if (!d.wrap.contains(e.target)) d.close(); }));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("lb").hidden) closeViewer(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("lb").hidden) closeViewer(); else if (!$("imp").hidden) closeImport(); });
 
   try { const t = localStorage.getItem("tab"); if (t) state.tab = t; state.bundle = localStorage.getItem("bundle") || ""; } catch (_) {}
   render();
@@ -433,7 +496,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     col.onSnapshot((snap) => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); $("status").textContent = ""; }
       state.items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      renderControls(); render();
+      preload(); renderControls(); render();
     }, (err) => { clearTimeout(timer); $("status").textContent = "Couldn't load the list (" + err.code + ")."; });
   })();
 })();
