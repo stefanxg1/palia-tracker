@@ -1,8 +1,23 @@
 # Palia Tracker
 
-A personal tracker for Palia bundles. The first page, **Kilima Bundles**, lists bundle items with their location, bait and time of day, lets you filter them, and keeps track of what you've collected.
+A tracker for Palia bundles, artifacts, relics and weekly villager gifts, for Stefan and Rajko.
 
-- `palia-bundles.html` — the page itself (published as a claude.ai artifact; check-offs are saved in the artifact's own database, not in this repo)
-- `icons/` — item icons from the official Palia wiki (palia.wiki.gg), named by item id
+Live site: https://stefanxg1.github.io/palia-tracker/ (GitHub Pages, deployed from `main`)
 
-This repo is a backup of the source. There's no build step and no CI.
+- `index.html` — the page itself
+- `items.json` — the shared item list (bundle items, artifacts, relics, villagers)
+- `progress/stefan.json`, `progress/rajko.json` — each person's starting progress, copied from the old claude.ai artifacts
+- `villagers.json`, `weekly.json`, `gifts.json`, `ingredients.json`, `maplinks.json` — reference data the page loads
+- `icons/` — item icons from the Palia wiki (palia.wiki.gg), named by item id
+- `manifest.webmanifest`, `sw.js`, `app-icon-*.png` — let Chrome install the site as an app and open it offline
+- `tools/` — scripts that rebuild the reference data
+
+## Progress
+
+On first visit the page asks who's tracking. Check-offs are saved in that browser (localStorage), separately for each person. The first time someone is picked in a browser, their progress starts from `progress/<name>.json`.
+
+Use **Export** in the sidebar to download a backup, and **Import** to load it in another browser or PC. Clearing the browser's site data erases the progress saved there, so export first.
+
+## Making changes
+
+Work on a branch and open a pull request. Merging into `main` publishes the site.
