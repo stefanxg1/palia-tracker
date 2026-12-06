@@ -86,6 +86,7 @@ def clean(s):
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     s = s.replace("'''", "").replace("''", "")
     s = re.sub(r"<br\s*/?>", "; ", s); s = re.sub(r"<[^>]+>", "", s)
+    s = s.replace("{{", "").replace("}}", "")  # leftovers of templates split across lines
     return re.sub(r"\s+", " ", s).strip()
 
 def how(t, fields):

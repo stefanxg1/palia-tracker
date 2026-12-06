@@ -1,7 +1,7 @@
 // Offline support. Pages and data load fresh from the network when online (so updates show up
 // right away) and fall back to the last copy when offline. Pictures are served from the cache first.
 // Bump CACHE when a picture changes but keeps its file name, so browsers fetch the new one.
-const CACHE = "palia-tracker-v2";
+const CACHE = "palia-tracker-v3";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
