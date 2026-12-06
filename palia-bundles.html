@@ -487,6 +487,10 @@ I will send you screenshots from the game. For every item in them, reply with ON
             For bugs: always "Smoke Bomb". Use "" for everything else.
   time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
             "Morning, Day & Evening". Use "" if not mentioned.
+  details   Everything else about where or how to get it, e.g. "Open Unopened Oysters
+            collected at Coral Shores", quest names, friendship levels, prices.
+            Keep location itself short ("Bahari Bay – Coast"); the table shows
+            location and the item card shows details. Leave "" if nothing to add.
   rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
             "Legendary". Leave "" for quest items or if not shown.
   ingredients  Food Recipes and crafted things like bars (e.g. Palium Bar = 5 Palium Ore):
@@ -625,7 +629,14 @@ Example reply:
       const who = m[1].trim();
       return { kind: /guild/i.test(who) ? "guild" : /shop|store|stall/i.test(who) ? "shop" : "person", text: who };
     }
-    return { kind: REGION_KIND[it.region] || "", text: needsBait(loc) ? loc : (it.region || "") };
+    // long how-to text belongs in the item card; the table keeps a short "Area – Place"
+    const AREA = { Kilima: "Kilima", Bahari: "Bahari Bay", Elderwood: "Elderwood", "Royal Highlands": "Royal Highlands", "Home Plot": "Home Plot" };
+    let text = needsBait(loc) ? loc : (it.region || "");
+    if (text.length > 36) {
+      const short = text.split(/[;,.(]| collected | using | after | from /i)[0].trim();
+      text = short.length > 3 && short.length <= 36 ? short : (AREA[it.region] || short.slice(0, 34) + "…");
+    }
+    return { kind: REGION_KIND[it.region] || "", text };
   }
   function locCell(it) {
     const sp = spotOf(it);
@@ -939,6 +950,7 @@ Example reply:
     const dash = '<span class="dim">—</span>';
     $("lb-facts").innerHTML =
       '<dt>Location</dt><dd>' + (loc ? esc(loc) : dash) + '</dd>' +
+      (needsBait(it.details) ? '<dt>Details</dt><dd>' + esc(it.details) + '</dd>' : '') +
       (hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients) + '</dd>' :
       '<dt>Bait</dt><dd>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : dash) + '</dd>' +
       '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>');
@@ -1006,7 +1018,7 @@ Example reply:
 
   // import items pasted from an AI
   const REGIONS = { kilima: "Kilima", bahari: "Bahari", "bahari bay": "Bahari", "home plot": "Home Plot", home: "Home Plot" };
-  const FIELDS = ["name", "type", "bundle", "region", "location", "bait", "time", "rarity", "qty", "icon", "ingredients"];
+  const FIELDS = ["name", "type", "bundle", "region", "location", "details", "bait", "time", "rarity", "qty", "icon", "ingredients"];
   function parseImport(text) {
     const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
     let data = JSON.parse((fence ? fence[1] : text).trim());

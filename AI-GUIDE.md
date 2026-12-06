@@ -53,6 +53,10 @@ I will send you screenshots from the game. For every item in them, reply with ON
             For bugs: always "Smoke Bomb". Use "" for everything else.
   time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
             "Morning, Day & Evening". Use "" if not mentioned.
+  details   Everything else about where or how to get it, e.g. "Open Unopened Oysters
+            collected at Coral Shores", quest names, friendship levels, prices.
+            Keep location itself short ("Bahari Bay – Coast"); the table shows
+            location and the item card shows details. Leave "" if nothing to add.
   rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
             "Legendary". Leave "" for quest items or if not shown.
   ingredients  Food Recipes and crafted things like bars (e.g. Palium Bar = 5 Palium Ore):
