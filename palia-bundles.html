@@ -45,7 +45,12 @@ col.c-ing { width: 38%; }
 col.c-aitem { width: 340px; }
 .art-mode .table-box { display: none; }
 #page-kilima-bundles:not(.art-mode) #art-grid { display: none; }
-.art-grid { display: flex; flex-direction: column; gap: 26px; }
+.art-grid { display: flex; flex-direction: column; gap: 30px; }
+/* artifact family (Ancient, Umbraan, Eloine…): a full-width bar like the group rows in the tables, its sets below */
+.acat { display: flex; flex-direction: column; gap: 22px; }
+.acat-head { display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 10px; background: var(--chip); border: 1px solid var(--line); }
+.acat-name { font-family: var(--display); font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+.acat-count { color: var(--muted); font-weight: 700; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .aset { display: flex; flex-direction: column; gap: 10px; }
 .aset-head { display: flex; align-items: center; gap: 10px; padding: 0 2px; }
 .aset-count { color: var(--muted); font-weight: 700; font-size: .9rem; font-variant-numeric: tabular-nums; }
@@ -699,10 +704,15 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     pageItems().forEach((i) => { const s = (sets[i.bundle] ||= { done: 0, total: 0, reward: i.reward }); s.total++; if (i.done) s.done++; });
     const shown = {};
     list.forEach((i) => { if (!shown[i.bundle]) { shown[i.bundle] = []; order.push(i.bundle); } shown[i.bundle].push(i); });
-    return order.map((b) => '<section class="aset"><div class="aset-head"><span class="aset-name">' + esc(b) + '</span><span class="aset-count">(' + sets[b].done + '/' + sets[b].total + ')</span>' + rewardCell(sets[b].reward) + '</div><div class="acards">' +
+    // sets are grouped into families by their first word: "Ancient Machine" → Ancient, "Eloine's Crest" → Eloine
+    const fam = (b) => String(b || "").split(" ")[0].replace(/['’]s?$/, "");
+    const fams = {}, famOrder = [];
+    pageItems().forEach((i) => { const f = (fams[fam(i.bundle)] ||= { done: 0, total: 0, sets: [] }); f.total++; if (i.done) f.done++; });
+    order.forEach((b) => { const f = fams[fam(b)]; if (!f.sets.length) famOrder.push(fam(b)); f.sets.push(b); });
+    return famOrder.map((f) => '<section class="acat"><div class="acat-head"><span class="acat-name">' + esc(f) + '</span><span class="acat-count">' + fams[f].done + '/' + fams[f].total + '</span></div>' + fams[f].sets.map((b) => '<section class="aset"><div class="aset-head"><span class="aset-name">' + esc(b) + '</span><span class="aset-count">(' + sets[b].done + '/' + sets[b].total + ')</span>' + rewardCell(sets[b].reward) + '</div><div class="acards">' +
       shown[b].map((it) => '<div class="acard' + (it.done ? " done" : "") + '"><button class="acard-main" type="button" data-open="' + esc(it.id) + '" title="Show details for ' + esc(it.name) + '">' +
         (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="96" height="96" decoding="sync">' : '<span class="ph">?</span>') + '<span class="acard-name">' + esc(it.name) + '</span></button>' +
-        '<button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></div>').join("") + '</div></section>').join("");
+        '<button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></div>').join("") + '</div></section>').join("") + '</section>').join("");
   }
   const relicMode = () => state.page.endsWith("-relics");
   const artMode = () => state.page === "elderwood-artifacts" || state.page === "highlands-artifacts";
