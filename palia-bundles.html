@@ -315,18 +315,6 @@ form.grid .dd-btn:hover { background: color-mix(in srgb, var(--fg) 7%, var(--bg)
 #lb-pic img { display: block; width: 200px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 14px; background: var(--chip); padding: 10px; }
 #lb-pic .ph { width: 200px; max-width: 100%; height: auto; aspect-ratio: 1; font-size: 2.5rem; }
 .lb-card:focus { outline: none; }
-.imp-card { width: min(600px, 100%); align-items: stretch; text-align: left; gap: 10px; }
-.imp-card .lb-name { margin-top: 0; }
-.imp-card p { margin: 0; }
-#imp-text { width: 100%; min-height: 200px; resize: vertical; font: 500 .82rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
-  color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-#imp-text:focus { outline: none; border-color: var(--accent); }
-.imp-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
-.copy-btn { display: inline; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); background: var(--accent-soft); font: 700 .85rem var(--body); cursor: pointer; }
-.copy-btn:hover { background: var(--accent); color: var(--surface); }
-.imp-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.nav-btn { margin-top: auto; width: 100%; text-align: left; border: 1px dashed var(--line); background: none; font-family: inherit; cursor: pointer; }
-@media (max-width: 800px) { .nav-btn { margin-top: 0; width: auto; } }
 .lb-x { transition: background .15s, color .15s, box-shadow .15s; }
 .lb-x:hover { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .lb-name { font-family: var(--display); font-size: 1.5rem; margin-top: 8px; line-height: 1.15; }
@@ -399,7 +387,6 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="nav-label nav-group">Events</div>
     <a href="#winters-wonder" class="nav-item" data-page="winters-wonder"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6M3.2 8.6l2.5-.4-.9-2.4M16.8 11.4l-2.5.4.9 2.4M3.2 11.4l2.5.4-.9 2.4M16.8 8.6l-2.5-.4.9-2.4"/></svg><span class="nav-txt">Winter's Wonder</span><span class="nav-tag">Soon</span></a>
   </nav>
-  <button class="nav-item nav-btn" id="imp-open" type="button"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M6.2 8.8 10 12.6l3.8-3.8"/><path d="M3.5 12.5v2.7a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-2.7"/></svg><span class="nav-txt">Import Items</span></button>
 </aside>
 <main class="main">
 <div class="wrap page" id="page-dashboard" hidden>
@@ -517,86 +504,6 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 </main>
 </div>
 
-<script type="text/plain" id="ai-prompt">You help me fill in my Palia Tracker, a checklist of items I need for bundles in the game Palia.
-I will send you screenshots from the game. For every item in them, reply with ONE JSON list
-(inside a ```json code block) using exactly these fields:
-
-  name      The item's exact in-game name, spelled and capitalized as in the game,
-            e.g. "Rainbow-Tipped Butterfly", "Shepp's Pie". The app finds the item's
-            picture from this name, so it must match the game exactly.
-  type      One of: "Fish", "Bug", "Crop", "Food Recipe", "Medallion", "Other".
-            Use "Other" for bars, gems, ores, materials and anything else.
-            Dishes ("Consumable" in the game) are "Food Recipe".
-  bundle    The bundle shown on the item, e.g. "Fairywind Bundle", "Kilima Bundle".
-  region    Where to get it: "Kilima", "Bahari" or "Home Plot" (things you grow).
-            Leave "" if unknown.
-  location  Where exactly. For fish and bugs, the place from the description, written like
-            "Kilima – Lake", "Kilima – Fields", "Bahari Bay – Rivers", "Bahari Bay – Caves".
-            Always start with the area ("Kilima" or "Bahari Bay"), then a dash and the
-            specific place.
-            For Food Recipes, where to GET THE RECIPE, e.g.
-            "Recipe: Reth's Cooking Guild Store, 1,500 Gold (Cooking Lv 6)". Search the web
-            (the official wiki is palia.wiki.gg) if the screenshot doesn't say.
-            For crops, how to grow it and where to get the seed.
-            For medallions and materials, how to obtain or craft it.
-  bait      For fish: the bait, e.g. "Glow Worms", "Worms" ("" if no bait is needed).
-            For bugs: always "Smoke Bomb". Use "" for everything else.
-  time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
-            "Morning, Day & Evening". Use "" if not mentioned.
-  details   Everything else about where or how to get it, e.g. "Open Unopened Oysters
-            collected at Coral Shores", quest names, friendship levels, prices.
-            Keep location itself short ("Bahari Bay – Coast"); the table shows
-            location and the item card shows details. Leave "" if nothing to add.
-  rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
-            "Legendary". Leave "" for quest items or if not shown.
-  ingredients  Food Recipes and crafted things like bars (e.g. Palium Bar = 5 Palium Ore):
-            the base ingredients and amounts needed to make it,
-            as a list like [{ "name": "Potato", "qty": 1 }, { "name": "Wild Garlic", "qty": 1 }].
-            Use the raw ingredients from the recipe on palia.wiki.gg (e.g. "Any Salt",
-            "Chapaa Meat"), not half-cooked steps. Leave it out for fish, bugs and crops.
-  qty       How many the bundle needs, only if more than 1 (e.g. medallions need 6).
-            Leave it out otherwise.
-
-Rules:
-- Capitalize the first letter of each word in names, types, regions, short locations,
-  bait and time ("Food Recipe", "Home Plot", "Bahari – On Trees"). Small joining words
-  like "of", "on", "a", "the" stay lowercase ("Cave Entrance on a Cliff").
-- Use "" for anything unknown or not needed. Never write "Not specified" or "No bait".
-- Only include information you can see in the screenshot or confirm on the wiki.
-  Don't guess.
-- If two screenshots show the same item, include it once.
-- Reply with the JSON code block only, followed by one short line naming anything you
-  were unsure about.
-
-Example reply:
-```json
-[
-  { "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle",
-    "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "",
-    "rarity": "Common" },
-  { "name": "Gossamer Veil Moth", "type": "Bug", "bundle": "Fairywind Bundle",
-    "region": "Kilima", "location": "Kilima – Fields", "bait": "", "time": "Evening & Night",
-    "rarity": "Rare" },
-  { "name": "Emberseeker Medallion", "type": "Medallion", "bundle": "Emberseeker's Bundle",
-    "region": "Bahari", "location": "1st from Jina (Vault of the Flames quest), other 5 in chests around Bahari Bay",
-    "bait": "", "time": "", "qty": 6 }
-]
-```</script>
-
-<div class="lb" id="imp" hidden role="dialog" aria-modal="true" aria-labelledby="imp-title">
-  <div class="lb-card imp-card" id="imp-card" tabindex="-1">
-    <button class="lb-x" id="imp-x" aria-label="Close">×</button>
-    <div class="lb-name" id="imp-title">Import Items</div>
-    <ol class="imp-steps">
-      <li><button class="clear copy-btn" id="imp-copy" type="button">Copy AI Prompt</button> and paste it into a new ChatGPT or Claude chat.</li>
-      <li>Send the AI your screenshots from the game.</li>
-      <li>Paste the list it gives back here and click Import.</li>
-    </ol>
-    <p class="lb-meta">An item that's already in your list gets updated, not added twice. Pictures are matched by name automatically.</p>
-    <textarea id="imp-text" rows="10" spellcheck="false" placeholder='[{ "name": "Stonefish", "type": "Fish", "bundle": "Creatures of the Abyss Bundle", "region": "Bahari", "location": "Bahari Bay – Caves", "bait": "Glow Worms", "time": "" }]'></textarea>
-    <div class="imp-actions"><span class="lb-meta" id="imp-msg" role="status"></span><button class="btn" id="imp-go" type="button">Import</button></div>
-  </div>
-</div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-name">
   <div class="lb-card" id="lb-card" tabindex="-1">
@@ -913,7 +820,7 @@ Example reply:
     if (artMode()) { $("art-grid").innerHTML = artGrid(list); return; }
     if (!list.length) {
       const filtering = !!(state.q || state.type || state.region || state.time || state.bait || state.rarity);
-      const es = !total ? emptyState("box", "No items yet. Use Import Items in the sidebar to add some.") :
+      const es = !total ? emptyState("box", "No items yet.") :
         state.tab === "open" && !filtering ? emptyState("done", "Everything collected. Bundle complete!", true) :
         state.tab === "done" && !done ? emptyState("clock", "Nothing collected yet. Tick an item when you find it in game.") :
         emptyState("search", "No items match these filters.");
@@ -1035,7 +942,6 @@ Example reply:
     const inRelics = page.endsWith("-relics");
     $("nav-relics").classList.toggle("has-current", inRelics);
     if (inRelics) setRelicsOpen(true);
-    $("imp-open").hidden = page === "winters-wonder";
   }
   window.addEventListener("hashchange", route);
   route();
@@ -1069,7 +975,7 @@ Example reply:
   });
   // press / to jump to the search box
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden || !$("imp").hidden) return;
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden) return;
     e.preventDefault(); if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
   });
 
@@ -1171,56 +1077,6 @@ Example reply:
   function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
   $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.closest("#lb-x")) closeViewer(); });
 
-  // import items pasted from an AI
-  const REGIONS = { kilima: "Kilima", bahari: "Bahari", "bahari bay": "Bahari", "home plot": "Home Plot", home: "Home Plot" };
-  const FIELDS = ["name", "type", "bundle", "region", "location", "details", "bait", "time", "rarity", "qty", "icon", "ingredients"];
-  function parseImport(text) {
-    const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
-    let data = JSON.parse((fence ? fence[1] : text).trim());
-    if (!Array.isArray(data)) data = data && data.items;
-    if (!Array.isArray(data)) throw new Error("Expected a list of items.");
-    return data;
-  }
-  async function runImport() {
-    const msg = $("imp-msg");
-    if (!col) { msg.textContent = "Saving isn't available in this view."; return; }
-    let list;
-    try { list = parseImport($("imp-text").value); }
-    catch (err) { msg.textContent = "That doesn't look like an item list. Paste exactly what the AI gave you."; return; }
-    $("imp-go").disabled = true; msg.textContent = "Importing…";
-    let added = 0, updated = 0, failCode = ""; const skipped = [], failed = [];
-    for (const raw of list) {
-      const name = String(raw?.name ?? "").trim();
-      if (!name || !String(raw?.bundle ?? "").trim()) { skipped.push(name || "an item without a name"); continue; }
-      const id = slug(name), data = {};
-      for (const f of FIELDS) if (raw[f] !== undefined && raw[f] !== null) data[f] = f === "qty" ? (Number(raw[f]) || 1) : f === "ingredients" ? (Array.isArray(raw[f]) ? raw[f].filter((g) => g && g.name).map((g) => ({ name: String(g.name).trim(), qty: Number(g.qty) || 1 })) : []) : String(raw[f]).trim();
-      if ("region" in data) data.region = REGIONS[data.region.toLowerCase()] || "";
-      try {
-        if (state.items.some((i) => i.id === id)) { await col.doc(id).update(data); updated++; }
-        else { await col.doc(id).set({ type: "", region: "", location: "", bait: "", time: "", qty: 1, ...data, done: false, order: 500 }); added++; }
-      } catch (err) { failed.push(name); failCode = (err && err.code) || "error"; }
-    }
-    $("imp-go").disabled = false;
-    msg.textContent = "Added " + added + ", updated " + updated + "." +
-      (skipped.length ? " Skipped " + skipped.length + " without a name or bundle: " + skipped.join(", ") + "." : "") +
-      (failed.length ? " Couldn't save " + failed.length + " (" + failCode + "). " + (failCode === "invalid_argument" ? "You can only view this tracker: ask its owner to give you Editor access in the Share menu." : "Try again in a moment.") : "");
-    if (!skipped.length) $("imp-text").value = "";
-  }
-  const openImport = () => { $("imp").hidden = false; $("imp-msg").textContent = ""; $("imp-text").focus(); };
-  const closeImport = () => { $("imp").hidden = true; $("imp-open").focus(); };
-  $("imp-open").addEventListener("click", openImport);
-  $("imp-go").addEventListener("click", runImport);
-  $("imp-copy").addEventListener("click", () => {
-    const text = $("ai-prompt").textContent, btn = $("imp-copy");
-    const done = () => { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy AI Prompt"; }, 1800); };
-    const fallback = () => {
-      // Clipboard blocked: show the prompt in the box, selected, so it can be copied by hand
-      $("imp-text").value = text; $("imp-text").focus(); $("imp-text").select();
-      $("imp-msg").textContent = "Press Ctrl+C to copy the prompt, then clear this box before pasting the AI's reply.";
-    };
-    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
-  });
-  $("imp").addEventListener("click", (e) => { if (e.target === $("imp") || e.target.closest("#imp-x")) closeImport(); });
 
   // styled dropdowns (the real <select> stays as the source of truth)
   const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
@@ -1264,7 +1120,7 @@ Example reply:
   }
   const ddGroup = enhance($("f-group")), ddBundle = enhance($("f-bundle")), ddLoc = enhance($("f-region")), ddTime = enhance($("f-time")), ddBait = enhance($("f-bait")), ddRar = enhance($("f-rarity"));
   document.addEventListener("click", (e) => dropdowns.forEach((d) => { if (!d.wrap.contains(e.target)) d.close(); }));
-  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("lb").hidden) closeViewer(); else if (!$("imp").hidden) closeImport(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("lb").hidden) closeViewer(); });
 
   try { const t = localStorage.getItem("tab"); if (t) state.tab = t; state.bundle = localStorage.getItem("bundle") || ""; } catch (_) {}
   render();
