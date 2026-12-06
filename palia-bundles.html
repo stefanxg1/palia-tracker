@@ -345,8 +345,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="nav-label nav-group">Bundles</div>
     <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.2 10 3.5l6.8 5.7"/><path d="M5 8v8.5h3.8v-4.6h2.4v4.6H15V8"/></svg><span class="nav-txt">Kilima Bundles</span></a>
     <a href="#winters-wonder" class="nav-item" data-page="winters-wonder"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6M3.2 8.6l2.5-.4-.9-2.4M16.8 11.4l-2.5.4.9 2.4M3.2 11.4l2.5.4-.9 2.4M16.8 8.6l-2.5-.4.9-2.4"/></svg><span class="nav-txt">Winter's Wonder</span><span class="nav-tag">Soon</span></a>
-    <div class="nav-label nav-group">Collections</div>
-    <a href="#artifacts" class="nav-item" data-page="artifacts"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3h5M8.2 3v2.2C5.6 6.3 4.5 8.6 4.5 11c0 3.2 2.4 6 5.5 6s5.5-2.8 5.5-6c0-2.4-1.1-4.7-3.7-5.8V3"/><path d="M5 10.5h10"/></svg><span class="nav-txt">Artifacts</span></a>
+    <a href="#elderwood-artifacts" class="nav-item" data-page="elderwood-artifacts"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8 5 9.2h2.4L4.2 13.5h11.6l-3.2-4.3H15z"/><path d="M10 13.5v3.7"/></svg><span class="nav-txt">Elderwood Artifacts</span></a>
+    <a href="#highlands-artifacts" class="nav-item" data-page="highlands-artifacts"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 16.5 5.3-9.3 3.4 5.6 1.8-3 4.5 6.7z"/><path d="m6.4 9.6 1.4 1 1.3-1.1"/></svg><span class="nav-txt">Royal Highlands Artifacts</span></a>
   </nav>
   <button class="nav-item nav-btn" id="imp-open" type="button"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M6.2 8.8 10 12.6l3.8-3.8"/><path d="M3.5 12.5v2.7a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-2.7"/></svg><span class="nav-txt">Import Items</span></button>
 </aside>
@@ -658,7 +658,7 @@ Example reply:
   };
   const emptyState = (icon, text, good) => '<div class="es"><span class="es-ic' + (good ? " good" : "") + '"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ES_ICONS[icon] + '</svg></span><span>' + esc(text) + '</span></div>';
   const NO_BAIT = ["", "—", "-", "no bait", "none", "not specified"];
-  const state = { items: [], tab: "open", page: location.hash === "#artifacts" ? "artifacts" : "kilima-bundles", bundle: "", q: "", type: "", region: "", time: "", bait: "", rarity: "", confirmDel: null };
+  const state = { items: [], tab: "open", page: ["#elderwood-artifacts", "#highlands-artifacts"].includes(location.hash) ? location.hash.slice(1) : "kilima-bundles", bundle: "", q: "", type: "", region: "", time: "", bait: "", rarity: "", confirmDel: null };
   // the table page shows either the bundle items or the artifacts (items with page: "artifacts")
   // artifacts are stored short (name, set, region, reward); fill in where and how to get them
   function withDefaults(it) {
@@ -669,7 +669,8 @@ Example reply:
       details: "Found at random in Rummage Piles around " + r + ". Also from " + bags + ", or by trading with other players at the Artifact Trading Kiosk. Turn in at the " + r + " Central Stables" + (it.collection ? " (" + it.collection + ")" : "") + (it.reward ? "; the full " + it.bundle + " set rewards " + it.reward + "." : "."),
       ...it };
   }
-  const pageItems = () => state.items.filter((i) => (state.page === "artifacts") === (i.page === "artifacts"));
+  const pageItems = () => state.items.filter((i) => state.page === "elderwood-artifacts" ? i.page === "artifacts" && i.region === "Elderwood"
+    : state.page === "highlands-artifacts" ? i.page === "artifacts" && i.region === "Royal Highlands" : i.page !== "artifacts");
   const inBundle = () => pageItems().filter((i) => !state.bundle || i.bundle === state.bundle);
   let db = null, col = null;
   const $ = (id) => document.getElementById(id);
@@ -901,13 +902,14 @@ Example reply:
   });
 
   // pages: the sidebar switches between them via the address hash
-  const PAGES = ["dashboard", "kilima-bundles", "winters-wonder", "artifacts"];
+  const PAGES = ["dashboard", "kilima-bundles", "winters-wonder", "elderwood-artifacts", "highlands-artifacts"];
+  const TABLE_TITLES = { "kilima-bundles": "Kilima Bundles", "elderwood-artifacts": "Elderwood Artifacts", "highlands-artifacts": "Royal Highlands Artifacts" };
   function route() {
     const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
-    const view = page === "artifacts" ? "kilima-bundles" : page;
+    const view = TABLE_TITLES[page] ? "kilima-bundles" : page;
     document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + view; });
     if (view === "kilima-bundles") {
-      $("h1").textContent = page === "artifacts" ? "Artifacts" : "Kilima Bundles";
+      $("h1").textContent = TABLE_TITLES[page];
       if (state.page !== page) {
         // switching between the two tables: start with clean filters
         state.page = page;
