@@ -35,6 +35,15 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-item:hover { background: var(--chip); color: var(--fg); }
 .nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
 .main { min-width: 0; }
+.nav-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-tag { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
+.soon { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 56px 24px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.soon-icon { width: 76px; height: 76px; color: var(--accent); margin-bottom: 4px; }
+.soon-pill { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 4px 12px; }
+.soon h2 { font-family: var(--display); font-size: 1.5rem; margin: 4px 0 0; text-wrap: balance; }
+.soon p { margin: 0; max-width: 52ch; color: var(--muted); line-height: 1.6; }
+@media (prefers-reduced-motion: no-preference) { .soon-icon { animation: spin 24s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } } }
 @media (min-width: 801px) { .main .wrap { padding-left: 32px; padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
 @media (max-width: 800px) {
   .app { grid-template-columns: minmax(0, 1fr); }
@@ -179,12 +188,13 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   <div class="brand">Palia Tracker</div>
   <nav class="nav" aria-label="Pages">
     <div class="nav-label">Bundles</div>
-    <a href="#kilima-bundles" class="nav-item" aria-current="page">Kilima Bundles</a>
+    <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles" aria-current="page">Kilima Bundles</a>
+    <a href="#winters-wonder" class="nav-item" data-page="winters-wonder">Winter's Wonder<span class="nav-tag">Soon</span></a>
   </nav>
   <button class="nav-item nav-btn" id="imp-open" type="button">Import Items</button>
 </aside>
 <main class="main">
-<div class="wrap">
+<div class="wrap page" id="page-kilima-bundles">
   <header>
     <div class="title-row">
       <h1 id="h1">Kilima Bundles</h1>
@@ -228,6 +238,19 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     </table>
   </div>
   <div class="status" id="status"></div>
+</div>
+
+<div class="wrap page" id="page-winters-wonder" hidden>
+  <header><div class="title-row"><h1>Winter's Wonder</h1></div></header>
+  <section class="soon" aria-labelledby="soon-title">
+    <svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/>
+      <path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/>
+    </svg>
+    <span class="soon-pill">Coming Soon</span>
+    <h2 id="soon-title">New winter bundles are on the way</h2>
+    <p>The Winter's Wonder bundles arrive with the game update on Tuesday, 8 December. Once they're out, this page will list every item with its location, bait, time of day and picture, just like Kilima Bundles.</p>
+  </section>
 </div>
 </main>
 </div>
@@ -447,6 +470,17 @@ Example reply:
     const tr = e.target.closest("tr[data-id]");
     if (tr) openViewer(tr.dataset.id);
   });
+
+  // pages: the sidebar switches between them via the address hash
+  const PAGES = ["kilima-bundles", "winters-wonder"];
+  function route() {
+    const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
+    document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + page; });
+    document.querySelectorAll(".nav-item[data-page]").forEach((a) => { if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    $("imp-open").hidden = page !== "kilima-bundles";
+  }
+  window.addEventListener("hashchange", route);
+  route();
 
   // picture viewer
   let lastFocus = null;
