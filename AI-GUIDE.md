@@ -49,8 +49,8 @@ I will send you screenshots from the game. For every item in them, reply with ON
             (the official wiki is palia.wiki.gg) if the screenshot doesn't say.
             For crops, how to grow it and where to get the seed.
             For medallions and materials, how to obtain or craft it.
-  bait      For fish: the bait, e.g. "Glow Worms", "Worms". Use "" if no bait is needed,
-            for bugs, and for everything else.
+  bait      For fish: the bait, e.g. "Glow Worms", "Worms" ("" if no bait is needed).
+            For bugs: always "Smoke Bomb". Use "" for everything else.
   time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
             "Morning, Day & Evening". Use "" if not mentioned.
   rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or

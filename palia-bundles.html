@@ -477,8 +477,8 @@ I will send you screenshots from the game. For every item in them, reply with ON
             (the official wiki is palia.wiki.gg) if the screenshot doesn't say.
             For crops, how to grow it and where to get the seed.
             For medallions and materials, how to obtain or craft it.
-  bait      For fish: the bait, e.g. "Glow Worms", "Worms". Use "" if no bait is needed,
-            for bugs, and for everything else.
+  bait      For fish: the bait, e.g. "Glow Worms", "Worms" ("" if no bait is needed).
+            For bugs: always "Smoke Bomb". Use "" for everything else.
   time      Time of day if the game says, e.g. "Morning & Day", "Evening & Night",
             "Morning, Day & Evening". Use "" if not mentioned.
   rarity    The rarity shown on the item: "Common", "Uncommon", "Rare", "Epic" or
@@ -664,7 +664,7 @@ Example reply:
   function effort(it) {
     const t = (it.type || "").toLowerCase();
     let e = RARITY[(it.rarity || "").toLowerCase()] ?? 2;
-    if (needsBait(it.bait)) e += 1.5;
+    if (t === "fish" && needsBait(it.bait)) e += 1.5;
     if (needsBait(it.time)) e += 0.5;
     if (t.includes("recipe")) e += 2;
     if (t === "medallion") e += 3; else if ((it.qty || 1) > 1) e += 1;
@@ -676,6 +676,7 @@ Example reply:
     c.push(chip(typeIcon(it.type) + esc(it.type)));
     if (it.rarity) c.push(rarityChip(it.rarity));
     if (t === "fish") c.push(chip(needsBait(it.bait) ? baitIcon(it.bait) + esc(it.bait) : "No Bait"));
+    if (t === "bug" && needsBait(it.bait)) c.push(chip(baitIcon(it.bait) + esc(it.bait)));
     if (t === "fish" || t === "bug") c.push(chip(needsBait(it.time) ? timeIcons(it.time) + esc(it.time) : "Any Time"));
     if (t.includes("recipe")) c.push(chip("Cooking"));
     if ((it.qty || 1) > 1) c.push(chip("×" + esc(it.qty)));
