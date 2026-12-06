@@ -77,9 +77,28 @@ EASY = ["Carrot", "Potato", "Tomato", "Wild Garlic", "Sweet Leaf", "Spice Sprout
         "Standard Smoke Bomb", "Carrot Seed", "Potato Seed", "Tomato Plant Seed", "Wheat Seed", "Onion Seed", "Waterlogged Boot", "Knapweed"]
 RANK = {n: i for i, n in enumerate(EASY)}
 
+# the wiki's tabs, renamed and in the order the page shows them; an item listed under two tabs keeps only the first
+# (jams are both Consumables and Products -> Food; tree seeds are both Gardening and Gatherables -> Gatherables)
+CATS = [("Gardening", "Crops"), ("Consumables", "Food"), ("Fish", "Fish"), ("Bugs", "Bugs"), ("Gatherables", "Gatherables"),
+        ("Products", "Meat"), ("Materials", "Materials"), ("Equipment", "Equipment"), ("Other", "Other")]
+TREE_SEEDS = {"Acorn", "Flow Acorn", "Pinecone", "Flow Pinecone", "Samara", "Flow Samara", "Juniper Seed", "Flow Juniper Seed", "Ancient Wood Seed", "Lantern Ash Seed"}
+ease = lambda n: (RANK.get(n, len(RANK)), n)
+def tidy(likes):
+    out, seen = {}, set()
+    for wiki_cat, cat in CATS:
+        lst = [n for n in likes.get(wiki_cat, []) if n not in seen and not (cat == "Crops" and n in TREE_SEEDS)]
+        seen.update(lst)
+        if lst: out[cat] = sorted(lst, key=ease)
+    for wiki_cat, lst in likes.items():  # a tab we don't know yet: keep it, minus repeats
+        if wiki_cat not in dict(CATS):
+            lst = [n for n in lst if n not in seen]; seen.update(lst)
+            if lst: out[wiki_cat] = sorted(lst, key=ease)
+    return out
+
 villagers, needed = [], {}
 for key, (name, loves) in VILL.items():
     summary, likes = likes_of(name)
+    likes = tidy(likes)
     lv = [{"name": l} if isinstance(l, str) else {"name": l[0], "note": l[1]} for l in loves]
     for l in lv:
         needed[l["name"]] = None
@@ -134,6 +153,23 @@ for v in villagers:
         f = urllib.parse.quote(v["name"].replace(" ", "_") + "_Profile.png")
         open(p, "wb").write(get("https://palia.wiki.gg/images/thumb/" + f + "/128px-" + f)); time.sleep(0.1)
 json.dump(sorted(have), open(R + "/icons/index.json", "w", encoding="utf-8"), ensure_ascii=False)
-json.dump({"villagers": villagers, "icons": extra}, open(R + "/villagers.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+# item -> category, for the page's filters (weekly wants included)
+cats = {}
+for v in villagers:
+    for c, lst in v["likes"].items():
+        for n in lst: cats.setdefault(n, c)
+# wants nobody lists as a like (newer items): the tracker's ingredients.json type, else this list
+EXTRA_CATS = {"Anch' 'n Grits": "Food", "Dawnspur Tea": "Food", "Jaakcat Meat": "Meat", "Glass Pane": "Materials", "Heartwood": "Materials"}
+TYPE_CAT = {"Fish": "Fish", "Bug": "Bugs", "Material": "Materials", "Gatherable": "Gatherables", "Crop": "Crops", "Food": "Food", "Meat": "Meat"}
+try: ing = {g["name"]: g.get("type") for g in json.load(open(R + "/ingredients.json", encoding="utf-8")).values()}
+except OSError: ing = {}
+for lst in week["wants"].values():
+    for g in lst:
+        n = g["name"]
+        if n not in cats:
+            c = EXTRA_CATS.get(n) or TYPE_CAT.get(ing.get(n))
+            if c: cats[n] = c
+            else: print("no category for want:", n)
+json.dump({"villagers": villagers, "icons": extra, "cats": cats, "catOrder": [c for _, c in CATS]}, open(R + "/villagers.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump(week, open(R + "/weekly.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("villagers", len(villagers), "wants", sum(len(x) for x in wants.values()), "webp icons", len(extra), "fails", fails)

@@ -338,6 +338,12 @@ form.grid .dd-btn:hover { background: color-mix(in srgb, var(--fg) 7%, var(--bg)
 /* Villagers › Weekly Gifts */
 .vg-week { margin: 10px 0 14px; color: var(--muted); font-size: .88rem; }
 .vg-week.stale { color: var(--bug); }
+.vg-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; }
+.vg-tools .chips { flex: 1 1 auto; }
+.vg-tools .toolbar { margin-left: auto; }
+.vg-tools input[type=search] { width: 260px; }
+.vg-gift.vg-gift.hit { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.vg-more { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 8px; font-size: .8rem; font-weight: 700; color: var(--muted); background: var(--chip); }
 .vg-gifts { display: flex; flex-wrap: wrap; gap: 6px; }
 .vg-gift { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 8px; background: var(--chip); font-size: .84rem; font-weight: 600; white-space: nowrap; cursor: default; }
 .vg-gift img { width: 22px; height: 22px; object-fit: contain; flex: none; }
@@ -502,6 +508,10 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     <div class="bar"><i id="vg-bar"></i></div>
   </header>
   <p class="vg-week" id="vg-week"></p>
+  <div class="vg-tools">
+    <div class="chips" id="vg-chips" aria-label="Gift type"></div>
+    <div class="toolbar"><input type="search" id="vg-q" placeholder="Search Villager or Gift…" aria-label="Search villagers and gifts"></div>
+  </div>
   <div class="table-box">
     <table>
       <colgroup><col class="c-pic"><col class="c-vname"><col class="c-vdaily"><col><col class="c-done"></colgroup>
@@ -1077,7 +1087,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 
   // Villagers › Weekly Gifts: villagers.json has loved and liked gifts, weekly.json this week's wants (refreshed every week).
   // A tick is saved on the villager's item (page "villagers") with the week it was for, so it clears itself when the week resets.
-  var VIL = { villagers: [], icons: {} }, WEEK = null; // var: render() can run before this line
+  var VIL = { villagers: [], icons: {} }, WEEK = null, VG = { q: "", cat: "" }; // var: render() can run before this line
   Promise.all([fetch("villagers.json", { cache: "no-cache" }).then((r) => r.json()), fetch("weekly.json", { cache: "no-cache" }).then((r) => r.json())])
     .then(([v, w]) => { VIL = v; WEEK = w; renderGifts(); }).catch(() => { $("vg-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the villagers.</td></tr>'; });
   const giftIcon = (name, icon) => { const k = icon || slug(name); return ICONS.has(k) ? "icons/" + k + ".png" : VIL.icons[k] || ""; };
@@ -1085,7 +1095,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   const HEART = '<svg class="vg-heart" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14z" fill="currentColor"/></svg>';
   // opt.check: villager id, adds a checkbox (weekly wants in the table); opt.got: crossed out (weekly wants in the card)
   const giftPill = (g, love, opt = {}) => { const src = giftIcon(g.name, g.icon), on = !!opt.on;
-    return '<span class="vg-gift' + (opt.check && on ? " have" : "") + (opt.got ? " got" : "") + '" data-tip="' + esc(g.name + (g.note ? " · " + g.note : "") + (love ? " · Loved" : " · Liked")) + '">' +
+    return '<span class="vg-gift' + (opt.check && on ? " have" : "") + (opt.got ? " got" : "") + (opt.hit ? " hit" : "") + '" data-tip="' + esc(g.name + (g.note ? " · " + g.note : "") + (love ? " · Loved" : " · Liked")) + '">' +
       (src ? '<img src="' + esc(src) + '" alt="" width="22" height="22">' : "") + '<span>' + esc(g.name) + '</span>' + (love ? HEART : "") +
       (opt.check ? '<input type="checkbox" class="ing-ck" data-want="' + esc(g.name) + '" data-vil-id="' + esc(opt.check) + '" aria-label="' + esc("Have " + g.name) + '"' + (on ? " checked" : "") + '>' : "") + '</span>'; };
   // weekly wants you already have, saved on the villager's item with the week they were for
@@ -1104,12 +1114,33 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       $("vg-week").classList.toggle("stale", stale);
     }
     if (!total) return;
-    $("vg-rows").innerHTML = vs.map((v) => { const d = giftDone(v), wants = (WEEK && WEEK.wants[v.name]) || [];
+    // type chips, in the order villagers.json gives
+    const cats = VIL.cats || {}, order = (VIL.catOrder || []).filter((c) => vs.some((v) => v.likes && v.likes[c]));
+    $("vg-chips").innerHTML = ['<button class="chip" data-vgcat="" aria-pressed="' + !VG.cat + '">All Gifts</button>']
+      .concat(order.map((c) => '<button class="chip" data-vgcat="' + esc(c) + '" aria-pressed="' + (VG.cat === c) + '">' + esc(c) + '</button>')).join("");
+    const q = VG.q.trim().toLowerCase(), catOf = (n) => cats[n] || "";
+    // text that matches a villager's name looks up villagers only; anything else looks up gifts
+    const nameHit = q && vs.some((v) => v.name.toLowerCase().includes(q));
+    const rows = vs.map((v) => {
+      const wants = (WEEK && WEEK.wants[v.name]) || [], loved = (n) => v.loves.some((l) => l.name === n);
+      const byName = q && v.name.toLowerCase().includes(q), filtering = VG.cat || (q && !byName);
+      if (nameHit && !byName) return null;
+      if (!filtering) return { v, wants, daily: (v.easy || v.loves).map((g) => ({ name: g.name, icon: g.icon, love: !!g.love || loved(g.name) })), more: 0, hits: null };
+      // the villager's likes (easiest first within each type), then loved gifts, narrowed to the chosen type and the search
+      const pool = []; (VIL.catOrder || Object.keys(v.likes || {})).forEach((c) => (v.likes[c] || []).forEach((n) => pool.push({ name: n, love: loved(n) })));
+      v.loves.forEach((g) => { if (!pool.some((x) => x.name === g.name)) pool.push({ name: g.name, icon: g.icon, note: g.note, love: true }); });
+      const m = pool.filter((g) => (!VG.cat || catOf(g.name) === VG.cat) && (byName || !q || g.name.toLowerCase().includes(q)));
+      const hits = wants.filter((g) => (!VG.cat || catOf(g.name) === VG.cat) && (byName || !q || g.name.toLowerCase().includes(q))).map((g) => g.name);
+      if (!m.length && !hits.length) return null;
+      return { v, wants, daily: m.slice(0, 3), more: Math.max(0, m.length - 3), hits };
+    }).filter(Boolean);
+    if (!rows.length) { $("vg-rows").innerHTML = '<tr><td colspan="5" class="empty">No villagers match.</td></tr>'; return; }
+    $("vg-rows").innerHTML = rows.map(({ v, wants, daily, more, hits }) => { const d = giftDone(v);
       return '<tr data-vil="' + esc(v.id) + '"' + (d ? ' class="done"' : "") + '>' +
         '<td class="pic"><img class="vg-pic" src="' + esc(v.pic) + '" alt="" width="48" height="48"></td>' +
         '<td><div class="name">' + esc(v.name) + '</div></td>' +
-        '<td><div class="vg-gifts">' + (v.easy || v.loves).map((g) => giftPill(g, !!g.love || v.loves.some((l) => l.name === g.name))).join("") + '</div></td>' +
-        '<td><div class="vg-gifts">' + (wants.length ? wants.map((g) => giftPill(g, g.love, { check: v.id, on: wantHave(v, g.name) })).join("") : '<span class="dim">—</span>') + '</div></td>' +
+        '<td><div class="vg-gifts">' + (daily.length ? daily.map((g) => giftPill(g, g.love)).join("") : '<span class="dim">—</span>') + (more ? '<span class="vg-more" title="' + esc(more + " more in the details") + '">+' + more + '</span>' : "") + '</div></td>' +
+        '<td><div class="vg-gifts">' + (wants.length ? wants.map((g) => giftPill(g, g.love, { check: v.id, on: wantHave(v, g.name), hit: !!hits && hits.includes(g.name) })).join("") : '<span class="dim">—</span>') + '</div></td>' +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + d + '" aria-label="' + esc("Mark " + v.name + "'s weekly gifts as given") + '" data-gift="' + esc(v.id) + '">' + CHECK + '</button></td></tr>'; }).join("");
   }
   async function toggleGift(id) {
@@ -1142,6 +1173,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
     try { await col.doc(id).update({ wantsHave: it.wantsHave, wantsWeek: it.wantsWeek }); }
     catch (err) { Object.assign(it, prev); render(); }
   }
+  $("vg-q").addEventListener("input", (e) => { VG.q = e.target.value; renderGifts(); });
+  $("vg-chips").addEventListener("click", (e) => { const c = e.target.closest("[data-vgcat]"); if (c) { VG.cat = c.dataset.vgcat; renderGifts(); } });
   $("vg-rows").addEventListener("change", (e) => { const c = e.target.closest("[data-want]"); if (c) toggleWant(c.dataset.vilId, c.dataset.want, c.checked); });
   $("vg-rows").addEventListener("click", (e) => {
     if (e.target.closest(".ing-ck")) return;
@@ -1188,7 +1221,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
   // press / to jump to the search box
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden || !$("ing").hidden || !$("vil").hidden) return;
-    e.preventDefault(); if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
+    e.preventDefault(); if (location.hash === "#weekly-gifts") { $("vg-q").focus(); return; }
+    if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
   });
 
   // instant tooltip for anything with data-tip (ingredient tiles)
