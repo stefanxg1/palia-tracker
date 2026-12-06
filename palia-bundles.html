@@ -41,6 +41,24 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-tag { flex: none; }
 .art-mode .filter-btn, .art-mode #filters, .art-mode #type-chips, .art-mode #clear { display: none !important; }
 col.c-aitem { width: 340px; }
+.art-mode .table-box { display: none; }
+#page-kilima-bundles:not(.art-mode) #art-grid { display: none; }
+.art-grid { display: flex; flex-direction: column; gap: 26px; }
+.aset { display: flex; flex-direction: column; gap: 10px; }
+.aset-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px; }
+.aset-name { font-family: var(--display); font-size: 1.05rem; }
+.aset-head .rew { font-size: .85rem; font-weight: 700; }
+.acards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.acard { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: background .15s; }
+.acard:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.acard-main { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 18px 12px 16px; border: 0; background: none; color: var(--fg); font: inherit; cursor: pointer; border-radius: 14px; }
+.acard-main img, .acard-main .ph { width: 96px; height: 96px; object-fit: contain; border-radius: 12px; background: var(--chip); padding: 6px; }
+.acard-name { font-weight: 700; font-size: .92rem; text-align: center; }
+.acard .check { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; }
+.acard.done .acard-main img { opacity: .45; }
+.acard.done .acard-name { color: var(--muted); text-decoration: line-through; }
+@media (max-width: 1100px) { .acards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .acards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #page-kilima-bundles:not(.art-mode) .toolbar .dd { display: none; }
 .toolbar .dd { width: 220px; }
 .grp { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -470,6 +488,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
       <tbody id="rows"><tr><td colspan="7" class="empty" id="loading">Loading your bundle list…</td></tr></tbody>
     </table>
   </div>
+  <div class="art-grid" id="art-grid"></div>
   <div class="status" id="status"></div>
 </div>
 
@@ -700,6 +719,18 @@ Example reply:
     const k = slug(m[2]);
     return '<span class="rew" data-tip="' + esc(m[1] + " " + m[2]) + '">' + (ICONS.has(k) ? '<img src="icons/' + k + '.png" alt="" width="24" height="24" decoding="sync">' : esc(m[2])) + '<span>' + esc(m[1]) + '</span></span>';
   }
+  // artifact pages: one card per artifact, grouped by set (set name, progress and reward above each row)
+  function artGrid(list) {
+    if (!list.length) return emptyState(state.tab === "done" ? "clock" : state.q || state.bundle ? "search" : "done", state.tab === "done" ? "Nothing collected yet." : state.q || state.bundle ? "No artifacts match." : "Every artifact here is collected!", !(state.tab === "done" || state.q || state.bundle));
+    const sets = {}, order = [];
+    pageItems().forEach((i) => { const s = (sets[i.bundle] ||= { done: 0, total: 0, reward: i.reward }); s.total++; if (i.done) s.done++; });
+    const shown = {};
+    list.forEach((i) => { if (!shown[i.bundle]) { shown[i.bundle] = []; order.push(i.bundle); } shown[i.bundle].push(i); });
+    return order.map((b) => '<section class="aset"><div class="aset-head"><span class="aset-name">' + esc(b) + '<span class="gc">' + sets[b].done + '/' + sets[b].total + '</span></span>' + rewardCell(sets[b].reward) + '</div><div class="acards">' +
+      shown[b].map((it) => '<div class="acard' + (it.done ? " done" : "") + '"><button class="acard-main" type="button" data-open="' + esc(it.id) + '" title="Show details for ' + esc(it.name) + '">' +
+        (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="96" height="96" decoding="sync">' : '<span class="ph">?</span>') + '<span class="acard-name">' + esc(it.name) + '</span></button>' +
+        '<button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></div>').join("") + '</div></section>').join("");
+  }
   const artMode = () => state.page === "elderwood-artifacts" || state.page === "highlands-artifacts";
   const pageItems = () => state.items.filter((i) => state.page === "elderwood-artifacts" ? i.page === "artifacts" && i.region === "Elderwood"
     : state.page === "highlands-artifacts" ? i.page === "artifacts" && i.region === "Royal Highlands" : i.page !== "artifacts");
@@ -866,6 +897,7 @@ Example reply:
     $("clear").classList.toggle("off", !(state.q || state.type || panelActive));
 
     const list = sorted(filtered());
+    if (artMode()) { $("art-grid").innerHTML = artGrid(list); return; }
     if (!list.length) {
       const filtering = !!(state.q || state.type || state.region || state.time || state.bait || state.rarity);
       const es = !total ? emptyState("box", "No items yet. Use Import Items in the sidebar to add some.") :
@@ -1031,7 +1063,7 @@ Example reply:
   function fillViewer(it) {
     // artifacts have no map spots: show the details on their own
     const noMap = it.page === "artifacts";
-    document.querySelector(".lb-map").hidden = noMap; $("lb-card").classList.toggle("single", noMap);
+    document.querySelector(".lb-map").hidden = noMap; $("lb-card").classList.toggle("single", noMap); $("lb-goto").hidden = noMap;
     $("lb-pic").innerHTML = iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
     $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
     $("lb-meta").innerHTML = '<span class="chip-sm">' + typeIcon(it.type) + esc(it.type) + '</span>' + rarityChip(it.rarity) +
@@ -1077,6 +1109,10 @@ Example reply:
     $("lb").hidden = false; $("lb-card").focus({ preventScroll: true });
   }
   $("lb-toggle").addEventListener("click", () => { if (viewing) toggleDone(viewing); });
+  $("art-grid").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-toggle]"); if (t) { toggleDone(t.dataset.toggle); return; }
+    const o = e.target.closest("[data-open]"); if (o) openViewer(o.dataset.open);
+  });
   // Map links: try opening a new tab ourselves; if the viewer blocks it, show the link ready to copy
   const showLink = (url, why) => {
     const note = $("lb-map-note");
