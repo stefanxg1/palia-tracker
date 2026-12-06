@@ -64,13 +64,34 @@ def likes_of(name):
             out[cat] = seen
     return summary, out
 
+# "easiest" daily gifts: the first 3 of a villager's liked items in this order (common, plentiful, no special time or bait)
+EASY = ["Carrot", "Potato", "Tomato", "Wild Garlic", "Sweet Leaf", "Spice Sprouts", "Wild Green Onion", "Copper Ore", "Stone Brick", "Sapwood Plank",
+        "Bahari Bream", "Stickleback", "Common Blue Butterfly", "Garden Millipede", "Garden Snail", "Shell", "Crystal Lake Lotus", "Briar Daisy",
+        "Mountain Morel", "Wheat", "Onion", "Rice", "Apple", "Blueberries", "Wild Ginger", "Coral", "Fern", "Iron Ore", "Fabric", "Chapaa Meat",
+        "Sernuk Meat", "Leather", "Fur", "Yellow Perch", "Kilima Catfish", "Mudminnow", "Sardine", "Fathead Minnow", "Crucian Carp", "Silvery Minnow",
+        "Rosy Bitterling", "Orange Bluegill", "Chub", "Striped Dace", "Rainbow Trout", "Largemouth Bass", "Smallmouth Bass", "Painted Perch",
+        "Common Field Cricket", "Garden Leafhopper", "Spotted Stinkbug", "Common Bark Cicada", "Garden Ladybug", "Bahari Crab", "Garden Mantis",
+        "Napa Cabbage", "Bok Choy", "Cotton", "Corn", "Spicy Pepper", "Heat Root", "Dari Cloves", "Unopened Oyster", "Acorn", "Pinecone", "Samara",
+        "Juniper Seed", "Silver Ore", "Copper Bar", "Ceramic", "Glass Bulb", "Sernuk Hide", "Grilled Fish", "Grilled Meat", "Grilled Mushroom",
+        "Apple Jam", "Blueberry Jam", "Pickled Carrots", "Pickled Potatoes", "Pickled Tomatoes", "Pickled Onions", "Makeshift Arrow", "Standard Arrow",
+        "Standard Smoke Bomb", "Carrot Seed", "Potato Seed", "Tomato Plant Seed", "Wheat Seed", "Onion Seed", "Waterlogged Boot", "Knapweed"]
+RANK = {n: i for i, n in enumerate(EASY)}
+
 villagers, needed = [], {}
 for key, (name, loves) in VILL.items():
     summary, likes = likes_of(name)
     lv = [{"name": l} if isinstance(l, str) else {"name": l[0], "note": l[1]} for l in loves]
-    for l in lv: needed[l["name"]] = None
+    for l in lv:
+        needed[l["name"]] = None
+        if l["name"] == "Any Shiny Pebble": l["icon"] = "small-shiny-pebble"
+    pool = {n for lst in likes.values() for n in lst} | {l["name"] for l in lv}
+    easy = sorted((n for n in pool if n in RANK), key=RANK.get)[:3]
+    if len(easy) < 3: easy += [l["name"] for l in lv if l["name"] not in easy][:3 - len(easy)]
+    loved = {l["name"] for l in lv}
+    easy = [{"name": n, **({"love": True} if n in loved else {})} for n in easy]
+    for e in easy: needed.setdefault(e["name"], None)
     villagers.append({"id": "villager-" + slug(name), "key": key, "name": name, "pic": "villagers/" + slug(name) + ".png",
-                      "loves": lv, "summary": summary, "likes": likes})
+                      "loves": lv, "easy": easy, "summary": summary, "likes": likes})
 villagers.sort(key=lambda v: v["name"])
 
 # this week's wants
