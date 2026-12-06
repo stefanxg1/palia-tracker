@@ -874,7 +874,7 @@ Example reply:
     const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" ? ext : "") + '</a>';
     let links = "", other = "", note, copyUrl = "";
     if (ml && ml.spots.length) {
-      note = it.name + " has " + ml.spots.map((p) => p.count + (p.count === 1 ? " spot" : " spots") + " in " + p.map).join(" and ") + ". The map opens zoomed in on one of them.";
+      note = it.name + " has " + ml.spots.map((p) => p.count + (p.count === 1 ? " spot" : " spots") + " in " + p.map).join(" and ") + ". The map opens with all of them marked and nothing else.";
       links = ml.spots.map((p) => link("map-link", p.url, "Open " + p.map + " Map")).join("");
       other = link("map-chip", ml.db, "All spots and details");
       copyUrl = ml.spots[0].url;
