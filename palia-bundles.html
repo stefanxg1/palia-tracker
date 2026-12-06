@@ -115,8 +115,8 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .lb-map-note { margin: 0; color: var(--muted); font-size: .88rem; max-width: 32ch; }
 .lb-map-links { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 280px; margin-top: 4px; }
 .map-link { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--surface);
-  font: 700 .9rem var(--body); text-decoration: none; transition: filter .15s; }
-.map-link:hover { filter: brightness(1.08); }
+  font: 700 .9rem var(--body); text-decoration: none; transition: background .15s; }
+.map-link:hover { background: color-mix(in srgb, var(--accent) 82%, white); }
 .map-link svg { width: 15px; height: 15px; }
 .lb-map-more { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px; }
 .lb-map-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -308,6 +308,9 @@ form.grid label { display: flex; flex-direction: column; gap: 4px; font-size: .7
 form.grid input, form.grid select { font: 600 .9rem var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 form.grid .actions { display: flex; align-items: end; gap: 10px; }
 .btn { background: var(--accent); color: var(--surface); border: 0; border-radius: 10px; font: 700 .9rem var(--body); padding: 10px 18px; cursor: pointer; }
+.btn { transition: background .15s; }
+.btn:hover { background: color-mix(in srgb, var(--accent) 82%, white); }
+.btn:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -525,7 +528,7 @@ Example reply:
         <div class="lb-map-title" id="lb-map-title">View on Map</div>
         <p class="lb-map-note" id="lb-map-note"></p>
         <div class="lb-map-links" id="lb-map-links"></div>
-        <div class="lb-map-more"><span class="lb-map-label">Other maps</span><div class="lb-map-other" id="lb-map-other"></div></div>
+        <div class="lb-map-more"><span class="lb-map-label">More</span><div class="lb-map-other" id="lb-map-other"></div></div>
         <p class="lb-map-src" id="lb-map-src">Opens the interactive map on palia.th.gl, already searched for this item.</p>
       </aside>
     </div>
@@ -865,16 +868,33 @@ Example reply:
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
     $("lb-toggle").hidden = !col;
     // map links to palia.th.gl, searched for this item; the item's own area first
-    const main = it.region && MAPS_BY_REGION[it.region] ? [MAPS_BY_REGION[it.region]] : ["Kilima Village", "Bahari Bay"];
-    const mapUrl = (m) => "https://palia.th.gl/maps/" + encodeURIComponent(m) + "?search=" + encodeURIComponent(it.name);
+    // map links come from maplinks.json (palia.th.gl item pages and a spot on their map for each item)
     const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
-    $("lb-map-note").textContent = "See where to find " + it.name + (main.length === 1 ? " in " + main[0] + "." : ".");
-    $("lb-map-links").innerHTML = main.map((m) => '<a class="map-link" href="' + esc(mapUrl(m)) + '" rel="noopener noreferrer">Open ' + esc(m) + ' Map' + ext + '</a>').join("") +
-      '<button class="map-copy" type="button" id="lb-map-copy" data-url="' + esc(mapUrl(main[0])) + '">Copy map link</button>';
-    $("lb-map-other").innerHTML = ALL_MAPS.filter((m) => !main.includes(m)).map((m) => '<a class="map-chip" href="' + esc(mapUrl(m)) + '" rel="noopener noreferrer">' + esc(m) + '</a>').join("");
+    const ml = MAPLINKS[slug(it.name)];
+    const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" ? ext : "") + '</a>';
+    let links = "", other = "", note, copyUrl = "";
+    if (ml && ml.spots.length) {
+      note = it.name + " has " + ml.spots.map((p) => p.count + (p.count === 1 ? " spot" : " spots") + " in " + p.map).join(" and ") + ". The map opens zoomed in on one of them.";
+      links = ml.spots.map((p) => link("map-link", p.url, "Open " + p.map + " Map")).join("");
+      other = link("map-chip", ml.db, "All spots and details");
+      copyUrl = ml.spots[0].url;
+    } else if (ml) {
+      note = it.name + " isn't found out in the world. Its page shows how to get it.";
+      links = link("map-link", ml.db, "Open Item Page");
+      copyUrl = ml.db;
+    } else {
+      note = "There's no map link for " + it.name + " yet. You can still open a map and look around.";
+      other = ALL_MAPS.map((m) => link("map-chip", "https://palia.th.gl/maps/" + encodeURIComponent(m), m)).join("");
+    }
+    $("lb-map-note").textContent = note;
+    $("lb-map-links").innerHTML = links + (copyUrl ? '<button class="map-copy" type="button" id="lb-map-copy" data-url="' + esc(copyUrl) + '">Copy link</button>' : "");
+    $("lb-map-other").innerHTML = other;
+    $("lb-map-other").parentElement.hidden = !other;
+    $("lb-map-src").textContent = "Opens palia.th.gl in a new tab.";
   }
-  const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot" };
   const ALL_MAPS = ["Kilima Village", "Bahari Bay", "Elderwood", "Housing Plot"];
+  let MAPLINKS = {};
+  fetch("maplinks.json").then((r) => r.json()).then((d) => { MAPLINKS = d; }).catch(() => {});
   function openViewer(id) {
     const it = state.items.find((i) => i.id === id); if (!it) return;
     lastFocus = document.activeElement; viewing = id;
@@ -892,7 +912,7 @@ Example reply:
     const copy = e.target.closest("#lb-map-copy");
     if (copy) {
       const url = copy.dataset.url;
-      try { navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied! Paste it in your browser"; setTimeout(() => { copy.textContent = "Copy map link"; }, 2200); },
+      try { navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied! Paste it in your browser"; setTimeout(() => { copy.textContent = "Copy link"; }, 2200); },
         () => showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ")); }
       catch (_) { showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: "); }
       return;
