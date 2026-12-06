@@ -125,6 +125,7 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .map-chip:hover { background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
 .map-copy { align-self: center; border: 0; background: none; color: var(--muted); font: 600 .8rem var(--body); cursor: pointer; padding: 4px 8px; border-radius: 8px; text-decoration: underline; text-underline-offset: 3px; }
 .map-copy:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.map-url { display: block; margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--chip); color: var(--fg); font: 500 .74rem/1.4 ui-monospace, Consolas, monospace; user-select: all; }
 .lb-map-src { margin: 6px 0 0; overflow-wrap: anywhere; font-size: .74rem; color: var(--muted); max-width: 34ch; }
 @media (max-width: 720px) { .lb-cols { grid-template-columns: minmax(0, 1fr); } }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
@@ -881,12 +882,27 @@ Example reply:
     $("lb").hidden = false; $("lb-card").focus({ preventScroll: true });
   }
   $("lb-toggle").addEventListener("click", () => { if (viewing) toggleDone(viewing); });
-  // fallback if links can't open here: copy the map link, or show it to copy by hand
-  $("lb-map-links").addEventListener("click", (e) => {
-    const b = e.target.closest("#lb-map-copy"); if (!b) return;
-    const url = b.dataset.url, note = $("lb-map-src");
-    const shown = () => { note.textContent = url; const r = document.createRange(); r.selectNodeContents(note); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
-    try { navigator.clipboard.writeText(url).then(() => { b.textContent = "Copied!"; setTimeout(() => { b.textContent = "Copy map link"; }, 1800); }, shown); } catch (_) { shown(); }
+  // Map links: try opening a new tab ourselves; if the viewer blocks it, show the link ready to copy
+  const showLink = (url, why) => {
+    const note = $("lb-map-src");
+    note.innerHTML = esc(why) + '<span class="map-url">' + esc(url) + '</span>';
+    const r = document.createRange(); r.selectNodeContents(note.querySelector(".map-url")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  };
+  document.querySelector(".lb-map").addEventListener("click", (e) => {
+    const copy = e.target.closest("#lb-map-copy");
+    if (copy) {
+      const url = copy.dataset.url;
+      try { navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied! Paste it in your browser"; setTimeout(() => { copy.textContent = "Copy map link"; }, 2200); },
+        () => showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ")); }
+      catch (_) { showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: "); }
+      return;
+    }
+    const link = e.target.closest("a.map-link, a.map-chip"); if (!link) return;
+    e.preventDefault();
+    let w = null;
+    try { w = window.open(link.href, "_blank"); } catch (_) {}
+    if (w) { try { w.opener = null; } catch (_) {} }
+    else showLink(link.href, "This view can't open other websites. Copy the link below into your browser: ");
   });
   $("lb-goto").addEventListener("click", () => {
     const it = state.items.find((i) => i.id === viewing); closeViewer();
