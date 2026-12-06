@@ -123,7 +123,9 @@ img.ticon, svg.ticon { width: 16px; height: 16px; padding: 0; background: none; 
 .lb-map-other { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .map-chip { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 600 .8rem var(--body); text-decoration: none; transition: background .15s; }
 .map-chip:hover { background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
-.lb-map-src { margin: 6px 0 0; font-size: .74rem; color: var(--muted); max-width: 34ch; }
+.map-copy { align-self: center; border: 0; background: none; color: var(--muted); font: 600 .8rem var(--body); cursor: pointer; padding: 4px 8px; border-radius: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.map-copy:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.lb-map-src { margin: 6px 0 0; overflow-wrap: anywhere; font-size: .74rem; color: var(--muted); max-width: 34ch; }
 @media (max-width: 720px) { .lb-cols { grid-template-columns: minmax(0, 1fr); } }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
   border-top: 1px solid var(--line); padding-top: 14px; }
@@ -523,7 +525,7 @@ Example reply:
         <p class="lb-map-note" id="lb-map-note"></p>
         <div class="lb-map-links" id="lb-map-links"></div>
         <div class="lb-map-more"><span class="lb-map-label">Other maps</span><div class="lb-map-other" id="lb-map-other"></div></div>
-        <p class="lb-map-src">Opens the interactive map on palia.th.gl in a new tab, already searched for this item.</p>
+        <p class="lb-map-src" id="lb-map-src">Opens the interactive map on palia.th.gl, already searched for this item.</p>
       </aside>
     </div>
   </div>
@@ -866,8 +868,9 @@ Example reply:
     const mapUrl = (m) => "https://palia.th.gl/maps/" + encodeURIComponent(m) + "?search=" + encodeURIComponent(it.name);
     const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
     $("lb-map-note").textContent = "See where to find " + it.name + (main.length === 1 ? " in " + main[0] + "." : ".");
-    $("lb-map-links").innerHTML = main.map((m) => '<a class="map-link" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener">Open ' + esc(m) + ' Map' + ext + '</a>').join("");
-    $("lb-map-other").innerHTML = ALL_MAPS.filter((m) => !main.includes(m)).map((m) => '<a class="map-chip" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener">' + esc(m) + '</a>').join("");
+    $("lb-map-links").innerHTML = main.map((m) => '<a class="map-link" href="' + esc(mapUrl(m)) + '" rel="noopener noreferrer">Open ' + esc(m) + ' Map' + ext + '</a>').join("") +
+      '<button class="map-copy" type="button" id="lb-map-copy" data-url="' + esc(mapUrl(main[0])) + '">Copy map link</button>';
+    $("lb-map-other").innerHTML = ALL_MAPS.filter((m) => !main.includes(m)).map((m) => '<a class="map-chip" href="' + esc(mapUrl(m)) + '" rel="noopener noreferrer">' + esc(m) + '</a>').join("");
   }
   const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot" };
   const ALL_MAPS = ["Kilima Village", "Bahari Bay", "Elderwood", "Housing Plot"];
@@ -878,6 +881,13 @@ Example reply:
     $("lb").hidden = false; $("lb-card").focus({ preventScroll: true });
   }
   $("lb-toggle").addEventListener("click", () => { if (viewing) toggleDone(viewing); });
+  // fallback if links can't open here: copy the map link, or show it to copy by hand
+  $("lb-map-links").addEventListener("click", (e) => {
+    const b = e.target.closest("#lb-map-copy"); if (!b) return;
+    const url = b.dataset.url, note = $("lb-map-src");
+    const shown = () => { note.textContent = url; const r = document.createRange(); r.selectNodeContents(note); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+    try { navigator.clipboard.writeText(url).then(() => { b.textContent = "Copied!"; setTimeout(() => { b.textContent = "Copy map link"; }, 1800); }, shown); } catch (_) { shown(); }
+  });
   $("lb-goto").addEventListener("click", () => {
     const it = state.items.find((i) => i.id === viewing); closeViewer();
     if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" });
