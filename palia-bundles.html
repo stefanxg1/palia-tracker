@@ -315,7 +315,7 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 
   <div class="dash-grid">
     <section class="card card-tall" aria-labelledby="easy-title">
-      <div class="card-head"><h2 id="easy-title">Easiest Next Items</h2><span class="card-note">Common, no bait, any time of day first. Click one to see it in the table.</span></div>
+      <div class="card-head"><h2 id="easy-title">Easiest Next Items</h2><span class="card-note">Common, no bait, any time of day first. Click one for details.</span></div>
       <ol class="easy" id="easy"></ol>
     </section>
     <section class="card" aria-labelledby="bp-title">
@@ -382,8 +382,8 @@ form.grid .actions { display: flex; align-items: end; gap: 10px; }
 
   <div class="table-box">
     <table>
-      <colgroup><col class="c-pic"><col class="c-item"><col class="c-loc"><col class="c-bait"><col class="c-time"><col class="c-done"></colgroup>
-      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Location</th><th>Bait</th><th>Time</th><th class="c">Done</th></tr></thead>
+      <colgroup><col class="c-pic"><col class="c-item"><col class="c-loc"><col class="c-time"><col class="c-bait"><col class="c-done"></colgroup>
+      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Location</th><th>Time</th><th>Bait</th><th class="c">Done</th></tr></thead>
       <tbody id="rows"><tr><td colspan="6" class="empty" id="loading">Loading your bundle list…</td></tr></tbody>
     </table>
   </div>
@@ -627,7 +627,7 @@ Example reply:
     // easiest next items
     const easy = left.slice().sort((a, b) => effort(a) - effort(b) || String(a.name).localeCompare(b.name)).slice(0, 7);
     $("easy").innerHTML = easy.length ? easy.map((it) =>
-      '<li class="easy-row"><button class="easy-main" type="button" data-goto="' + esc(it.id) + '" title="Show ' + esc(it.name) + ' in the table">' +
+      '<li class="easy-row"><button class="easy-main" type="button" data-goto="' + esc(it.id) + '" title="Show details for ' + esc(it.name) + '">' +
       (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="44" height="44" decoding="sync">' : '<span class="ph">?</span>') +
       '<span class="easy-text"><span class="easy-name">' + esc(it.name) + '</span><span class="easy-loc" title="' + esc(it.location || "") + '">' + esc([it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ") || "—") + '</span>' +
       '<span class="chips-sm">' + chipsFor(it) + '</span></span></button>' +
@@ -708,8 +708,8 @@ Example reply:
         '<td class="pic">' + (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="48" height="48" decoding="sync">' : '<span class="ph" title="No picture yet">?</span>') + '</td>' +
         '<td><div class="name">' + esc(it.name) + (it.qty > 1 ? '<span class="qty">×' + esc(it.qty) + '</span>' : '') + '</div><span class="tag ' + typeClass(it.type) + '">' + typeIcon(it.type) + esc(it.type) + '</span>' + rarityChip(it.rarity) + (!state.bundle && it.bundle ? '<span class="bundle-name">' + esc(it.bundle) + '</span>' : '') + '</td>' +
         '<td>' + cell(it.location) + '</td>' +
-        '<td>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>' +
         '<td>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : cell(it.time)) + '</td>' +
+        '<td>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : cell(it.bait)) + '</td>' +
         '<td class="c"><button class="check" role="checkbox" aria-checked="' + !!it.done + '" aria-label="Mark ' + esc(it.name) + ' as collected" data-toggle="' + esc(it.id) + '">' + CHECK + '</button></td>' +
         '</tr>';
     }
@@ -785,7 +785,7 @@ Example reply:
   $("page-dashboard").addEventListener("click", (e) => {
     const el = e.target.closest("[data-toggle],[data-goto],[data-bundle],[data-region],[data-type]"); if (!el) return;
     if (el.dataset.toggle) toggleDone(el.dataset.toggle);
-    else if (el.dataset.goto) { const it = state.items.find((i) => i.id === el.dataset.goto); if (it) goToTable({ q: it.name, tab: it.done ? "all" : "open" }); }
+    else if (el.dataset.goto) openViewer(el.dataset.goto);
     else if (el.dataset.bundle) goToTable({ bundle: el.dataset.bundle });
     else if (el.dataset.region) goToTable({ region: el.dataset.region });
     else if (el.dataset.type) goToTable({ type: el.dataset.type });
