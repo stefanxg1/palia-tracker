@@ -818,7 +818,9 @@ col.c-sused { width: 30%; }
     // sets are grouped into families by their first word: "Ancient Machine" → Ancient, "Eloine's Crest" → Eloine
     const fams = {}, famOrder = [];
     pageItems().forEach((i) => { const f = (fams[fam(i.bundle)] ||= { done: 0, total: 0, sets: [] }); f.total++; if (i.done) f.done++; });
-    order.forEach((b) => { const f = fams[fam(b)]; if (!f.sets.length) famOrder.push(fam(b)); f.sets.push(b); });
+    // families, their sets and the cards in each set go A to Z
+    order.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach((b) => { const f = fams[fam(b)]; if (!f.sets.length) famOrder.push(fam(b)); f.sets.push(b); shown[b].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })); });
+    famOrder.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     return famOrder.map((f) => '<section class="acat"><div class="acat-head"><span class="acat-name">' + esc(f) + '</span><span class="acat-count">' + fams[f].done + '/' + fams[f].total + '</span></div>' + fams[f].sets.map((b) => '<section class="aset"><div class="aset-head"><span class="aset-name">' + esc(b) + '</span><span class="aset-count">(' + sets[b].done + '/' + sets[b].total + ')</span>' + rewardCell(sets[b].reward) + '</div><div class="acards">' +
       shown[b].map((it) => '<div class="acard' + (it.done ? " done" : "") + '"><button class="acard-main" type="button" data-open="' + esc(it.id) + '" title="Show details for ' + esc(it.name) + '">' +
         (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="" width="96" height="96" decoding="sync">' : '<span class="ph">?</span>') + '<span class="acard-name">' + esc(it.name) + '</span></button>' +
@@ -871,10 +873,10 @@ col.c-sused { width: 30%; }
   // artifact pages: All Groups plus one pill per family, each with collected/total
   function renderArtGroups() {
     if (!artMode()) return;
-    const fams = {}; pageItems().forEach((i) => { const f = (fams[fam(i.bundle)] ||= { done: 0, total: 0, order: Infinity }); f.total++; if (i.done) f.done++; f.order = Math.min(f.order, i.order ?? Infinity); });
+    const fams = {}; pageItems().forEach((i) => { const f = (fams[fam(i.bundle)] ||= { done: 0, total: 0 }); f.total++; if (i.done) f.done++; });
     if (state.fam && !fams[state.fam]) state.fam = "";
     const all = pageItems(), pill = (v, label, d, t) => '<button class="chip" data-fam="' + esc(v) + '" aria-pressed="' + (state.fam === v) + '">' + esc(label) + '<span class="n">' + d + '/' + t + '</span></button>';
-    $("art-groups").innerHTML = pill("", "All Groups", all.filter((i) => i.done).length, all.length) + Object.keys(fams).sort((a, b) => fams[a].order - fams[b].order).map((f) => pill(f, f, fams[f].done, fams[f].total)).join("");
+    $("art-groups").innerHTML = pill("", "All Groups", all.filter((i) => i.done).length, all.length) + Object.keys(fams).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((f) => pill(f, f, fams[f].done, fams[f].total)).join("");
   }
   function renderControls() {
     const bundles = [...new Set(pageItems().map((i) => i.bundle).filter(Boolean))].sort();
