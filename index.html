@@ -466,6 +466,14 @@ col.c-sused { width: 30%; }
 .pick-btn { font: inherit; font-family: var(--display); font-size: 1.2rem; font-weight: 700; padding: 18px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; transition: background .15s; }
 .pick-btn:hover { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Interactive Map: palia.th.gl's map in a frame, one pill per area */
+.map-box { position: relative; height: calc(100dvh - 210px); min-height: 440px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.map-box iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map-ext { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 700 .85rem var(--body); text-decoration: none; padding: 6px 10px; border-radius: 9px; transition: background .15s, color .15s; }
+.map-ext:hover { color: var(--fg); background: var(--chip); }
+.map-ext svg { width: 14px; height: 14px; }
+#page-interactive-map .it-note a { color: inherit; }
+@media (max-width: 800px) { .map-box { height: calc(100dvh - 150px); min-height: 380px; margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; } }
 /* Items: every item A to Z, narrowed by storage tab and a search box */
 .it-bar { display: flex; flex-direction: column; gap: 12px; }
 .it-bar input[type=search] { font: 600 .95rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 360px; max-width: 100%; }
@@ -510,6 +518,7 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   <nav class="nav" aria-label="Pages">
     <a href="#search" class="nav-item" data-page="search"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="m12.8 12.8 4 4"/></svg><span class="nav-txt">Search</span></a>
     <a href="#items" class="nav-item" data-page="items"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg><span class="nav-txt">Items</span></a>
+    <a href="#interactive-map" class="nav-item" data-page="interactive-map"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5 3 5.2v11.3l4.5-1.7 5 1.7 4.5-1.7V3.5l-4.5 1.7z"/><path d="M7.5 3.5v11.3M12.5 5.2v11.3"/></svg><span class="nav-txt">Interactive Map</span></a>
     <a href="#weekly-gifts" class="nav-item" data-page="weekly-gifts"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="14" height="3.5" rx="1"/><path d="M4.5 11v5.5h11V11M10 7.5v9"/><path d="M10 7.5C8.8 4.6 5.6 4 5.6 6c0 1.3 2.3 1.5 4.4 1.5zM10 7.5c1.2-2.9 4.4-3.5 4.4-1.5 0 1.3-2.3 1.5-4.4 1.5z"/></svg><span class="nav-txt">Weekly Gifts</span></a>
     <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.2 10 3.5l6.8 5.7"/><path d="M5 8v8.5h3.8v-4.6h2.4v4.6H15V8"/></svg><span class="nav-txt">Kilima Bundles</span></a>
     <button class="nav-item nav-parent" id="nav-artifacts" type="button" aria-expanded="true" aria-controls="nav-artifacts-sub"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3h5M8.2 3v2.2C5.6 6.3 4.5 8.6 4.5 11c0 3.2 2.4 6 5.5 6s5.5-2.8 5.5-6c0-2.4-1.1-4.7-3.7-5.8V3"/><path d="M5 10.5h10"/></svg><span class="nav-txt">Artifacts</span><svg class="nav-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
@@ -594,6 +603,13 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
     </table>
   </div>
   <p class="it-note">Tabs match the storage chest in game. Tap an item for full details.</p>
+</div>
+
+<div class="wrap page" id="page-interactive-map" hidden>
+  <header><div class="title-row"><h1>Interactive Map</h1><a class="map-ext" id="map-ext" href="https://palia.th.gl/maps/Kilima%20Village" target="_blank" rel="noopener noreferrer">Open on palia.th.gl<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg></a></div></header>
+  <div class="it-cats map-pills" id="map-pills" aria-label="Map"></div>
+  <div class="map-box"><iframe id="map-frame" title="Palia interactive map" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p class="it-note">Map by <a href="https://palia.th.gl" target="_blank" rel="noopener">palia.th.gl</a>, the community map. Use its Filters to show more, and the gear for map settings.</p>
 </div>
 
 <div class="wrap page" id="page-weekly-gifts" hidden>
@@ -1074,11 +1090,13 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   }
   $("nav-relics").addEventListener("click", () => setRelicsOpen($("nav-relics-sub").hidden));
   try { if (localStorage.getItem("navRelics") === "0") setRelicsOpen(false); } catch (_) {}
-  const PAGES = ["search", "items", "weekly-gifts", "kilima-bundles", "winters-wonder", "elderwood-artifacts", "highlands-artifacts", "elderwood-relics", "highlands-relics"];
+  const PAGES = ["search", "items", "interactive-map", "weekly-gifts", "kilima-bundles", "winters-wonder", "elderwood-artifacts", "highlands-artifacts", "elderwood-relics", "highlands-relics"];
   const TABLE_TITLES = { "kilima-bundles": "Kilima Bundles", "elderwood-artifacts": "Elderwood Artifacts", "highlands-artifacts": "Royal Highlands Artifacts", "elderwood-relics": "Elderwood Relics", "highlands-relics": "Royal Highlands Relics" };
   function route() {
-    const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
+    const h = location.hash.slice(1).split("?")[0]; // #interactive-map?u=… carries the map link
+    const page = PAGES.includes(h) ? h : PAGES[0];
     const view = TABLE_TITLES[page] ? "kilima-bundles" : page;
+    if (page === "interactive-map" && typeof showMap === "function") showMap();
     document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + view; });
     if (view === "kilima-bundles") {
       $("h1").textContent = TABLE_TITLES[page];
@@ -1272,7 +1290,8 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   // picture viewer
   let lastFocus = null, viewing = null;
   const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
-  const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" ? ext : "") + '</a>';
+  // map links open our Interactive Map page (no "leaves the site" arrow); item pages still open palia.th.gl
+  const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" && !/\/maps\//.test(url) ? ext : "") + '</a>';
   function fillViewer(it) {
     // artifacts have no map spots: show the details on their own
     const noMap = !!it.page;
@@ -1342,6 +1361,8 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
     }
     const link = e.target.closest("a.map-link, a.map-chip"); if (!link) return;
     e.preventDefault();
+    // palia.th.gl maps open on our Interactive Map page; anything else (item pages) in a new tab
+    if (/^https:\/\/palia\.th\.gl\/maps\//.test(link.href)) { closeViewer(); closeIngredient(false); openMap(link.href); return; }
     let w = null;
     try { w = window.open(link.href, "_blank"); } catch (_) {}
     if (w) { try { w.opener = null; } catch (_) {} }
@@ -1639,6 +1660,25 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   window.addEventListener("hashchange", itemsRoute); itemsRoute();
   // the item cards can show the Event badge on any page
   setTimeout(loadItems, 1500);
+
+  // ---- Interactive Map: palia.th.gl's map in a frame. #interactive-map?u=<map link> opens a given map or item spot
+  // (the item cards' map buttons do that); otherwise the last map shown, else Kilima Village.
+  // Plain functions and var only: route() runs before this part of the script.
+  var mapShown = "";
+  function mapLink(name) { return "https://palia.th.gl/maps/" + encodeURIComponent(name); }
+  function showMap() {
+    const m = location.hash.match(/[?&]u=([^&]+)/), isMap = (u) => /^https:\/\/palia\.th\.gl\/maps\//.test(u || "");
+    let u = m ? decodeURIComponent(m[1]) : "";
+    if (!isMap(u)) { try { u = localStorage.getItem("mapUrl") || ""; } catch (_) {} }
+    if (!isMap(u)) u = mapLink("Kilima Village");
+    if (u !== mapShown) { $("map-frame").src = u; mapShown = u; try { localStorage.setItem("mapUrl", u); } catch (_) {} }
+    $("map-ext").href = u;
+    const cur = decodeURIComponent((u.match(/\/maps\/([^?#]+)/) || [])[1] || "");
+    $("map-pills").innerHTML = ["Kilima Village", "Bahari Bay", "Elderwood", "Royal Highlands", "Housing Plot"].map((n) =>
+      '<button class="chip" type="button" data-map="' + esc(n) + '" aria-pressed="' + (cur === n) + '">' + esc(n) + '</button>').join("");
+  }
+  function openMap(url) { location.hash = "interactive-map?u=" + encodeURIComponent(url); window.scrollTo(0, 0); }
+  $("map-pills").addEventListener("click", (e) => { const b = e.target.closest("[data-map]"); if (b) openMap(mapLink(b.dataset.map)); });
 
   // voice: Chrome's speech recognition types what you say into the box (you still press Search)
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
