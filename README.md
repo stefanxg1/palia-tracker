@@ -7,7 +7,7 @@ Live site: https://stefanxg1.github.io/palia-tracker/ (GitHub Pages, deployed fr
 - `index.html` — the page itself
 - `items.json` — the shared item list (bundle items, artifacts, relics, villagers)
 - `progress/stefan.json`, `progress/rajko.json` — each person's starting progress, copied from the old claude.ai artifacts
-- `villagers.json`, `weekly.json`, `gifts.json`, `ingredients.json`, `maplinks.json` — reference data the page loads
+- `villagers.json`, `weekly.json`, `gifts.json`, `ingredients.json`, `maplinks.json`, `catalog.json`, `details.json` — reference data the page loads
 - `icons/` — item icons from the Palia wiki (palia.wiki.gg), named by item id
 - `manifest.webmanifest`, `sw.js`, `app-icon-*.png`, `favicon-*.png` — let Chrome install the site as an app and open it offline
 - `tools/` — scripts that rebuild the reference data

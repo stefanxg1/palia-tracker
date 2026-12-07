@@ -429,6 +429,7 @@ col.c-sused { width: 30%; }
 /* "Used In" links inside the detail cards */
 .use-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .use-link { display: inline-flex; align-items: center; gap: 6px; text-align: left; border: 1px solid var(--line); background: var(--chip); color: var(--fg); font: 700 .84rem var(--body); padding: 6px 11px; border-radius: 10px; cursor: pointer; transition: border-color .12s, background .12s; }
+.use-more { color: var(--accent); }
 .use-link:hover, .use-vil:hover { border-color: var(--accent); background: var(--accent-soft); }
 .use-q { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 /* villagers in the item card: picture, name, and an icon for weekly wants and loved gifts */
@@ -1429,11 +1430,20 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   function closeViewer() { $("lb").hidden = true; lastFocus?.focus?.(); }
   fetch("ingredients.json").then((r) => r.json()).then((d) => { INGS = d; render(); if (viewing && !$("lb").hidden) { const it = state.items.find((i) => i.id === viewing); if (it) fillViewer(it); } }).catch(() => {});
   let ingFocus = null;
+  // "how to get" text from the wiki for items the app has none for (details.json, built by tools/items/build_catalog.py),
+  // loaded the first time a card opens; the open card fills in when it arrives
+  let WIKI_HOW = null, ingShown = null;
+  function loadWikiHow() {
+    if (WIKI_HOW) return; WIKI_HOW = {};
+    fetch("details.json").then((r) => r.json()).then((d) => { WIKI_HOW = d; if (ingShown && !$("ing").hidden) openIngredient(...ingShown); }).catch(() => { WIKI_HOW = null; });
+  }
   function openIngredient(name, qty, owner, love) {
     const rel = relicNamed(name);
     if (rel) { closeIngredient(false); openViewer(rel.id); return; }
+    loadWikiHow(); ingShown = [name, qty, owner, love];
     const cat = IT && IT.byKey && IT.byKey[slug(name)];
-    const g = INGS[slug(name)] || GIFTS[slug(name)] || (cat ? { name: cat.name, type: cat.type, rarity: cat.rarity, location: cat.where, details: cat.details } : { name });
+    let g = INGS[slug(name)] || GIFTS[slug(name)] || (cat ? { name: cat.name, type: cat.type, rarity: cat.rarity, location: cat.where, details: cat.details, madeFrom: cat.madeFrom } : { name });
+    if (!g.details && WIKI_HOW && WIKI_HOW[slug(name)]) g = { ...g, details: WIKI_HOW[slug(name)] };
     if ($("ing").hidden) ingFocus = document.activeElement;
     const k = (() => { let s = slug(name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
     const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || (cat ? itPic(cat) : "") || "";
@@ -1522,7 +1532,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   // Built in one pass over everything and reused until the data behind it changes (the Items page asks for hundreds of names at once).
   let usedIdx = null, usedKey = [];
   function usedIndex() {
-    const key = [state.items, VIL, WEEK, INGS];
+    const key = [state.items, VIL, WEEK, INGS, IT && IT.data];
     if (usedIdx && key.every((k, i) => k === usedKey[i])) return usedIdx;
     const idx = new Map(), put = (name, e) => { const k = norm(name); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(e); };
     state.items.forEach((it) => {
@@ -1536,6 +1546,13 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     // crafted materials (Gold Bar from Gold Ore…)
     Object.values(INGS || {}).forEach((r) => (Array.isArray(r.madeFrom) ? r.madeFrom : []).forEach((g) => {
       if (norm(g.name) !== norm(r.name)) put(g.name, { label: r.name, sub: "Crafting · needs ×" + g.qty, nav: "ing:" + r.name }); }));
+    // every other recipe on the Items page (catalog.json, from the wiki): dishes, furniture, tools…
+    ((IT && IT.data && IT.data.items) || []).forEach((r) => {
+      if (!Array.isArray(r.madeFrom) || INGS[slug(r.name)] || (r.open || "").startsWith("item:")) return;
+      const seen = new Set();
+      r.madeFrom.forEach((g) => { const k = norm(g.name); if (k === norm(r.name) || seen.has(k)) return; seen.add(k);
+        put(g.name, { label: r.name, sub: (r.cat === "Cooking" ? "Cooking" : "Crafting") + " · needs ×" + g.qty, nav: r.open || "ing:" + r.name }); });
+    });
     // each villager once per gift: this week's wants, then loves, then likes
     (VIL.villagers || []).forEach((v) => {
       const subs = new Map(), mark = (n, s, love) => { const k = norm(n); if (!subs.has(k)) subs.set(k, [n, s, !!love]); else if (love) subs.get(k)[2] = true; };
@@ -1559,8 +1576,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   function usedInFacts(name) {
     const u = usedIn(name), uses = u.filter((x) => !x.nav.startsWith("vil:")), vils = u.filter((x) => x.nav.startsWith("vil:"));
     let html = "";
-    if (uses.length) html += '<dt>Used In</dt><dd><div class="use-list">' + uses.map((x) => { const q = (x.sub.match(/×\s*(\d+)/) || [])[1];
-      return '<button type="button" class="use-link" data-nav="' + esc(x.nav) + '" title="' + esc(x.sub) + '">' + esc(x.label) + (q ? '<span class="use-q">×' + esc(q) + '</span>' : "") + '</button>'; }).join("") + '</div></dd>';
+    const USE_MAX = 24;
+    if (uses.length) html += '<dt>Used In</dt><dd><div class="use-list">' + uses.map((x, i) => { const q = (x.sub.match(/×\s*(\d+)/) || [])[1];
+      return '<button type="button" class="use-link" data-nav="' + esc(x.nav) + '" title="' + esc(x.sub) + '"' + (i >= USE_MAX ? " hidden" : "") + '>' + esc(x.label) + (q ? '<span class="use-q">×' + esc(q) + '</span>' : "") + '</button>'; }).join("") +
+      (uses.length > USE_MAX ? '<button type="button" class="use-link use-more" data-usemore>+' + (uses.length - USE_MAX) + ' more</button>' : "") + '</div></dd>';
     if (vils.length) {
       html += '<dt>Villagers</dt><dd><div class="use-list">' + vils.map((x) => {
         const v = (VIL.villagers || []).find((y) => "vil:" + y.id === x.nav), w = x.sub.startsWith("Wants"), ic = (w ? GIFT_IC : "") + (x.love ? LOVE_IC : "");
@@ -1586,6 +1605,9 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     }
   }
   document.addEventListener("click", (e) => { const n = e.target.closest?.("[data-nav]"); if (n) { e.preventDefault(); goNav(n.dataset.nav); } });
+  // "+N more" under Used In shows the rest of the list
+  document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-usemore]"); if (!b) return;
+    b.parentNode.querySelectorAll(".use-link[hidden]").forEach((x) => { x.hidden = false; }); b.remove(); });
 
   function renderSearch() {
     if (!S || $("s-results").hidden) return;

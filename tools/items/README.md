@@ -15,6 +15,20 @@ It merges, first source wins:
 
 The weekly gifts workflow runs this too, so the catalog stays in step with new gift icons.
 
+3. `tools/items/wiki_details.json`: rarity, a short "where" line and the recipe of every item, read from its own wiki page.
+   It only fills gaps. Its "how to get" text goes to `details.json` (for items the app has no text for),
+   which the page loads the first time an item card opens. "Used In" on the cards comes from these recipes too.
+
+## Updating the item details
+
+```
+python tools/items/wiki_details.py <work dir>
+python tools/items/build_catalog.py
+```
+
+`wiki_details.py` fetches the wiki page of every item in `catalog.json` (about 70 requests, cached in
+`<work dir>/items_wikitext.json`; delete that file to fetch again). The wiki parsing is shared with the gifts in `tools/wiki.py`.
+
 ## Updating the wiki items
 
 `wiki_items.json` is made from the wiki-derived catalog in VPKSoft's
@@ -33,5 +47,5 @@ never sit in storage (stickers, nameplates, tools, ranch animals, house add-ons,
 ## License
 
 The item names, descriptions and pictures from the wiki come from the [Palia Wiki](https://palia.wiki.gg) contributors
-and are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); so are `wiki_items.json` and `catalog.json`,
+and are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); so are `wiki_items.json`, `wiki_details.json`, `catalog.json` and `details.json`,
 which adapt them. Pictures are loaded from palia.wiki.gg, not stored here. Game art © Singularity 6.

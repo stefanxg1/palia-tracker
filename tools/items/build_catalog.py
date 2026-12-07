@@ -11,6 +11,8 @@ Sources, in order (the first one to name an item wins; later ones only fill gaps
 
 Each entry gets a storage tab ("cat", the same tabs as the in-game storage chest),
 a short "where" line and, for items you can only get during a limited-time event, "event".
+tools/items/wiki_details.json  rarity, "where" and recipe of each item, from its wiki page (fills gaps only);
+                  its "how to get" text goes to details.json for items the app has no text for.
 "Where it's used" is worked out by the page itself from bundles, relics, recipes and villagers.
 """
 import json
@@ -86,11 +88,11 @@ def short_where(it):
 
 
 def main(extras):
-    items = json.loads((ROOT / "items.json").read_text())
-    ings = json.loads((ROOT / "ingredients.json").read_text())
-    gifts = json.loads((ROOT / "gifts.json").read_text())
-    vil = json.loads((ROOT / "villagers.json").read_text())
-    icons = set(json.loads((ROOT / "icons" / "index.json").read_text()))
+    items = json.loads((ROOT / "items.json").read_text(encoding="utf-8"))
+    ings = json.loads((ROOT / "ingredients.json").read_text(encoding="utf-8"))
+    gifts = json.loads((ROOT / "gifts.json").read_text(encoding="utf-8"))
+    vil = json.loads((ROOT / "villagers.json").read_text(encoding="utf-8"))
+    icons = set(json.loads((ROOT / "icons" / "index.json").read_text(encoding="utf-8")))
 
     out = {}
 
@@ -144,8 +146,26 @@ def main(extras):
                 out[k] = {"name": w["name"], "cat": w["cat"], "type": "", "rarity": "", "where": "", "event": w.get("event", ""),
                           "desc": w.get("desc", ""), "img": w.get("img", ""), "open": "ing:" + w["name"]}
 
+    # rarity, "where" and recipes from each item's wiki page (tools/items/wiki_details.py); the app's own data wins.
+    # "How to get" text goes to details.json, which the page loads when a card opens, for items the app has no text for.
+    details = {}
+    have_text = {slug(i["name"]) for i in items if i.get("details") or i.get("page") == "artifacts"} |                 {k for src in (ings, gifts) for k, g in src.items() if g and g.get("details")}
+    wd = ROOT / "tools" / "items" / "wiki_details.json"
+    if wd.exists():
+        for k, w in json.loads(wd.read_text(encoding="utf-8")).items():
+            if k not in out:
+                continue
+            e = out[k]
+            for f in ("rarity", "where"):
+                if w.get(f) and not e.get(f):
+                    e[f] = w[f]
+            if w.get("madeFrom") and not e.get("madeFrom"):
+                e["madeFrom"] = w["madeFrom"]
+            if w.get("details") and k not in have_text:
+                details[k] = w["details"]
+
     for path in extras:
-        for e in json.loads(Path(path).read_text()):
+        for e in json.loads(Path(path).read_text(encoding="utf-8")):
             e.setdefault("open", "ing:" + e["name"])
             if e.get("cat") not in TABS:
                 e["cat"] = tab_for(e["name"], e.get("type"), e.get("cat") or "")
@@ -162,14 +182,17 @@ def main(extras):
         for f in [f for f, v in e.items() if v == ""]:
             del e[f]
 
+    (ROOT / "details.json").write_text(json.dumps(dict(sorted(details.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rows = sorted(out.values(), key=lambda e: e["name"].lower())
-    (ROOT / "catalog.json").write_text(json.dumps({"tabs": TABS, "items": rows}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (ROOT / "catalog.json").write_text(json.dumps({"tabs": TABS, "items": rows}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     by = {}
     for e in rows:
         by[e["cat"]] = by.get(e["cat"], 0) + 1
     print(len(rows), "items;", ", ".join(f"{t} {by[t]}" for t in TABS if t in by))
     print("event items:", sum(1 for e in rows if e.get("event")))
     print("no picture:", sum(1 for e in rows if not e.get("icon") and not e.get("img")))
+    print("no where:", sum(1 for e in rows if not e.get("where")), "· no rarity:", sum(1 for e in rows if not e.get("rarity")),
+          "· recipes:", sum(1 for e in rows if e.get("madeFrom")), "· how-to-get texts in details.json:", len(details))
 
 
 if __name__ == "__main__":
