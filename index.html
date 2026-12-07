@@ -523,6 +523,8 @@ col.c-sused { width: 30%; }
   @keyframes ev-snow-b { to { background-position: 10px 110px; } }
 }
 /* Interactive Map: palia.th.gl's map in a frame, one pill per area */
+.map-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.map-row .it-cats { flex: 1; min-width: 0; }
 .map-box { position: relative; height: calc(100dvh - 210px); min-height: 440px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
 .map-box iframe { display: block; width: 100%; height: 100%; border: 0; }
 .map-ext { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 700 .85rem var(--body); text-decoration: none; padding: 6px 10px; border-radius: 9px; transition: background .15s, color .15s; }
@@ -665,10 +667,13 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
 </div>
 
 <div class="wrap page" id="page-interactive-map" hidden>
-  <header><div class="title-row"><h1>Interactive Map</h1><a class="map-ext" id="map-ext" href="https://palia.th.gl/maps/Kilima%20Village" target="_blank" rel="noopener noreferrer">Open on palia.th.gl<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg></a></div></header>
-  <div class="it-cats map-pills" id="map-pills" aria-label="Map"></div>
+  <header><div class="title-row"><div class="ev-title"><h1>Interactive Map</h1><span class="ev-when" id="map-reset" hidden></span></div><a class="map-ext" id="map-ext" href="https://palia.th.gl/maps/Kilima%20Village" target="_blank" rel="noopener noreferrer">Open on palia.th.gl<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg></a></div></header>
+  <div class="map-row">
+    <div class="it-cats map-pills" id="map-pills" aria-label="Area"></div>
+    <div class="ev-tabs" id="map-mode" role="tablist" aria-label="View"><button type="button" role="tab" data-mode="map" aria-selected="true">Map</button><button type="button" role="tab" data-mode="piles" aria-selected="false">Daily Rummage Piles</button></div>
+  </div>
   <div class="map-box"><iframe id="map-frame" title="Palia interactive map" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="it-note">Map by <a href="https://palia.th.gl" target="_blank" rel="noopener">palia.th.gl</a>, the community map. Use its Filters to show more, and the gear for map settings.</p>
+  <p class="it-note" id="map-note">Map by <a href="https://palia.th.gl" target="_blank" rel="noopener">palia.th.gl</a>, the community map. Use its Filters to show more, and the gear for map settings.</p>
 </div>
 
 <div class="wrap page" id="page-weekly-gifts" hidden>
@@ -1710,21 +1715,48 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   // ---- Interactive Map: palia.th.gl's map in a frame. #interactive-map?u=<map link> opens a given map or item spot
   // (the item cards' map buttons do that); otherwise the last map shown, else Kilima Village.
   // Plain functions and var only: route() runs before this part of the script.
-  var mapShown = "";
+  // A Map | Daily Rummage Piles toggle switches the frame between their full map and their rummage pile page
+  // (today's pile spots); the area buttons work for both. Map is selected every time you come to the page.
+  var mapShown = "", mapMode = "map", mapArea = "", mapTimer = null;
   function mapLink(name) { return "https://palia.th.gl/maps/" + encodeURIComponent(name); }
   function showMap() {
-    const m = location.hash.match(/[?&]u=([^&]+)/), isMap = (u) => /^https:\/\/palia\.th\.gl\/maps\//.test(u || "");
+    if (!mapMode) mapMode = "map"; // route() can run this before the vars above are set
+    const MAPS = ["Kilima Village", "Bahari Bay", "Elderwood", "Royal Highlands", "Housing Plot"], PILES = MAPS.slice(0, 4);
+    const m = location.hash.match(/[?&]u=([^&]+)/), isMap = (u) => /^https:\/\/palia\.th\.gl\/maps\//.test(u || ""), areaOf = (u) => decodeURIComponent((u.match(/\/maps\/([^?#]+)/) || [])[1] || "");
     let u = m ? decodeURIComponent(m[1]) : "";
     if (!isMap(u)) { try { u = localStorage.getItem("mapUrl") || ""; } catch (_) {} }
     if (!isMap(u)) u = mapLink("Kilima Village");
-    if (u !== mapShown) { $("map-frame").src = u; mapShown = u; try { localStorage.setItem("mapUrl", u); } catch (_) {} }
-    $("map-ext").href = u;
-    const cur = decodeURIComponent((u.match(/\/maps\/([^?#]+)/) || [])[1] || "");
-    $("map-pills").innerHTML = ["Kilima Village", "Bahari Bay", "Elderwood", "Royal Highlands", "Housing Plot"].map((n) =>
-      '<button class="chip" type="button" data-map="' + esc(n) + '" aria-pressed="' + (cur === n) + '">' + esc(n) + '</button>').join("");
+    if (!mapArea) mapArea = areaOf(u);
+    let src;
+    if (mapMode === "piles") {
+      if (!PILES.includes(mapArea)) mapArea = PILES[0];
+      src = "https://palia.th.gl/rummage-pile?map=" + slug(mapArea);
+    } else {
+      if (areaOf(u) !== mapArea && MAPS.includes(mapArea)) u = mapLink(mapArea); // the area picked while looking at piles
+      mapArea = areaOf(u); src = u;
+      try { localStorage.setItem("mapUrl", u); } catch (_) {}
+    }
+    if (src !== mapShown) { $("map-frame").src = src; mapShown = src; }
+    $("map-ext").href = src;
+    $("map-pills").innerHTML = (mapMode === "piles" ? PILES : MAPS).map((n) => '<button class="chip" type="button" data-map="' + esc(n) + '" aria-pressed="' + (mapArea === n) + '">' + esc(n) + '</button>').join("");
+    document.querySelectorAll("#map-mode [data-mode]").forEach((b) => b.setAttribute("aria-selected", b.dataset.mode === mapMode));
+    $("map-note").innerHTML = mapMode === "piles"
+      ? 'Today\'s pile spots from <a href="https://palia.th.gl/rummage-pile" target="_blank" rel="noopener">palia.th.gl</a>, reported by players. Piles move every day at 04:00 UTC.'
+      : 'Map by <a href="https://palia.th.gl" target="_blank" rel="noopener">palia.th.gl</a>, the community map. Use its Filters to show more, and the gear for map settings.';
+    // piles view: countdown to the daily reset (04:00 UTC)
+    $("map-reset").hidden = mapMode !== "piles";
+    const tick = () => { if (mapMode !== "piles" || !location.hash.startsWith("#interactive-map")) { clearInterval(mapTimer); mapTimer = null; return; }
+      const now = new Date(), next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + (now.getUTCHours() >= 4 ? 1 : 0), 4);
+      const min = Math.max(0, Math.round((next - now) / 6e4)); $("map-reset").innerHTML = "New piles in <b>" + Math.floor(min / 60) + "h " + (min % 60) + "m</b>"; };
+    if (mapMode === "piles") { tick(); if (!mapTimer) mapTimer = setInterval(tick, 30000); }
   }
-  function openMap(url) { location.hash = "interactive-map?u=" + encodeURIComponent(url); window.scrollTo(0, 0); }
-  $("map-pills").addEventListener("click", (e) => { const b = e.target.closest("[data-map]"); if (b) openMap(mapLink(b.dataset.map)); });
+  // an item card's map button always shows the map
+  function openMap(url) { mapMode = "map"; mapArea = ""; location.hash = "interactive-map?u=" + encodeURIComponent(url); window.scrollTo(0, 0); }
+  $("map-pills").addEventListener("click", (e) => { const b = e.target.closest("[data-map]"); if (!b) return;
+    if (mapMode === "piles") { mapArea = b.dataset.map; showMap(); } else openMap(mapLink(b.dataset.map)); });
+  $("map-mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b && b.dataset.mode !== mapMode) { mapMode = b.dataset.mode; showMap(); } });
+  // leaving the page puts it back on Map for next time
+  window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#interactive-map")) mapMode = "map"; });
 
   // ---- Events: events/index.json lists them, events/<id>.json holds one event (bundles, shop, drops, tasks).
   // Live and upcoming events get a featured card in the sidebar; ended ones leave it.
