@@ -447,12 +447,14 @@ col.c-sused { width: 30%; }
 .use-key i { width: 3px; height: 3px; border-radius: 50%; background: var(--line); margin: 0 5px; }
 @media (prefers-reduced-motion: reduce) { .s-spin, .s-mic.on { animation: none; } }
 /* who is tracking: name, switch, export / import (bottom of the sidebar) */
-.who { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
-.who-name { font-size: .84rem; color: var(--muted); }
-.who-name b { color: var(--fg); font-weight: 700; }
-.who-btns { display: flex; gap: 6px; }
-.who-btns button { flex: 1; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; transition: background .15s; }
-.who-btns button:hover { background: var(--accent-soft); }
+.who { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.who-av { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 .9rem var(--display); }
+.who-name { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; font-size: .64rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.who-name b { color: var(--fg); font-size: .9rem; letter-spacing: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who-btns { display: flex; gap: 2px; }
+.who-btns button { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: background .15s, color .15s; }
+.who-btns button:hover { background: var(--chip); color: var(--fg); }
+.who-btns svg { width: 17px; height: 17px; }
 .who-btns button:focus-visible, .pick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .credit { font-size: .72rem; color: var(--muted); padding: 0 4px; line-height: 1.4; }
 .credit a { color: inherit; }
@@ -600,11 +602,12 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     <div class="nav-events" id="nav-events" hidden></div>
   </nav>
   <div class="who" id="who" hidden>
+    <span class="who-av" id="who-av" aria-hidden="true"></span>
     <div class="who-name">Tracking as <b id="who-name"></b></div>
     <div class="who-btns">
-      <button type="button" id="who-switch" title="Switch to the other person's progress">Switch</button>
-      <button type="button" id="who-export" title="Download your progress as a file (a backup, or to move it to another PC)">Export</button>
-      <button type="button" id="who-import" title="Load progress from an exported file">Import</button>
+      <button type="button" id="who-switch" aria-label="Switch person" data-tip="Switch person"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3"/></svg></button>
+      <button type="button" id="who-export" aria-label="Export progress" data-tip="Export progress (backup)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9M6.5 9 10 12.5 13.5 9"/><path d="M4 14v2.5h12V14"/></svg></button>
+      <button type="button" id="who-import" aria-label="Import progress" data-tip="Import progress"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5v-9M6.5 7 10 3.5 13.5 7"/><path d="M4 14v2.5h12V14"/></svg></button>
     </div>
     <input type="file" id="who-file" accept=".json,application/json" hidden>
   </div>
@@ -1970,7 +1973,8 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     let raw = null; try { raw = localStorage.getItem(progKey(p)); } catch (_) {}
     if (raw) prog = JSON.parse(raw);
     else { prog = await fetch("progress/" + p + ".json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})); try { saveProg(); } catch (_) {} }
-    $("who-name").textContent = PROFILES[p]; $("who").hidden = false; $("pick").hidden = true;
+    $("who-name").textContent = PROFILES[p]; $("who-av").textContent = PROFILES[p][0];
+    const other = PROFILES[p === "stefan" ? "rajko" : "stefan"]; $("who-switch").dataset.tip = "Switch to " + other; $("who-switch").setAttribute("aria-label", "Switch to " + other); $("who").hidden = false; $("pick").hidden = true;
     if (BASE) applyProgress();
   }
   $("pick").addEventListener("click", (e) => { const b = e.target.closest("[data-profile]"); if (b) useProfile(b.dataset.profile); });
