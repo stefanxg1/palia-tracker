@@ -1457,16 +1457,16 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
     // crafted materials (Gold Bar from Gold Ore…)
     Object.values(INGS || {}).forEach((r) => (Array.isArray(r.madeFrom) ? r.madeFrom : []).forEach((g) => {
       if (norm(g.name) !== norm(r.name)) put(g.name, { label: r.name, sub: "Crafting · needs ×" + g.qty, nav: "ing:" + r.name }); }));
-    // each villager once per gift: loves, then this week's wants, then likes
+    // each villager once per gift: this week's wants, then loves, then likes
     (VIL.villagers || []).forEach((v) => {
       const subs = new Map(), mark = (n, s) => { const k = norm(n); if (!subs.has(k)) subs.set(k, [n, s]); };
-      (v.loves || []).forEach((x) => mark(x.name, "Loves it"));
       ((WEEK && WEEK.wants[v.name]) || []).forEach((x) => mark(x.name, "Wants it this week"));
+      (v.loves || []).forEach((x) => mark(x.name, "Loves it"));
       Object.values(v.likes || {}).forEach((list) => list.forEach((n) => mark(n, "Likes it")));
       subs.forEach(([n, s]) => put(n, { label: v.name, sub: s, nav: "vil:" + v.id }));
     });
-    // bundles, relics and recipes first; then villagers who love it, want it this week, like it
-    const RANK = { "Loves it": 1, "Wants it this week": 2, "Likes it": 3 };
+    // bundles, relics and recipes first; then villagers who want it this week, love it, like it
+    const RANK = { "Wants it this week": 1, "Loves it": 2, "Likes it": 3 };
     idx.forEach((list) => list.sort((a, b) => (RANK[a.sub] || 0) - (RANK[b.sub] || 0)));
     usedIdx = idx; usedKey = key; return idx;
   }
