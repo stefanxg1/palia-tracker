@@ -466,6 +466,45 @@ col.c-sused { width: 30%; }
 .pick-btn { font: inherit; font-family: var(--display); font-size: 1.2rem; font-weight: 700; padding: 18px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; transition: background .15s; }
 .pick-btn:hover { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Events: sidebar section, then one page per event with tabs */
+.nav-events { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.nav-label { padding: 2px 10px 6px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav-tag.ev-live { display: inline-flex; align-items: center; gap: 5px; color: var(--crop); background: var(--crop-bg); border-color: transparent; }
+.nav-tag.ev-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--crop); }
+@media (prefers-reduced-motion: no-preference) { .nav-tag.ev-live i { animation: ev-pulse 2s ease-in-out infinite; } @keyframes ev-pulse { 50% { opacity: .35; } } }
+.ev-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.ev-when { color: var(--muted); font-weight: 600; font-size: .92rem; }
+.ev-when b { color: var(--fg); }
+#ev-root { display: flex; flex-direction: column; gap: 16px; }
+.ev-tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; }
+.ev-tabs button { border: 0; background: transparent; color: var(--muted); font: 700 .9rem var(--body); padding: 8px 18px; border-radius: 9px; cursor: pointer; transition: background .15s, color .15s; }
+.ev-tabs button:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, var(--chip)); }
+.ev-tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.ev-tabs .n { font-weight: 600; opacity: .7; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.ev-over { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.ev-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.ev-box h2 { margin: 0; font: 700 .72rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ev-sub { color: var(--muted); font-size: .82rem; font-weight: 600; line-height: 1.35; }
+.ev-box p.ev-sub { margin: 2px 0 0; }
+.ev-soonrow, .ev-task { display: flex; align-items: center; gap: 12px; }
+.ev-days { flex: none; width: 46px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .85rem; }
+.ev-days.warn { background: #3a2a12; color: #f4bd5c; }
+.ev-task.done .name { text-decoration: line-through; color: var(--muted); }
+.check.sm { width: 26px; height: 26px; flex: none; }
+.check.sm svg { width: 14px; height: 14px; }
+.ev-mile { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: .88rem; }
+.ev-mile b { font-variant-numeric: tabular-nums; color: var(--accent); }
+.ev-chips { margin-bottom: 2px; }
+.ev-ph { width: 48px; height: 48px; border: 0; background: var(--chip); color: var(--accent); }
+.ev-ph svg { width: 26px; height: 26px; }
+.acard .ev-ph { width: 96px; height: 96px; border-radius: 12px; }
+.acard .ev-ph svg { width: 44px; height: 44px; }
+.acard .ev-sub { text-align: center; }
+.ev-lock { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); text-align: center; }
+.ev-lock svg { width: 11px; height: 11px; flex: none; }
+#ev-root tr[data-evopen] { cursor: pointer; }
+#ev-root tr[data-evopen]:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.soon .btn-sec { text-decoration: none; margin-top: 6px; }
 /* Interactive Map: palia.th.gl's map in a frame, one pill per area */
 .map-box { position: relative; height: calc(100dvh - 210px); min-height: 440px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
 .map-box iframe { display: block; width: 100%; height: 100%; border: 0; }
@@ -533,7 +572,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       <a href="#elderwood-relics" class="nav-item nav-child" data-page="elderwood-relics"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8 5 9.2h2.4L4.2 13.5h11.6l-3.2-4.3H15z"/><path d="M10 13.5v3.7"/></svg><span class="nav-txt">Elderwood</span></a>
       <a href="#highlands-relics" class="nav-item nav-child" data-page="highlands-relics"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 16.5 5.3-9.3 3.4 5.6 1.8-3 4.5 6.7z"/><path d="m6.4 9.6 1.4 1 1.3-1.1"/></svg><span class="nav-txt">Royal Highlands</span></a>
     </div>
-    <a href="#winters-wonder" class="nav-item" data-page="winters-wonder"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6M3.2 8.6l2.5-.4-.9-2.4M16.8 11.4l-2.5.4.9 2.4M3.2 11.4l2.5.4-.9 2.4M16.8 8.6l-2.5-.4.9-2.4"/></svg><span class="nav-txt">Winter's Wonder</span><span class="nav-tag">Soon</span></a>
+    <div class="nav-events" id="nav-events" hidden></div>
   </nav>
   <div class="who" id="who" hidden>
     <div class="who-name">Tracking as <b id="who-name"></b></div>
@@ -701,17 +740,15 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   <div class="status" id="status"></div>
 </div>
 
-<div class="wrap page" id="page-winters-wonder" hidden>
-  <header><div class="title-row"><h1>Winter's Wonder</h1></div></header>
-  <section class="soon" aria-labelledby="soon-title">
-    <svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/>
-      <path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/>
-    </svg>
-    <span class="soon-pill">Coming Soon</span>
-    <h2 id="soon-title">New winter bundles are on the way</h2>
-    <p>The Winter's Wonder bundles arrive with the game update on Tuesday, 8 December. Once they're out, this page will list every item with its location, bait, time of day and picture, just like Kilima Bundles.</p>
-  </section>
+<div class="wrap page" id="page-event" hidden>
+  <header>
+    <div class="title-row">
+      <div class="ev-title"><h1 id="ev-name">Event</h1><span class="ev-when" id="ev-when"></span></div>
+      <span class="count" id="ev-count"></span>
+    </div>
+    <div class="bar" id="ev-bar-wrap"><i id="ev-bar"></i></div>
+  </header>
+  <div id="ev-root"><div class="empty">Loading the event…</div></div>
 </div>
 </main>
 </div>
@@ -983,7 +1020,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   }
 
   function render() {
-    renderArtGroups(); renderGifts(); if (typeof renderSearch === "function") renderSearch(); if (typeof renderItems === "function") renderItems();
+    renderArtGroups(); renderGifts(); if (typeof renderSearch === "function") renderSearch(); if (typeof renderItems === "function") renderItems(); if (typeof renderEvent === "function") renderEvent();
     const scope = inBundle();
     const total = scope.length, done = scope.filter((i) => i.done).length;
     $("count").textContent = done + "/" + total;
@@ -1092,13 +1129,16 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   }
   $("nav-relics").addEventListener("click", () => setRelicsOpen($("nav-relics-sub").hidden));
   try { if (localStorage.getItem("navRelics") === "0") setRelicsOpen(false); } catch (_) {}
-  const PAGES = ["search", "items", "interactive-map", "weekly-gifts", "kilima-bundles", "winters-wonder", "elderwood-artifacts", "highlands-artifacts", "elderwood-relics", "highlands-relics"];
+  const PAGES = ["search", "items", "interactive-map", "weekly-gifts", "kilima-bundles", "elderwood-artifacts", "highlands-artifacts", "elderwood-relics", "highlands-relics"];
   const TABLE_TITLES = { "kilima-bundles": "Kilima Bundles", "elderwood-artifacts": "Elderwood Artifacts", "highlands-artifacts": "Royal Highlands Artifacts", "elderwood-relics": "Elderwood Relics", "highlands-relics": "Royal Highlands Relics" };
   function route() {
-    const h = location.hash.slice(1).split("?")[0]; // #interactive-map?u=… carries the map link
-    const page = PAGES.includes(h) ? h : PAGES[0];
-    const view = TABLE_TITLES[page] ? "kilima-bundles" : page;
+    let h = location.hash.slice(1).split("?")[0]; // #interactive-map?u=… carries the map link
+    if (h === "winters-wonder") { h = "event-winterlights-2026"; history.replaceState(null, "", "#" + h); } // the old "coming soon" page
+    // event pages are #event-<id> (ids from events/index.json)
+    const page = PAGES.includes(h) || /^event-[a-z0-9-]+$/.test(h) ? h : PAGES[0];
+    const view = TABLE_TITLES[page] ? "kilima-bundles" : page.startsWith("event-") ? "event" : page;
     if (page === "interactive-map" && typeof showMap === "function") showMap();
+    if (view === "event" && typeof showEvent === "function") showEvent(page.slice(6));
     document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + view; });
     if (view === "kilima-bundles") {
       $("h1").textContent = TABLE_TITLES[page];
@@ -1613,7 +1653,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   function loadItems() {
     if (IT.data || IT.loading) return; IT.loading = true;
     fetch("catalog.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
-      IT.data = d; IT.byKey = {}; d.items.forEach((e) => { IT.byKey[slug(e.name)] = e; }); renderItems();
+      IT.data = d; IT.byKey = {}; d.items.forEach((e) => { IT.byKey[slug(e.name)] = e; }); renderItems(); if (typeof renderEvent === "function") renderEvent();
     }).catch(() => { IT.loading = false; $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the items. Refresh to try again.</td></tr>'; });
   }
   function renderItems() {
@@ -1703,6 +1743,121 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   }
   function openMap(url) { location.hash = "interactive-map?u=" + encodeURIComponent(url); window.scrollTo(0, 0); }
   $("map-pills").addEventListener("click", (e) => { const b = e.target.closest("[data-map]"); if (b) openMap(mapLink(b.dataset.map)); });
+
+  // ---- Events: events/index.json lists them, events/<id>.json holds one event (bundles, shop, drops, tasks).
+  // Live and upcoming events sit in the sidebar under Events; ended ones under Past events.
+  // Ticks are saved with the person's progress as "event:<id>" → { done: ["shop:Name", …] }.
+  // Plain functions and var only: route() runs before this part of the script.
+  var EV = { list: null, data: {}, id: "", tab: "", filter: "", pastOpen: false };
+  const EV_DAY = 864e5;
+  function evStatus(e) { const now = Date.now(), s = Date.parse(e.start), en = e.end ? Date.parse(e.end) : null;
+    return now < s ? "soon" : en && now >= en ? "past" : "live"; }
+  const evFmt = (d, year) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}) });
+  const evLabel = (e) => e.name + (evStatus(e) === "past" ? " " + e.year : "");
+  function evLoadList() {
+    if (EV.list || EV.listLoading) return; EV.listLoading = true;
+    fetch("events/index.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { EV.list = d.events || []; evNav(); if (EV.id) renderEvent(); }).catch(() => {});
+  }
+  const EV_IC = '<svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6"/></svg>';
+  function evNav() {
+    const cur = EV.list.filter((e) => evStatus(e) !== "past"), past = EV.list.filter((e) => evStatus(e) === "past");
+    const link = (e, child) => { const st = evStatus(e);
+      return '<a href="#event-' + esc(e.id) + '" class="nav-item' + (child ? " nav-child" : "") + '" data-page="event-' + esc(e.id) + '">' + EV_IC + '<span class="nav-txt">' + esc(evLabel(e)) + '</span>' +
+        (st === "live" ? '<span class="nav-tag ev-live"><i></i>Live</span>' : st === "soon" ? '<span class="nav-tag">Soon</span>' : "") + '</a>'; };
+    $("nav-events").innerHTML = '<div class="nav-label">Events</div>' + cur.map((e) => link(e)).join("") +
+      (past.length ? '<button class="nav-item nav-parent" id="nav-past" type="button" aria-expanded="' + EV.pastOpen + '" aria-controls="nav-past-sub"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.2V10l2.6 1.6"/></svg><span class="nav-txt">Past Events</span><svg class="nav-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>' +
+        '<div class="nav-sub" id="nav-past-sub"' + (EV.pastOpen ? "" : " hidden") + '>' + past.map((e) => link(e, true)).join("") + '</div>' : "");
+    $("nav-events").hidden = !EV.list.length;
+    const h = location.hash.slice(1); document.querySelectorAll("#nav-events .nav-item[data-page]").forEach((a) => { if (a.dataset.page === h) a.setAttribute("aria-current", "page"); });
+  }
+  $("nav-events").addEventListener("click", (e) => { if (e.target.closest("#nav-past")) { EV.pastOpen = !EV.pastOpen; try { localStorage.setItem("navPast", EV.pastOpen ? "1" : ""); } catch (_) {} evNav(); } });
+  try { EV.pastOpen = !!localStorage.getItem("navPast"); } catch (_) {}
+  function showEvent(id) {
+    if (!EV) return; // too early: the call at the end of this part runs it again
+    if (EV.id !== id) { EV.id = id; EV.tab = ""; EV.filter = ""; }
+    evLoadList(); loadItems();
+    // an ended event opens its Past Events group in the sidebar
+    if (EV.list) { const e = EV.list.find((x) => x.id === id); if (e && evStatus(e) === "past" && !EV.pastOpen) { EV.pastOpen = true; evNav(); } }
+    if (EV.data[id]) { renderEvent(); return; }
+    fetch("events/" + encodeURIComponent(id) + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); })
+      .then((d) => { EV.data[id] = d; renderEvent(); })
+      .catch(() => { $("ev-name").textContent = "Event not found"; $("ev-root").innerHTML = emptyState("search", "This event isn't in the app."); });
+  }
+  const evDone = () => { try { return (prog["event:" + EV.id] || {}).done || []; } catch (_) { return []; } };
+  function evToggle(key) {
+    const cur = evDone(), next = cur.includes(key) ? cur.filter((k) => k !== key) : cur.concat(key);
+    if (col) col.doc("event:" + EV.id).update({ done: next });
+    renderEvent();
+  }
+  const evPic = (name) => { const e = IT.byKey && IT.byKey[slug(name)]; return e ? itPic(e) : ""; };
+  const EV_PH = '<span class="ph ev-ph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/></svg></span>';
+  function renderEvent() {
+    if (!EV) return;
+    const d = EV.data[EV.id]; if (!d || location.hash.slice(1) !== "event-" + EV.id) return;
+    const st = evStatus(d), done = evDone(), on = (k) => done.includes(k), now = Date.now();
+    $("ev-name").textContent = st === "past" ? d.name + " " + d.year : d.name;
+    const daysLeft = d.end ? Math.ceil((Date.parse(d.end) - now) / EV_DAY) : null;
+    $("ev-when").innerHTML = st === "soon" ? "Starts " + esc(new Date(d.start).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })) :
+      st === "past" ? esc(evFmt(d.start, true) + " – " + evFmt(d.end, true)) + " · Ended" :
+      esc(evFmt(d.start) + (d.end ? " – " + evFmt(d.end) : "")) + (daysLeft != null ? ' · <b>' + daysLeft + (daysLeft === 1 ? " day" : " days") + " left</b>" : "");
+    // everything you can tick, per tab
+    const keys = { tasks: (d.tasks || []).map((t) => "task:" + t.name), bundles: [].concat(...(d.bundles || []).map((b) => b.items.map((i) => "bundle:" + i.name))),
+      shop: (d.shop || []).map((x) => "shop:" + x.name), collect: (d.collect || []).map((x) => "collect:" + x.name) };
+    const all = [].concat(keys.tasks, keys.bundles, keys.shop, keys.collect), nDone = all.filter(on).length;
+    $("ev-count").textContent = all.length ? nDone + "/" + all.length : ""; $("ev-bar-wrap").hidden = !all.length;
+    $("ev-bar").style.width = all.length ? (nDone / all.length * 100) + "%" : "0";
+    if (!all.length) {
+      const last = (EV.list || []).find((e) => e.id !== d.id && e.name === d.name && evStatus(e) === "past");
+      $("ev-root").innerHTML = '<section class="soon"><svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/></svg>' +
+        '<span class="soon-pill">' + (st === "soon" ? "Coming Soon" : "Getting the list ready") + '</span><h2>' + esc(d.update || d.name) + '</h2><p>' + esc(d.note || "") + '</p>' +
+        (last ? '<a class="btn-sec" href="#event-' + esc(last.id) + '">See last year\'s ' + esc(last.name) + '</a>' : "") + '</section>';
+      return;
+    }
+    const tabs = [["overview", "Overview", (d.endingSoon || []).length || keys.tasks.length || d.goal, keys.tasks], ["bundles", "Bundles", keys.bundles.length, keys.bundles],
+      ["shop", "Shop", keys.shop.length, keys.shop], ["collect", "Collect", keys.collect.length, keys.collect]].filter((t) => t[2]);
+    if (!tabs.some((t) => t[0] === EV.tab)) EV.tab = tabs[0][0];
+    let html = '<div class="ev-tabs" role="tablist">' + tabs.map(([id, label, , k]) => '<button type="button" role="tab" data-evtab="' + id + '" aria-selected="' + (EV.tab === id) + '">' + label +
+      (k.length ? '<span class="n">' + k.filter(on).length + '/' + k.length + '</span>' : "") + '</button>').join("") + '</div>';
+    const check = (key, name, size) => '<button class="check' + (size ? " sm" : "") + '" type="button" role="checkbox" aria-checked="' + on(key) + '" aria-label="' + esc("Mark " + name + " as done") + '" data-evck="' + esc(key) + '">' + CHECK + '</button>';
+    if (EV.tab === "overview") {
+      const left = (iso) => { const n = Math.ceil((Date.parse(iso) - now) / EV_DAY); return n <= 0 ? "Ended" : n + "d"; };
+      html += '<div class="ev-over">' +
+        ((d.endingSoon || []).length ? '<section class="ev-box"><h2>Ending Soon</h2>' + d.endingSoon.map((x) => { const l = x.ends ? left(x.ends) : "";
+          return '<div class="ev-soonrow"><span class="ev-days' + (l !== "Ended" && parseInt(l, 10) <= 7 ? " warn" : "") + '">' + esc(l || "—") + '</span><div><div class="name">' + esc(x.name) + '</div><div class="ev-sub">' + esc(x.note || "") + '</div></div></div>'; }).join("") + '</section>' : "") +
+        (keys.tasks.length ? '<section class="ev-box"><h2>Event Tasks</h2>' + d.tasks.map((t) => { const k = "task:" + t.name;
+          return '<div class="ev-task' + (on(k) ? " done" : "") + '">' + check(k, t.name, true) + '<div><div class="name">' + esc(t.name) + '</div><div class="ev-sub">' + esc(t.note || "") + '</div></div></div>'; }).join("") + '</section>' : "") +
+        (d.goal ? '<section class="ev-box"><h2>' + esc(d.goal.name) + '</h2>' + (d.goal.milestones || []).map((m) => '<div class="ev-mile"><b>' + esc(m.goal) + '</b><span>' + esc(m.reward) + '</span></div>').join("") +
+          '<p class="ev-sub">' + esc(d.goal.note || "") + '</p></section>' : "") + '</div>';
+    } else if (EV.tab === "bundles") {
+      html += '<div class="table-box"><table><colgroup><col class="c-pic"><col class="c-item"><col><col class="c-done"></colgroup><thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Where to Get</th><th class="c">Done</th></tr></thead><tbody>' +
+        d.bundles.map((b) => { const bk = b.items.map((i) => "bundle:" + i.name);
+          return '<tr class="group"><td colspan="4"><div class="grp"><span>' + esc(b.name) + '<span class="gc">' + bk.filter(on).length + '/' + bk.length + '</span></span>' + (b.reward ? '<span class="rew">' + esc(b.reward) + '</span>' : "") + '</div></td></tr>' +
+            b.items.map((i) => { const k = "bundle:" + i.name, pic = evPic(i.name);
+              return '<tr class="' + (on(k) ? "done" : "") + '" data-evopen="' + esc(i.name) + '"><td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : EV_PH) + '</td>' +
+                '<td><div class="name">' + esc(i.name) + (i.qty > 1 ? '<span class="qty">×' + esc(i.qty) + '</span>' : "") + '</div></td><td>' + (i.where ? esc(i.where) : '<span class="dim">—</span>') + '</td><td class="c">' + check(k, i.name) + '</td></tr>'; }).join(""); }).join("") +
+        '</tbody></table></div>';
+    } else {
+      const list = (EV.tab === "shop" ? d.shop : d.collect).map((x) => ({ ...x, key: EV.tab + ":" + x.name, src: EV.tab === "shop" ? (x.lock ? "Needs Unlocking" : "Available Now") : x.source || "Other" }));
+      const srcs = [...new Set(list.map((x) => x.src))]; if (EV.filter && !srcs.includes(EV.filter)) EV.filter = "";
+      if (srcs.length > 1) html += '<div class="chips ev-chips">' + ['<button class="chip" data-evf="" aria-pressed="' + !EV.filter + '">All<span class="n">' + list.length + '</span></button>']
+        .concat(srcs.map((s) => '<button class="chip" data-evf="' + esc(s) + '" aria-pressed="' + (EV.filter === s) + '">' + esc(s) + '<span class="n">' + list.filter((x) => x.src === s).length + '</span></button>')).join("") + '</div>';
+      html += '<div class="acards">' + list.filter((x) => !EV.filter || x.src === EV.filter).map((x) => { const pic = evPic(x.name);
+        return '<div class="acard' + (on(x.key) ? " done" : "") + '"><button class="acard-main" type="button" data-evopen="' + esc(x.name) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="96" height="96" loading="lazy">' : EV_PH) +
+          '<span class="acard-name">' + esc(x.name) + '</span><span class="ev-sub">' + esc(EV.tab === "shop" ? x.price || "" : x.note || "") + '</span>' +
+          (x.lock ? '<span class="ev-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>' + esc(x.lock) + '</span>' : "") + '</button>' + check(x.key, x.name) + '</div>'; }).join("") + '</div>';
+    }
+    if (d.note) html += '<p class="it-note">' + esc(d.note) + (d.source ? ' <a href="' + esc(d.source) + '" target="_blank" rel="noopener">Patch notes</a>' : "") + '</p>';
+    $("ev-root").innerHTML = html;
+  }
+  $("ev-root").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-evtab]"), f = e.target.closest("[data-evf]"), c = e.target.closest("[data-evck]"), o = e.target.closest("[data-evopen]");
+    if (t) { EV.tab = t.dataset.evtab; EV.filter = ""; renderEvent(); }
+    else if (f) { EV.filter = f.dataset.evf; renderEvent(); }
+    else if (c) evToggle(c.dataset.evck);
+    else if (o && IT.byKey && IT.byKey[slug(o.dataset.evopen)]) { tip.hidden = true; openIngredient(o.dataset.evopen); }
+  });
+  evLoadList();
+  if (location.hash.startsWith("#event-") || location.hash === "#winters-wonder") route();
 
   // voice: Chrome's speech recognition types what you say into the box (you still press Search)
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
