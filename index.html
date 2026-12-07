@@ -472,7 +472,7 @@ col.c-sused { width: 30%; }
 .map-ext { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 700 .85rem var(--body); text-decoration: none; padding: 6px 10px; border-radius: 9px; transition: background .15s, color .15s; }
 .map-ext:hover { color: var(--fg); background: var(--chip); }
 .map-ext svg { width: 14px; height: 14px; }
-#page-interactive-map .it-note a { color: inherit; }
+.it-note a { color: inherit; }
 @media (max-width: 800px) { .map-box { height: calc(100dvh - 150px); min-height: 380px; margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; } }
 /* Items: every item A to Z, narrowed by storage tab and a search box */
 .it-bar { display: flex; flex-direction: column; gap: 12px; }
@@ -604,7 +604,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       <tbody id="it-rows"><tr><td colspan="5" class="empty">Loading the items…</td></tr></tbody>
     </table>
   </div>
-  <p class="it-note">Tabs match the storage chest in game. Tap an item for full details.</p>
+  <p class="it-note">Tabs match the storage chest in game. Click an item for full details. Item list, descriptions and most pictures from the <a href="https://palia.wiki.gg" target="_blank" rel="noopener">Palia Wiki</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>).</p>
 </div>
 
 <div class="wrap page" id="page-interactive-map" hidden>
@@ -1389,21 +1389,23 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     const g = INGS[slug(name)] || GIFTS[slug(name)] || (cat ? { name: cat.name, type: cat.type, rarity: cat.rarity, location: cat.where, details: cat.details } : { name });
     if ($("ing").hidden) ingFocus = document.activeElement;
     const k = (() => { let s = slug(name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
-    const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || (cat && cat.img) || "";
+    const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || (cat ? itPic(cat) : "") || "";
     $("ing-pic").innerHTML = gsrc ? '<img src="' + esc(gsrc) + '" alt="' + esc(name) + '">' : '<span class="ph">?</span>';
     $("ing-name").textContent = g.name || name;
     // relic ingredients: how many you need; villager gifts: who it's for
     $("ing-need").innerHTML = qty ? "Need <b>×" + esc(qty) + "</b>" + (owner ? " for " + esc(owner) : "") : owner ? "Gift for <b>" + esc(owner) + "</b>" + (love ? " · " + HEART + " Loved" : "") : "";
     $("ing-need").hidden = !qty && !owner;
     const evName = typeof eventOf === "function" ? eventOf(g.name || name) : "";
-    $("ing-meta").innerHTML = (g.type ? '<span class="chip-sm">' + typeIcon(g.type) + esc(g.type) + "</span>" : "") + rarityChip(g.rarity) + (evName ? evBadge(evName) : "");
+    // the type from the app's data, else the storage tab it sorts into
+    $("ing-meta").innerHTML = (g.type ? '<span class="chip-sm">' + typeIcon(g.type) + esc(g.type) + "</span>" : cat ? '<span class="chip-sm">' + esc(cat.cat) + "</span>" : "") + rarityChip(g.rarity) + (evName ? evBadge(evName) : "");
     const dash = '<span class="dim">—</span>', isCritter = g.type === "Fish" || g.type === "Bug";
     $("ing-facts").innerHTML =
-      "<dt>Where</dt><dd>" + (g.location ? esc(g.location) : dash) + "</dd>" +
+      (g.location ? "<dt>Where</dt><dd>" + esc(g.location) + "</dd>" : "") +
       (isCritter ? "<dt>Bait</dt><dd" + (needsBait(g.bait) ? ">" + withIcon(baitIcon(g.bait), g.bait) : ' class="dim">None needed') + "</dd>" : "") +
       (needsBait(g.time) ? "<dt>Time</dt><dd>" + withIcon(timeIcons(g.time), g.time) + "</dd>" : "") +
       (Array.isArray(g.madeFrom) && g.madeFrom.length ? "<dt>Made From</dt><dd>" + ingList(g.madeFrom, false) + "</dd>" : "") +
-      "<dt>How to Get</dt><dd>" + (g.details ? esc(g.details) : "No details for this one yet.") + "</dd>" + usedInFacts(g.name || name);
+      (g.details ? "<dt>How to Get</dt><dd>" + esc(g.details) + "</dd>" : !(cat && cat.desc) ? "<dt>How to Get</dt><dd>No details for this one yet.</dd>" : "") +
+      (cat && cat.desc ? "<dt>Description</dt><dd>" + esc(cat.desc) + "</dd>" : "") + usedInFacts(g.name || name);
     // map pane for things you can gather, catch or hunt out in the world (spots from maplinks.json)
     const ml = MAPLINKS[slug(name)], spots = ml ? ml.spots : [];
     $("ing-map").hidden = !spots.length; $("ing-card").classList.toggle("single", !spots.length);
@@ -1606,7 +1608,8 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   const STAR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.4 3.1 3.3.3-2.5 2.2.8 3.3L6 8.2 3 9.9l.8-3.3L1.3 4.4l3.3-.3z" fill="currentColor"/></svg>';
   function eventOf(name) { const e = IT.data && IT.byKey && IT.byKey[slug(name)]; return (e && e.event) || ""; }
   function evBadge(ev) { return '<span class="ev" role="img" aria-label="' + esc(ev + " event item") + '" data-tip="' + esc("Event item · " + ev) + '">' + STAR + '</span>'; }
-  const itPic = (e) => e.icon ? "icons/" + e.icon + ".png" : e.img || "";
+  // pictures: the app's own icons/, else the wiki's (catalog.json keeps only the part after /images/)
+  const itPic = (e) => e.icon ? "icons/" + e.icon + ".png" : e.img ? (/^https?:/.test(e.img) ? e.img : "https://palia.wiki.gg/images/" + e.img) : "";
   function loadItems() {
     if (IT.data || IT.loading) return; IT.loading = true;
     fetch("catalog.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {

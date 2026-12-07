@@ -50,6 +50,9 @@ SEASONAL = ["Luna New Year", "Winterlights", "Love Blooms", "Spring Fever", "Sum
             "Day of Gratitude", "Winter's Wonder", "Winter's Echo", "Harvest Festival", "Anniversary"]
 
 
+WIKI_IMG = "https://palia.wiki.gg/images/"
+
+
 def slug(n):
     n = str(n or "").lower()
     n = re.sub(r"['’]", "", n)
@@ -126,6 +129,21 @@ def main(extras):
     for name, cat in (vil.get("cats") or {}).items():
         add(slug(name), {"name": name, "cat": tab_for(name, "", VILLAGER_TAB.get(cat, "Other")), "type": "", "rarity": "", "where": "", "event": "", "open": "ing:" + name})
 
+    # every other item from the Palia wiki (tools/items/wiki_items.json, made by import_wiki.py).
+    # Its storage tab is the wiki's, so it also corrects the tab worked out above for items the app already had.
+    wiki = ROOT / "tools" / "items" / "wiki_items.json"
+    if wiki.exists():
+        for w in json.loads(wiki.read_text(encoding="utf-8")):
+            k = slug(w["name"])
+            if k in out:
+                out[k]["cat"] = w["cat"]
+                for f in ("desc", "img", "event"):
+                    if w.get(f) and not out[k].get(f):
+                        out[k][f] = w[f]
+            else:
+                out[k] = {"name": w["name"], "cat": w["cat"], "type": "", "rarity": "", "where": "", "event": w.get("event", ""),
+                          "desc": w.get("desc", ""), "img": w.get("img", ""), "open": "ing:" + w["name"]}
+
     for path in extras:
         for e in json.loads(Path(path).read_text()):
             e.setdefault("open", "ing:" + e["name"])
@@ -139,6 +157,8 @@ def main(extras):
         e["icon"] = ik if ik in icons else ""
         if e["icon"]:
             e.pop("img", None)
+        elif e.get("img", "").startswith(WIKI_IMG):  # the page adds the wiki address back
+            e["img"] = e["img"][len(WIKI_IMG):]
         for f in [f for f, v in e.items() if v == ""]:
             del e[f]
 
@@ -148,7 +168,7 @@ def main(extras):
     for e in rows:
         by[e["cat"]] = by.get(e["cat"], 0) + 1
     print(len(rows), "items;", ", ".join(f"{t} {by[t]}" for t in TABS if t in by))
-    print("events:", [(e["name"], e["event"]) for e in rows if e.get("event")])
+    print("event items:", sum(1 for e in rows if e.get("event")))
     print("no picture:", sum(1 for e in rows if not e.get("icon") and not e.get("img")))
 
 
