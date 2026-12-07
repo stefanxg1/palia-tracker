@@ -471,8 +471,7 @@ col.c-sused { width: 30%; }
 #page-event .title-row { align-items: center; }
 .ev-logo { display: block; height: 104px; width: auto; max-width: 100%; margin: -6px 0 -4px -6px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
 @media (max-width: 640px) { .ev-logo { height: 72px; } }
-.nav-events { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
-.nav-label { padding: 2px 10px 6px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav-events { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
 .nav-tag.ev-live { display: inline-flex; align-items: center; gap: 5px; color: var(--crop); background: var(--crop-bg); border-color: transparent; }
 .nav-tag.ev-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--crop); }
 @media (prefers-reduced-motion: no-preference) { .nav-tag.ev-live i { animation: ev-pulse 2s ease-in-out infinite; } @keyframes ev-pulse { 50% { opacity: .35; } } }
@@ -508,7 +507,6 @@ col.c-sused { width: 30%; }
 .ev-lock svg { width: 11px; height: 11px; flex: none; }
 #ev-root tr[data-evopen] { cursor: pointer; }
 #ev-root tr[data-evopen]:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
-.soon .btn-sec { text-decoration: none; margin-top: 6px; }
 /* featured (live or upcoming) event in the sidebar; winter theme: frosted blue with slowly falling snow */
 .ev-feature { position: relative; overflow: hidden; padding: 11px 12px; margin: 2px 0 6px; border-radius: 12px; border: 1px solid #2d4763;
   background: linear-gradient(160deg, #1f3148 0%, #17222f 70%); color: #dceaf8; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
@@ -1772,10 +1770,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   $("map-pills").addEventListener("click", (e) => { const b = e.target.closest("[data-map]"); if (b) openMap(mapLink(b.dataset.map)); });
 
   // ---- Events: events/index.json lists them, events/<id>.json holds one event (bundles, shop, drops, tasks).
-  // Live and upcoming events sit in the sidebar under Events; ended ones under Past events.
+  // Live and upcoming events get a featured card in the sidebar; ended ones leave it.
   // Ticks are saved with the person's progress as "event:<id>" → { done: ["shop:Name", …] }.
   // Plain functions and var only: route() runs before this part of the script.
-  var EV = { list: null, data: {}, id: "", tab: "", filter: "", pastOpen: false };
+  var EV = { list: null, data: {}, id: "", tab: "", filter: "" };
   const EV_DAY = 864e5;
   function evStatus(e) { const now = Date.now(), s = Date.parse(e.start), en = e.end ? Date.parse(e.end) : null;
     return now < s ? "soon" : en && now >= en ? "past" : "live"; }
@@ -1787,10 +1785,8 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   }
   const EV_IC = '<svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6"/></svg>';
   function evNav() {
-    const cur = EV.list.filter((e) => evStatus(e) !== "past"), past = EV.list.filter((e) => evStatus(e) === "past");
-    const link = (e, child) => { const st = evStatus(e);
-      return '<a href="#event-' + esc(e.id) + '" class="nav-item' + (child ? " nav-child" : "") + '" data-page="event-' + esc(e.id) + '">' + EV_IC + '<span class="nav-txt">' + esc(evLabel(e)) + '</span>' +
-        (st === "live" ? '<span class="nav-tag ev-live"><i></i>Live</span>' : st === "soon" ? '<span class="nav-tag">Soon</span>' : "") + '</a>'; };
+    // only live and upcoming events show; ended ones leave the sidebar
+    const cur = EV.list.filter((e) => evStatus(e) !== "past");
     // live and upcoming events: a featured card in the event's theme (falling snow for winter) with a countdown line
     const days = (iso) => Math.ceil((Date.parse(iso) - Date.now()) / EV_DAY);
     const when = (e) => { const st = evStatus(e);
@@ -1800,20 +1796,14 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       return '<a href="#event-' + esc(e.id) + '" class="nav-item ev-feature' + (e.theme ? " ev-theme-" + esc(e.theme) : "") + '" data-page="event-' + esc(e.id) + '">' + EV_IC +
         '<span class="ev-ft"><span class="nav-txt">' + esc(evLabel(e)) + '</span><span class="ev-ft-sub">' + esc(when(e)) + '</span></span>' +
         (st === "live" ? '<span class="nav-tag ev-live"><i></i>Live</span>' : '<span class="nav-tag ev-soon">Soon</span>') + '</a>'; };
-    $("nav-events").innerHTML = '<div class="nav-label">Events</div>' + cur.map(feature).join("") +
-      (past.length ? '<button class="nav-item nav-parent" id="nav-past" type="button" aria-expanded="' + EV.pastOpen + '" aria-controls="nav-past-sub"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.2V10l2.6 1.6"/></svg><span class="nav-txt">Past Events</span><svg class="nav-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>' +
-        '<div class="nav-sub" id="nav-past-sub"' + (EV.pastOpen ? "" : " hidden") + '>' + past.map((e) => link(e, true)).join("") + '</div>' : "");
-    $("nav-events").hidden = !EV.list.length;
+    $("nav-events").innerHTML = cur.map(feature).join("");
+    $("nav-events").hidden = !cur.length;
     const h = location.hash.slice(1); document.querySelectorAll("#nav-events .nav-item[data-page]").forEach((a) => { if (a.dataset.page === h) a.setAttribute("aria-current", "page"); });
   }
-  $("nav-events").addEventListener("click", (e) => { if (e.target.closest("#nav-past")) { EV.pastOpen = !EV.pastOpen; try { localStorage.setItem("navPast", EV.pastOpen ? "1" : ""); } catch (_) {} evNav(); } });
-  try { EV.pastOpen = !!localStorage.getItem("navPast"); } catch (_) {}
   function showEvent(id) {
     if (!EV) return; // too early: the call at the end of this part runs it again
     if (EV.id !== id) { EV.id = id; EV.tab = ""; EV.filter = ""; }
     evLoadList(); loadItems();
-    // an ended event opens its Past Events group in the sidebar
-    if (EV.list) { const e = EV.list.find((x) => x.id === id); if (e && evStatus(e) === "past" && !EV.pastOpen) { EV.pastOpen = true; evNav(); } }
     if (EV.data[id]) { renderEvent(); return; }
     fetch("events/" + encodeURIComponent(id) + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); })
       .then((d) => { EV.data[id] = d; renderEvent(); })
@@ -1846,10 +1836,9 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     $("ev-count").textContent = all.length ? nDone + "/" + all.length : ""; $("ev-bar-wrap").hidden = !all.length;
     $("ev-bar").style.width = all.length ? (nDone / all.length * 100) + "%" : "0";
     if (!all.length) {
-      const last = (EV.list || []).find((e) => e.id !== d.id && e.name === d.name && evStatus(e) === "past");
       $("ev-root").innerHTML = '<section class="soon"><svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/></svg>' +
         '<span class="soon-pill">' + (st === "soon" ? "Coming Soon" : "Getting the list ready") + '</span><h2>' + esc(d.update || d.name) + '</h2><p>' + esc(d.note || "") + '</p>' +
-        (last ? '<a class="btn-sec" href="#event-' + esc(last.id) + '">See last year\'s ' + esc(last.name) + '</a>' : "") + '</section>';
+'</section>';
       return;
     }
     const tabs = [["overview", "Overview", (d.endingSoon || []).length || keys.tasks.length || d.goal, keys.tasks], ["bundles", "Bundles", keys.bundles.length, keys.bundles],
