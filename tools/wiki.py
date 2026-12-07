@@ -136,16 +136,24 @@ def costvars(fields):
     """The values pages pull in with {{#var:cost_<source>}}: obtain = {{costlist|Quest = The Blues|Furniture Store = {{cost|5210}}}}."""
     out = {}
     for f in ("obtain", "recipeobtain"):
-        for m in re.finditer(r"\{\{\s*costlist\s*\|", fields.get(f, ""), re.I):
-            body, d, j = fields[f][m.end():], 1, 0
-            while j < len(body) and d:
-                if body.startswith("{{", j): d += 1; j += 2; continue
-                if body.startswith("}}", j): d -= 1; j += 2; continue
-                j += 1
-            for part in _split_top(body[:j - 2]):
-                if "=" in part:
-                    a, b = part.split("=", 1)
-                    out.setdefault(a.strip(), clean(b))
+        for a, b in costlist(fields.get(f, "")):
+            out.setdefault(a, clean(b))
+    return out
+
+
+def costlist(text):
+    """(source, raw value) pairs of every {{costlist|Source = value|...}} in text, in order."""
+    out = []
+    for m in re.finditer(r"\{\{\s*costlist\s*\|", text, re.I):
+        body, d, j = text[m.end():], 1, 0
+        while j < len(body) and d:
+            if body.startswith("{{", j): d += 1; j += 2; continue
+            if body.startswith("}}", j): d -= 1; j += 2; continue
+            j += 1
+        for part in _split_top(body[:j - 2]):
+            if "=" in part:
+                a, b = part.split("=", 1)
+                out.append((a.strip(), b.strip()))
     return out
 
 
@@ -250,8 +258,17 @@ SOURCE_GROUPS = {"other", "lunar paths", "lunar path", "quest", "quests", "event
 def where(fields):
     """Short "where" line from the infobox: "Crafted – Worktable", "Mining", "General Store", "Path of the Tadpole"."""
     out, extra = [], []  # extra: quests, events, bags; they come after the main ways
-    for a, b in re.findall(r"([^|=\n{}]+?)\s*=\s*([^|\n{}]+)", re.sub(r"\{\{(?:cost|icon)\|[^{}]*\}\}", "", fields.get("obtain", ""), flags=re.I)):
-        a, b = clean(a), clean(b)
+    obtain = re.sub(r"<!--.*?-->", "", fields.get("obtain", ""), flags=re.S)
+    # a source with only a price ("Material Store = {{cost|2500}}") counts too
+    pairs = [(clean(a), clean(re.sub(r"\{\{(?:cost|icon)\|[^{}]*\}\}", "", b, flags=re.I))) for a, b in costlist(obtain)]
+    if not pairs and obtain.strip():
+        # no costlist: quest links ("{{Quest|Do Not Go Gentle}}") or plain text
+        quests = [clean(q) for q in re.findall(r"\{\{\s*Quest\s*\|([^{}|]+)", obtain, re.I)]
+        if quests:
+            extra += ["Quest: " + q for q in quests]
+        else:
+            extra += [x.strip() for x in re.split(r"[;,]|<br\s*/?>", clean(obtain)) if x.strip()]
+    for a, b in pairs:
         if not a or a.lower() in ("gold", "renown", "quantity", "amount", "time"):
             continue
         if a.lower() == "skill":
@@ -273,6 +290,9 @@ def where(fields):
         loc = clean(fields.get("location", ""))
         if loc:
             out.append(loc)
+    if not out and not extra and re.search(r"quest", fields.get("category", ""), re.I):
+        # quest items: the quest they come with
+        extra += ["Quest: " + clean(q) for q in re.findall(r"\{\{\s*Quest\s*\|([^{}|]+)", fields.get("needed", ""), re.I)][:1]
     out = [w for w in out + extra if not ("Crafted – " + w) in out]  # "Crafted – Seed Collector" covers "Seed Collector"
     out = list(dict.fromkeys(re.sub(r",(?=\S)", ", ", w) for w in out if w and len(w) < 60))
     return ", ".join(out[:3])
