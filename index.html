@@ -426,9 +426,25 @@ tbody tr[data-sid]:hover td { background: color-mix(in srgb, var(--accent) 6%, v
 col.c-sused { width: 30%; }
 /* "Used In" links inside the detail cards */
 .use-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.use-link { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; border: 1px solid var(--line); background: var(--chip); color: var(--fg); font: 700 .84rem var(--body); padding: 6px 10px; border-radius: 10px; cursor: pointer; transition: border-color .12s, background .12s; }
-.use-link:hover { border-color: var(--accent); background: var(--accent-soft); }
-.use-link span { font-size: .72rem; font-weight: 600; color: var(--muted); }
+.use-link { display: inline-flex; align-items: center; gap: 6px; text-align: left; border: 1px solid var(--line); background: var(--chip); color: var(--fg); font: 700 .84rem var(--body); padding: 6px 11px; border-radius: 10px; cursor: pointer; transition: border-color .12s, background .12s; }
+.use-link:hover, .use-vil:hover { border-color: var(--accent); background: var(--accent-soft); }
+.use-q { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* villagers in the item card: picture, name, and an icon for weekly wants and loved gifts */
+.use-vil { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 99px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); font: 700 .84rem var(--body); cursor: pointer; transition: border-color .12s, background .12s; }
+.use-vil img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--surface); }
+.use-vil:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.use-ic { width: 14px; height: 14px; flex: none; }
+.use-ic.gift { color: var(--crop); }
+.use-ic.love { color: var(--food); }
+.use-key { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; color: var(--muted); font-size: .74rem; font-weight: 600; }
+.use-key .use-ic { width: 12px; height: 12px; }
+@media (max-width: 560px) {
+  .lb-facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .lb-facts dd { margin-bottom: 10px; }
+  .lb-facts dd:last-child { margin-bottom: 0; }
+  .lb-card .ing-list { grid-template-columns: minmax(0, 1fr); }
+}
+.use-key i { width: 3px; height: 3px; border-radius: 50%; background: var(--line); margin: 0 5px; }
 @media (prefers-reduced-motion: reduce) { .s-spin, .s-mic.on { animation: none; } }
 /* who is tracking: name, switch, export / import (bottom of the sidebar) */
 .who { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
@@ -1271,8 +1287,8 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
       '<dt>Location</dt><dd>' + (loc ? esc(loc) : dash) + '</dd>' +
       (needsBait(it.details) ? '<dt>Details</dt><dd>' + esc(it.details) + '</dd>' : '') +
       (it.page && !hasIng(it) ? '' : hasIng(it) ? '<dt>Ingredients</dt><dd>' + ingList(it.ingredients, it.name, it) + '</dd>' :
-      '<dt>Bait</dt><dd>' + (needsBait(it.bait) ? withIcon(baitIcon(it.bait), it.bait) : dash) + '</dd>' +
-      '<dt>Time</dt><dd>' + (needsBait(it.time) ? withIcon(timeIcons(it.time), it.time) : dash) + '</dd>') + usedInFacts(it.name);
+      (needsBait(it.bait) ? '<dt>Bait</dt><dd>' + withIcon(baitIcon(it.bait), it.bait) + '</dd>' : /fish|bug/i.test(it.type || "") ? '<dt>Bait</dt><dd class="dim">None needed</dd>' : '') +
+      (needsBait(it.time) ? '<dt>Time</dt><dd>' + withIcon(timeIcons(it.time), it.time) + '</dd>' : '')) + usedInFacts(it.name);
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
     $("lb-toggle").hidden = !col;
     // map links to palia.th.gl, searched for this item; the item's own area first
@@ -1361,8 +1377,8 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
     const dash = '<span class="dim">—</span>', isCritter = g.type === "Fish" || g.type === "Bug";
     $("ing-facts").innerHTML =
       "<dt>Where</dt><dd>" + (g.location ? esc(g.location) : dash) + "</dd>" +
-      (isCritter ? "<dt>Bait</dt><dd>" + (needsBait(g.bait) ? withIcon(baitIcon(g.bait), g.bait) : dash) + "</dd>" : "") +
-      (isCritter || g.time ? "<dt>Time</dt><dd>" + (needsBait(g.time) ? withIcon(timeIcons(g.time), g.time) : dash) + "</dd>" : "") +
+      (isCritter ? "<dt>Bait</dt><dd" + (needsBait(g.bait) ? ">" + withIcon(baitIcon(g.bait), g.bait) : ' class="dim">None needed') + "</dd>" : "") +
+      (needsBait(g.time) ? "<dt>Time</dt><dd>" + withIcon(timeIcons(g.time), g.time) + "</dd>" : "") +
       (Array.isArray(g.madeFrom) && g.madeFrom.length ? "<dt>Made From</dt><dd>" + ingList(g.madeFrom, false) + "</dd>" : "") +
       "<dt>How to Get</dt><dd>" + (g.details ? esc(g.details) : "No details for this one yet.") + "</dd>" + usedInFacts(g.name || name);
     // map pane for things you can gather, catch or hunt out in the world (spots from maplinks.json)
@@ -1459,11 +1475,11 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
       if (norm(g.name) !== norm(r.name)) put(g.name, { label: r.name, sub: "Crafting · needs ×" + g.qty, nav: "ing:" + r.name }); }));
     // each villager once per gift: this week's wants, then loves, then likes
     (VIL.villagers || []).forEach((v) => {
-      const subs = new Map(), mark = (n, s) => { const k = norm(n); if (!subs.has(k)) subs.set(k, [n, s]); };
-      ((WEEK && WEEK.wants[v.name]) || []).forEach((x) => mark(x.name, "Wants it this week"));
-      (v.loves || []).forEach((x) => mark(x.name, "Loves it"));
+      const subs = new Map(), mark = (n, s, love) => { const k = norm(n); if (!subs.has(k)) subs.set(k, [n, s, !!love]); else if (love) subs.get(k)[2] = true; };
+      ((WEEK && WEEK.wants[v.name]) || []).forEach((x) => mark(x.name, "Wants it this week", x.love));
+      (v.loves || []).forEach((x) => mark(x.name, "Loves it", true));
       Object.values(v.likes || {}).forEach((list) => list.forEach((n) => mark(n, "Likes it")));
-      subs.forEach(([n, s]) => put(n, { label: v.name, sub: s, nav: "vil:" + v.id }));
+      subs.forEach(([n, s, love]) => put(n, { label: v.name, sub: s, love, nav: "vil:" + v.id }));
     });
     // bundles, relics and recipes first; then villagers who want it this week, love it, like it
     const RANK = { "Wants it this week": 1, "Loves it": 2, "Likes it": 3 };
@@ -1473,10 +1489,25 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   function usedIn(name) {
     return (usedIndex().get(norm(name)) || []).slice();
   }
+  // item cards: bundles, relics and recipes under "Used In" (with how many it needs), then villagers on their own row:
+  // a green gift for this week's wants, a pink heart for loved gifts, just the name for liked ones (hover says which)
+  const GIFT_IC = '<svg class="use-ic gift" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="14" height="3.5" rx="1"/><path d="M4.5 11v5.5h11V11M10 7.5v9"/><path d="M10 7.5C8.8 4.6 5.6 4 5.6 6c0 1.3 2.3 1.5 4.4 1.5zM10 7.5c1.2-2.9 4.4-3.5 4.4-1.5 0 1.3-2.3 1.5-4.4 1.5z"/></svg>';
+  const LOVE_IC = '<svg class="use-ic love" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14z" fill="currentColor"/></svg>';
   function usedInFacts(name) {
-    const u = usedIn(name);
-    return u.length ? '<dt>Used In</dt><dd><div class="use-list">' + u.map((x) =>
-      '<button type="button" class="use-link" data-nav="' + esc(x.nav) + '">' + esc(x.label) + '<span>' + esc(x.sub) + '</span></button>').join("") + '</div></dd>' : "";
+    const u = usedIn(name), uses = u.filter((x) => !x.nav.startsWith("vil:")), vils = u.filter((x) => x.nav.startsWith("vil:"));
+    let html = "";
+    if (uses.length) html += '<dt>Used In</dt><dd><div class="use-list">' + uses.map((x) => { const q = (x.sub.match(/×\s*(\d+)/) || [])[1];
+      return '<button type="button" class="use-link" data-nav="' + esc(x.nav) + '" title="' + esc(x.sub) + '">' + esc(x.label) + (q ? '<span class="use-q">×' + esc(q) + '</span>' : "") + '</button>'; }).join("") + '</div></dd>';
+    if (vils.length) {
+      const want = vils.some((x) => x.sub.startsWith("Wants")), love = vils.some((x) => x.love);
+      html += '<dt>Villagers</dt><dd><div class="use-list">' + vils.map((x) => {
+        const v = (VIL.villagers || []).find((y) => "vil:" + y.id === x.nav), w = x.sub.startsWith("Wants"), ic = (w ? GIFT_IC : "") + (x.love ? LOVE_IC : "");
+        const tipText = x.label + (w ? " wants this as a weekly gift" + (x.love ? " and loves it" : "") : x.love ? " loves this" : " likes this");
+        return '<button type="button" class="use-vil" data-nav="' + esc(x.nav) + '" data-tip="' + esc(tipText) + '" aria-label="' + esc(tipText) + '">' +
+          (v && v.pic ? '<img src="' + esc(v.pic) + '" alt="" width="24" height="24" loading="lazy">' : "") + '<span>' + esc(x.label) + '</span>' + ic + '</button>'; }).join("") + '</div>' +
+        (want || love ? '<p class="use-key">' + (want ? GIFT_IC + 'weekly gift' : "") + (want && love ? '<i></i>' : "") + (love ? LOVE_IC + 'loved' : "") + '<i></i>others like it</p>' : "") + '</dd>';
+    }
+    return html;
   }
   // following a "Used In" link: close the cards, then open the page, item or villager
   function goNav(v) {
