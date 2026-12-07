@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Map embed test · Palia Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Temporary page: checks whether palia.th.gl lets its map be shown inside this site. Not linked from the app. -->
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 20px; background: #111317; color: #e4e6ea; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  p { margin: 0 0 16px; color: #949aa4; max-width: 60ch; }
+  h2 { font-size: 1rem; margin: 22px 0 8px; }
+  .frame { position: relative; height: 60vh; min-height: 320px; border: 1px solid #2a2e36; border-radius: 14px; overflow: hidden;
+    background: repeating-linear-gradient(45deg, #181b20 0 12px, #1c1f25 12px 24px); }
+  .frame::before { content: "Nothing showing here means the map is blocked"; position: absolute; inset: 0; display: grid; place-items: center; color: #6b717b; font-weight: 600; text-align: center; padding: 20px; }
+  iframe { position: relative; width: 100%; height: 100%; border: 0; display: block; }
+  a { color: #9fb1c9; }
+</style>
+<h1>Map embed test</h1>
+<p>If you can see the palia.th.gl map in the boxes below (and can drag and zoom it), their map can be shown inside Palia Tracker. If the boxes stay striped, empty, or say the site refused to connect, they block it.</p>
+
+<h2>Kilima Village</h2>
+<div class="frame"><iframe src="https://palia.th.gl/maps/Kilima%20Village" title="Kilima Village map" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
+
+<h2>Item spots (Enchanted Pupfish)</h2>
+<div class="frame"><iframe src="https://palia.th.gl/maps/Kilima%20Village?types=Fish_Enchanted_Pupfish&amp;center=-8000,1000&amp;zoom=0" title="Enchanted Pupfish spots" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
+
+<p style="margin-top:16px"><a href="./">Back to Palia Tracker</a></p>
