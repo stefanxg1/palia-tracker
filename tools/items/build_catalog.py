@@ -1,0 +1,156 @@
+"""Build catalog.json: every item the app knows about, for the Items page.
+
+    python tools/items/build_catalog.py [extra.json ...]
+
+Sources, in order (the first one to name an item wins; later ones only fill gaps):
+  items.json        bundle items, artifacts, relics
+  ingredients.json  relic ingredients (hand-written)
+  gifts.json        villager gifts
+  villagers.json    names in the villagers' liked-gift lists
+  extra files       optional lists of {"name", "cat", "where", "event", ...} added by hand or from the wiki
+
+Each entry gets a storage tab ("cat", the same tabs as the in-game storage chest),
+a short "where" line and, for items you can only get during a limited-time event, "event".
+"Where it's used" is worked out by the page itself from bundles, relics, recipes and villagers.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Storage chest tabs (General Storage, after patch 0.206). "Quest Items" only show under All in game.
+TABS = ["Bugs", "Cooking", "Crops", "Decor", "Equipment", "Fish", "Gatherables", "Growables", "Knickknacks",
+        "Lights", "Materials", "Plushes", "Sittables", "Surfaces", "Tints", "Treats", "Quest Items", "Other"]
+
+TYPE_TAB = {
+    "fish": "Fish", "bug": "Bugs", "crop": "Crops", "seed": "Crops", "food": "Cooking", "food recipe": "Cooking",
+    "meat": "Cooking", "material": "Materials", "equipment": "Equipment", "gatherable": "Gatherables",
+    # wiki item categories: relics are Equipment, medallions Quest Items; artifacts can be placed, so they sit with Decor
+    "relic": "Equipment", "artifact": "Decor", "medallion": "Quest Items", "currency": "Other",
+}
+VILLAGER_TAB = {"Crops": "Crops", "Food": "Cooking", "Fish": "Fish", "Bugs": "Bugs", "Gatherables": "Gatherables",
+                "Meat": "Cooking", "Materials": "Materials", "Equipment": "Equipment"}
+# by name, where the type alone is wrong
+NAME_TAB = {
+    "Palium Bar": "Materials", "Box of Chocolates": "Cooking", "Heartdrop Lily": "Growables",
+    "Pulsating \"Triangle\"": "Quest Items", "Zeki's Flyer": "Quest Items",
+    "Drossweed": "Gatherables", "Knapweed": "Gatherables", "Piksiiweed": "Gatherables",
+    "Ship Fragments": "Gatherables", "Wagon Wheel": "Gatherables", "Waterlogged Boot": "Gatherables",
+    "Honey": "Cooking",
+}
+# planted on the housing plot: trees, bushes, garden flowers
+GROWABLE = re.compile(r"^(Sapling|Young|Mature|Adult) .+ Tree$|Bush$|^Cypress Tree$|^Giant Mushroom$|^Elderwood (Cosmo|Fern|Lilac)$|^Fern$|^Golden Fern$| Flower$")
+# foraged out in the world even though the name ends in "Flower"
+NOT_GROWABLE = {"Datura Flower"}
+
+# Limited-time seasonal events. Recurring world events (Flower Bloom, Maji Market, Piksii Blossom Bounce...) don't count.
+SEASONAL = ["Luna New Year", "Winterlights", "Love Blooms", "Spring Fever", "Summer Solstice", "Fall's Faire",
+            "Day of Gratitude", "Winter's Wonder", "Winter's Echo", "Harvest Festival", "Anniversary"]
+
+
+def slug(n):
+    n = str(n or "").lower()
+    n = re.sub(r"['’]", "", n)
+    return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+
+
+def event_of(text, where):
+    """Name of the seasonal event an item is limited to, or ''.
+    Only when every listed source is that event (the item can't be found any other way)."""
+    for ev in SEASONAL:
+        alias = ev.replace("Luna", "Lunar") if ev.startswith("Luna") else ev
+        if ev.lower() not in text.lower() and alias.lower() not in text.lower():
+            continue
+        parts = [p.strip() for p in re.split(r",", where or "") if p.strip()]
+        eventy = re.compile(r"Maji Market Fireworks|Winterlights|Stamp Card|Luna New Year|Lucky|Sandy Paws|Store$|Quest$|" + re.escape(ev), re.I)
+        if parts and all(eventy.search(p) for p in parts):
+            return ev
+        # dishes whose recipe is only sold during the event
+        if re.search(r"recipe can be purchased[^.]*during the " + re.escape(ev), text, re.I):
+            return ev
+    return ""
+
+
+def short_where(it):
+    loc = (it.get("location") or "").strip()
+    if it.get("page") == "artifacts":
+        return (it.get("region") or "Elderwood") + " – Rummage Piles"
+    if loc and loc.lower() not in ("not specified", "-", "—"):
+        return loc
+    return it.get("region") or ""
+
+
+def main(extras):
+    items = json.loads((ROOT / "items.json").read_text())
+    ings = json.loads((ROOT / "ingredients.json").read_text())
+    gifts = json.loads((ROOT / "gifts.json").read_text())
+    vil = json.loads((ROOT / "villagers.json").read_text())
+    icons = set(json.loads((ROOT / "icons" / "index.json").read_text()))
+
+    out = {}
+
+    def tab_for(name, typ, fallback=""):
+        if name in NAME_TAB:
+            return NAME_TAB[name]
+        if name not in NOT_GROWABLE and GROWABLE.search(name):
+            return "Growables"
+        if re.search(r"Fertilizer$", name):
+            return "Crops"
+        return TYPE_TAB.get(str(typ or "").lower()) or fallback or "Other"
+
+    def add(key, entry):
+        k = slug(entry["name"])
+        if k in out:
+            for f, v in entry.items():  # fill gaps only
+                if v and not out[k].get(f):
+                    out[k][f] = v
+            return
+        out[k] = entry
+
+    for it in items:
+        if it.get("page") == "villagers":
+            continue
+        typ = "Artifact" if it.get("page") == "artifacts" else it.get("type")
+        text = " ".join([it.get("details") or "", it.get("location") or ""])
+        add(it["id"], {"name": it["name"], "cat": tab_for(it["name"], typ), "type": typ or "", "rarity": it.get("rarity", "Rare" if it.get("page") == "artifacts" else ""),
+                       "where": short_where(it), "event": event_of(text, short_where(it)), "open": "item:" + it["id"]})
+    for src, label in ((ings, "ing"), (gifts, "ing")):
+        for g in src.values():
+            if not g or not g.get("name"):
+                continue
+            text = " ".join([g.get("details") or "", g.get("location") or ""])
+            add(slug(g["name"]), {"name": g["name"], "cat": tab_for(g["name"], g.get("type")), "type": g.get("type") or "", "rarity": g.get("rarity", ""),
+                                  "where": short_where(g), "event": event_of(text, g.get("location")), "open": "ing:" + g["name"]})
+    for name, cat in (vil.get("cats") or {}).items():
+        add(slug(name), {"name": name, "cat": tab_for(name, "", VILLAGER_TAB.get(cat, "Other")), "type": "", "rarity": "", "where": "", "event": "", "open": "ing:" + name})
+
+    for path in extras:
+        for e in json.loads(Path(path).read_text()):
+            e.setdefault("open", "ing:" + e["name"])
+            if e.get("cat") not in TABS:
+                e["cat"] = tab_for(e["name"], e.get("type"), e.get("cat") or "")
+            add(slug(e["name"]), {k: e.get(k, "") for k in ("name", "cat", "type", "rarity", "where", "details", "event", "open", "img")})
+
+    # pictures: icons/<slug>.png when the app has it; "img" (a full URL) otherwise
+    for k, e in out.items():
+        ik = re.sub(r"^any-", "", k)
+        e["icon"] = ik if ik in icons else ""
+        if e["icon"]:
+            e.pop("img", None)
+        for f in [f for f, v in e.items() if v == ""]:
+            del e[f]
+
+    rows = sorted(out.values(), key=lambda e: e["name"].lower())
+    (ROOT / "catalog.json").write_text(json.dumps({"tabs": TABS, "items": rows}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    by = {}
+    for e in rows:
+        by[e["cat"]] = by.get(e["cat"], 0) + 1
+    print(len(rows), "items;", ", ".join(f"{t} {by[t]}" for t in TABS if t in by))
+    print("events:", [(e["name"], e["event"]) for e in rows if e.get("event")])
+    print("no picture:", sum(1 for e in rows if not e.get("icon") and not e.get("img")))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
