@@ -317,6 +317,12 @@ col.c-vname { width: 150px; } col.c-vdaily { width: 42%; }
 .vil-sec h3 { margin: 0 0 8px; font: 700 .72rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #vil-sum { margin: 0 0 4px; font-size: .9rem; }
 .vil-cat { margin-top: 12px; }
+/* search inside a villager's liked gifts */
+.vil-search { position: relative; margin: 2px 0 14px; }
+.vil-search svg { position: absolute; left: 12px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.vil-search input { width: 100%; box-sizing: border-box; font: 600 .92rem var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 38px; }
+.vil-search input:focus { outline: none; border-color: var(--accent); }
+.vil-chip.hit { box-shadow: inset 0 0 0 1px var(--accent); }
 .vil-cat-h { font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
 .vil-cat-h span { color: var(--muted); font-weight: 600; margin-left: 4px; }
 .vil-chips { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -790,7 +796,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     <div class="lb-name" id="vil-name"></div>
     <div class="vil-sec"><h3>Loved Gifts</h3><div class="vg-gifts" id="vil-loves"></div></div>
     <div class="vil-sec"><h3>This Week's Wants</h3><div class="vg-gifts" id="vil-wants"></div></div>
-    <div class="vil-sec"><h3>Also Likes</h3><p id="vil-sum"></p><div id="vil-likes"></div></div>
+    <div class="vil-sec">
+      <div class="vil-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="m12.8 12.8 4 4"/></svg><input type="search" id="vil-q" placeholder="Search what they like…" aria-label="Search liked gifts" autocomplete="off"></div>
+      <h3>Also Likes</h3><p id="vil-sum"></p><div id="vil-likes"></div><div id="vil-none" hidden></div>
+    </div>
   </div>
 </div>
 <div class="lb" id="ing" hidden role="dialog" aria-modal="true" aria-labelledby="ing-name">
@@ -1258,10 +1267,26 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     const wants = (WEEK && WEEK.wants[v.name]) || [];
     $("vil-wants").innerHTML = wants.length ? wants.map((g) => giftPill(g, g.love, { got: wantHave(v, g.name), for: v.name })).join("") : '<span class="dim">—</span>';
     $("vil-sum").textContent = v.summary || "";
-    $("vil-likes").innerHTML = Object.entries(v.likes || {}).map(([cat, list]) => '<div class="vil-cat"><div class="vil-cat-h">' + esc(cat) + '<span>' + list.length + '</span></div><div class="vil-chips">' +
+    $("vil-likes").innerHTML = Object.entries(v.likes || {}).map(([cat, list]) => '<div class="vil-cat" data-cat="' + esc(cat) + '" data-total="' + list.length + '"><div class="vil-cat-h">' + esc(cat) + '<span>' + list.length + '</span></div><div class="vil-chips">' +
       list.map((n) => { const src = giftIcon(n); return '<button type="button" class="vil-chip" data-ing="' + esc(n) + '" data-qty="" data-for="' + esc(v.name) + '">' + (src ? '<img src="' + esc(src) + '" alt="" width="18" height="18" loading="lazy">' : "") + esc(n) + '</button>'; }).join("") + '</div></div>').join("");
+    if (!refresh) $("vil-q").value = "";
+    filterLikes();
     $("vil").hidden = false; $("vil-card").scrollTop = 0; $("vil-card").focus({ preventScroll: true });
   }
+  // the search box above Also Likes narrows the liked gifts (and their categories) as you type
+  function filterLikes() {
+    const words = wordsOf($("vil-q").value); let shown = 0;
+    $("vil-sum").hidden = !!words.length;
+    document.querySelectorAll("#vil-likes .vil-cat").forEach((c) => {
+      let n = 0;
+      c.querySelectorAll(".vil-chip").forEach((chip) => { const hay = norm(chip.textContent + " " + (c.dataset.cat || "")), ok = words.every((w) => hay.includes(w));
+        chip.hidden = !ok; chip.classList.toggle("hit", ok && words.length > 0); if (ok) n++; });
+      c.hidden = !n; c.querySelector(".vil-cat-h span").textContent = words.length ? n + "/" + c.dataset.total : c.dataset.total; shown += n;
+    });
+    $("vil-none").hidden = !words.length || shown > 0;
+    if (words.length && !shown) $("vil-none").innerHTML = emptyState("search", "Nothing they like matches that.");
+  }
+  $("vil-q").addEventListener("input", filterLikes);
   function closeVillager() { $("vil").hidden = true; vilFocus?.focus?.(); }
   $("vil").addEventListener("click", (e) => { if (e.target === $("vil") || e.target.closest("#vil-x")) closeVillager(); });
   async function toggleWant(id, name, on) {
