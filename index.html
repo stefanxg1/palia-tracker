@@ -494,6 +494,8 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
 #it-rows tr[data-iid] td { transition: background .12s; }
 #it-rows tr[data-iid]:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 #it-rows td.pic img { background: var(--chip); }
+tr.it-more td { padding: 18px 14px; text-align: center; color: var(--muted); font-weight: 700; font-size: .85rem; }
+tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-width: 2px; margin-right: 8px; vertical-align: -3px; }
 .it-note { margin: 0; color: var(--muted); font-size: .82rem; }
 /* phones: picture, name and where; used-in lives in the item card */
 @media (max-width: 640px) {
@@ -1628,11 +1630,20 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
     const list = found.filter((e) => inTab(e) && inEv(e));
     $("it-count").textContent = list.length + (list.length === 1 ? " item" : " items");
     IT.rows = list;
-    if (!list.length) { $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">' + emptyState("search", "No items match. Try another word or tab.") + '</td></tr>'; return; }
-    let html = "", letter = null;
-    list.forEach((e, i) => {
-      const L = /[a-z]/i.test(e.name[0]) ? e.name[0].toUpperCase() : "#";
-      if (L !== letter) { letter = L; html += '<tr class="letter"><td colspan="5">' + L + '</td></tr>'; }
+    if (!list.length) { IT.shown = 0; $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">' + emptyState("search", "No items match. Try another word or tab.") + '</td></tr>'; return; }
+    // rows go in a batch at a time as you scroll; a re-render with the same search and tab keeps what was already shown
+    const key = IT.q + "\u0001" + IT.cat + "\u0001" + IT.ev, keep = key === IT.key ? IT.shown : 0;
+    IT.key = key; IT.shown = 0; IT.letter = null; $("it-rows").innerHTML = "";
+    appendItems(Math.max(IT_BATCH, keep));
+  }
+  const IT_BATCH = 150;
+  let itObserver = null;
+  function appendItems(n) {
+    const list = IT.rows, from = IT.shown, to = Math.min(list.length, from + n);
+    let html = "";
+    for (let i = from; i < to; i++) {
+      const e = list[i], L = /[a-z]/i.test(e.name[0]) ? e.name[0].toUpperCase() : "#";
+      if (L !== IT.letter) { IT.letter = L; html += '<tr class="letter"><td colspan="5">' + L + '</td></tr>'; }
       const pic = itPic(e), u = usedIn(e.name);
       if (/^unspecified$/i.test(e.rarity || "")) e.rarity = "";
       const used = u.length ? '<span class="s-used"><b>' + esc(u[0].label) + '</b>' + (u[1] ? ", " + esc(u[1].label) : "") + (u.length > 2 ? " +" + (u.length - 2) + " more" : "") + '</span>' : '<span class="dim">—</span>';
@@ -1643,10 +1654,20 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
         '<td class="it-rc">' + (e.rarity ? rarityChip(e.rarity) : '<span class="dim">—</span>') + '</td>' +
         '<td class="it-wc">' + (e.where ? '<span class="it-where" title="' + esc(e.where) + '">' + esc(e.where) + '</span>' : '<span class="dim">—</span>') + '</td>' +
         '<td class="it-uc">' + used + '</td></tr>';
-    });
-    $("it-rows").innerHTML = html;
+    }
+    IT.shown = to;
+    const body = $("it-rows"), old = body.querySelector("tr.it-more"); if (old) old.remove();
+    if (to < list.length) html += '<tr class="it-more"><td colspan="5"><span class="s-spin" aria-hidden="true"></span>Loading more items…</td></tr>';
+    body.insertAdjacentHTML("beforeend", html);
+    // the next batch loads well before you reach the bottom
+    const more = body.querySelector("tr.it-more");
+    if (!itObserver && "IntersectionObserver" in window) itObserver = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting) && IT.shown < IT.rows.length) appendItems(IT_BATCH); }, { rootMargin: "1200px 0px" });
+    if (itObserver) { itObserver.disconnect(); if (more) itObserver.observe(more); }
+    else if (more) appendItems(list.length); // very old browsers: show everything
   }
-  $("it-q").addEventListener("input", (e) => { IT.q = e.target.value; renderItems(); });
+  // search waits until you pause typing, so it doesn't re-filter on every letter
+  let itTimer = null;
+  $("it-q").addEventListener("input", (e) => { clearTimeout(itTimer); const v = e.target.value; itTimer = setTimeout(() => { IT.q = v; renderItems(); }, v ? 150 : 0); });
   $("it-cats").addEventListener("click", (e) => {
     const c = e.target.closest("[data-icat]"), v = e.target.closest("[data-iev]");
     if (c) { IT.cat = c.dataset.icat; renderItems(); } else if (v) { IT.ev = !IT.ev; renderItems(); }
