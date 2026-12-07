@@ -83,8 +83,6 @@ col.c-aitem { width: 340px; }
 .grp .rew { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 700; font-size: .85rem; }
 .rew { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 8px; background: var(--chip); cursor: default; }
 .rew img { width: 24px; height: 24px; object-fit: contain; }
-#lb-card.single, #ing-card.single { width: min(480px, 100%); }
-#lb-card.single .lb-cols, #ing-card.single .lb-cols { grid-template-columns: minmax(0, 1fr); }
 .nav-parent { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
 .nav-parent.has-current { color: var(--fg); }
 .nav-chev { width: 12px; height: 12px; flex: none; transition: transform .2s; }
@@ -115,32 +113,21 @@ td .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tag .ticon { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
 .chip .ticon { margin-right: 6px; }
 .lb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-#lb-card, #ing-card { width: min(860px, 100%); padding: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
-.lb-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; width: 100%; align-items: stretch; }
+#lb-card, #ing-card { width: min(580px, 100%); padding: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.lb-cols { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
 .lb-info { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; padding-top: 8px; }
-.lb-map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px 22px; border-radius: 14px;
-  border: 1px solid var(--line); min-width: 0;
-  --grid: color-mix(in srgb, var(--line) 45%, transparent);
-  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, color-mix(in srgb, var(--bg) 60%, var(--chip)); }
-.lb-map-ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-.lb-map-ic svg { width: 28px; height: 28px; }
-.lb-map-title { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; }
-.lb-map-note { margin: 0; color: var(--muted); font-size: .88rem; max-width: 32ch; }
-.lb-map-links { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 280px; margin-top: 4px; }
-.map-link { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--surface);
-  font: 700 .9rem var(--body); text-decoration: none; transition: background .15s; }
-.map-link:hover { background: color-mix(in srgb, var(--accent) 82%, white); }
-.map-link svg { width: 15px; height: 15px; }
-.lb-map-more { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px; }
-.lb-map-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.lb-map-other { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.map-chip { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 600 .8rem var(--body); text-decoration: none; transition: background .15s; }
-.map-chip:hover { background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
-.map-copy { align-self: center; border: 0; background: none; color: var(--muted); font: 600 .8rem var(--body); cursor: pointer; padding: 4px 8px; border-radius: 8px; text-decoration: underline; text-underline-offset: 3px; }
-.map-copy:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
-.map-url { display: block; margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--chip); color: var(--fg); font: 500 .74rem/1.4 ui-monospace, Consolas, monospace; user-select: all; }
-.lb-map-src { margin: 6px 0 0; overflow-wrap: anywhere; font-size: .74rem; color: var(--muted); max-width: 34ch; }
-@media (max-width: 720px) { .lb-cols { grid-template-columns: minmax(0, 1fr); } }
+/* item cards: a round map button on the picture's bottom-right corner; a small menu when the item is on several maps */
+#lb-pic, #ing-pic { position: relative; display: inline-block; }
+.pic-map { position: absolute; right: -8px; bottom: -8px; }
+.pic-map-btn { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--surface); background: var(--accent); color: var(--surface); display: grid; place-items: center; cursor: pointer; padding: 0;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .35); transition: background .15s, transform .15s; }
+.pic-map-btn:hover { background: color-mix(in srgb, var(--accent) 82%, white); transform: scale(1.06); }
+.pic-map-btn svg { width: 19px; height: 19px; }
+.pic-map-menu { position: absolute; left: calc(100% + 8px); bottom: 0; z-index: 5; min-width: 190px; padding: 6px; display: flex; flex-direction: column; gap: 2px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+.pic-map-menu button { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 0; background: none; color: var(--fg); font: 700 .88rem var(--body); padding: 8px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.pic-map-menu button:hover, .pic-map-menu button:focus-visible { background: var(--chip); outline: none; }
+.pic-map-menu span { color: var(--muted); font-weight: 600; font-size: .8rem; }
 .lb-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 10px 0 0; width: 100%; text-align: left; font-size: .9rem;
   border-top: 1px solid var(--line); padding-top: 14px; }
 .lb-facts dt { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
@@ -796,12 +783,6 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
           <button class="btn" id="lb-toggle" type="button"></button>
         </div>
       </div>
-      <aside class="lb-map" aria-labelledby="lb-map-title">
-        <div class="lb-map-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></div>
-        <div class="lb-map-title" id="lb-map-title">View on Map</div>
-        <p class="lb-map-note" id="lb-map-note"></p>
-        <div class="lb-map-links" id="lb-map-links"></div>
-      </aside>
     </div>
   </div>
 </div>
@@ -826,12 +807,6 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
         <div class="lb-chips" id="ing-meta"></div>
         <dl class="lb-facts" id="ing-facts"></dl>
       </div>
-      <aside class="lb-map" id="ing-map" aria-labelledby="ing-map-title">
-        <div class="lb-map-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></div>
-        <div class="lb-map-title" id="ing-map-title">View on Map</div>
-        <p class="lb-map-note" id="ing-map-note"></p>
-        <div class="lb-map-links" id="ing-map-links"></div>
-      </aside>
     </div>
   </div>
 </div>
@@ -1359,14 +1334,25 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
 
   // picture viewer
   let lastFocus = null, viewing = null;
-  const ext = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H7"/></svg>';
-  // map links open our Interactive Map page (no "leaves the site" arrow); item pages still open palia.th.gl
-  const link = (cls, url, text) => '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener noreferrer">' + esc(text) + (cls === "map-link" && !/\/maps\//.test(url) ? ext : "") + '</a>';
+  // the map button on an item card's picture: one map opens straight away, several open a small menu (spots from maplinks.json)
+  const MAP_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg>';
+  function mapButton(name) {
+    const ml = MAPLINKS[slug(name)], spots = ml ? ml.spots.filter((p) => p.url) : [];
+    if (!spots.length) return "";
+    const n = (p) => p.count ? p.count + (p.count >= 50 ? "+" : "") + (p.count === 1 ? " spot" : " spots") : "";
+    if (spots.length === 1) return '<div class="pic-map"><button type="button" class="pic-map-btn" data-mapurl="' + esc(spots[0].url) + '" aria-label="' + esc("View on " + spots[0].map + " map") + '" data-tip="' + esc("View on map" + (n(spots[0]) ? " · " + n(spots[0]) : "")) + '">' + MAP_IC + '</button></div>';
+    return '<div class="pic-map"><button type="button" class="pic-map-btn" data-mapmenu aria-label="View on map" aria-haspopup="true" aria-expanded="false" data-tip="View on map">' + MAP_IC + '</button>' +
+      '<div class="pic-map-menu" hidden>' + spots.map((p) => '<button type="button" data-mapurl="' + esc(p.url) + '">' + esc(p.map) + '<span>' + esc(n(p)) + '</span></button>').join("") + '</div></div>';
+  }
+  document.addEventListener("click", (e) => {
+    const go = e.target.closest?.("[data-mapurl]"), menu = e.target.closest?.("[data-mapmenu]");
+    if (go) { tip.hidden = true; closeViewer(); closeIngredient(false); openMap(go.dataset.mapurl); return; }
+    if (menu) { tip.hidden = true; const m = menu.nextElementSibling, open = m.hidden; m.hidden = !open; menu.setAttribute("aria-expanded", open); if (open) m.querySelector("button")?.focus(); return; }
+    document.querySelectorAll(".pic-map-menu:not([hidden])").forEach((m) => { if (!m.parentElement.contains(e.target)) { m.hidden = true; m.previousElementSibling.setAttribute("aria-expanded", "false"); } });
+  });
   function fillViewer(it) {
-    // artifacts have no map spots: show the details on their own
-    const noMap = !!it.page;
-    document.querySelector(".lb-map").hidden = noMap; $("lb-card").classList.toggle("single", noMap); $("lb-goto").hidden = noMap;
-    $("lb-pic").innerHTML = iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
+    $("lb-goto").hidden = !!it.page; // artifacts and relics have their own pages
+    $("lb-pic").innerHTML = (iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>') + (it.page ? "" : mapButton(it.name));
     $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
     $("lb-meta").innerHTML = '<span class="chip-sm">' + typeIcon(it.type) + esc(it.type) + '</span>' + rarityChip(it.rarity) +
       (it.bundle ? '<span class="chip-sm">' + esc(it.bundle) + '</span>' : "") + (iconOf(it) ? "" : '<span class="chip-sm">No picture yet</span>') + (eventOf(it.name) ? evBadge(eventOf(it.name)) : "");
@@ -1380,24 +1366,6 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       (needsBait(it.time) ? '<dt>Time</dt><dd>' + withIcon(timeIcons(it.time), it.time) + '</dd>' : '')) + usedInFacts(it.name);
     $("lb-toggle").textContent = it.done ? "Collected ✓ · Undo" : "Mark as Collected";
     $("lb-toggle").hidden = !col;
-    // map links to palia.th.gl, searched for this item; the item's own area first
-    // map links come from maplinks.json (palia.th.gl item pages and a spot on their map for each item)
-    const ml = MAPLINKS[slug(it.name)];
-    let links, note;
-    if (ml && ml.spots.length) {
-      const n = ml.spots.reduce((a, p) => a + p.count, 0);
-      note = n + (n === 1 ? " spot" : " spots");
-      links = ml.spots.map((p) => link("map-link", p.url, "Open " + p.map + " Map")).join("");
-    } else if (ml) {
-      note = "Not found out in the world";
-      links = link("map-link", ml.db, "Open Item Page");
-    } else {
-      const m = MAPS_BY_REGION[it.region] || "Kilima Village";
-      note = "No spots yet";
-      links = link("map-link", "https://palia.th.gl/maps/" + encodeURIComponent(m), "Open " + m + " Map");
-    }
-    $("lb-map-note").textContent = note;
-    $("lb-map-links").innerHTML = links;
   }
   const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot", Elderwood: "Elderwood", "Royal Highlands": "Royal Highlands" };
   let MAPLINKS = {};
@@ -1414,31 +1382,6 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     const t = e.target.closest("[data-toggle]"); if (t) { toggleDone(t.dataset.toggle); return; }
     const o = e.target.closest("[data-open]"); if (o) openViewer(o.dataset.open);
   });
-  // Map links: try opening a new tab ourselves; if the viewer blocks it, show the link ready to copy
-  const showLink = (url, why, pane) => {
-    const note = pane.querySelector(".lb-map-note");
-    note.innerHTML = esc(why) + '<span class="map-url">' + esc(url) + '</span>';
-    const r = document.createRange(); r.selectNodeContents(note.querySelector(".map-url")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-  };
-  const mapClick = (e) => {
-    const pane = e.currentTarget, copy = e.target.closest("#lb-map-copy");
-    if (copy) {
-      const url = copy.dataset.url;
-      try { navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied! Paste it in your browser"; setTimeout(() => { copy.textContent = "Copy link"; }, 2200); },
-        () => showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ", pane)); }
-      catch (_) { showLink(url, "Copying was blocked. Select the link below and press Ctrl+C: ", pane); }
-      return;
-    }
-    const link = e.target.closest("a.map-link, a.map-chip"); if (!link) return;
-    e.preventDefault();
-    // palia.th.gl maps open on our Interactive Map page; anything else (item pages) in a new tab
-    if (/^https:\/\/palia\.th\.gl\/maps\//.test(link.href)) { closeViewer(); closeIngredient(false); openMap(link.href); return; }
-    let w = null;
-    try { w = window.open(link.href, "_blank"); } catch (_) {}
-    if (w) { try { w.opener = null; } catch (_) {} }
-    else showLink(link.href, "This view can't open other websites. Copy the link below into your browser: ", pane);
-  };
-  document.querySelectorAll(".lb-map").forEach((m) => m.addEventListener("click", mapClick));
   $("lb-goto").addEventListener("click", () => {
     const it = state.items.find((i) => i.id === viewing); closeViewer();
     if (it && (it.page === "artifacts" || it.page === "relics")) {
@@ -1458,7 +1401,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     if ($("ing").hidden) ingFocus = document.activeElement;
     const k = (() => { let s = slug(name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
     const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || (cat ? itPic(cat) : "") || "";
-    $("ing-pic").innerHTML = gsrc ? '<img src="' + esc(gsrc) + '" alt="' + esc(name) + '">' : '<span class="ph">?</span>';
+    $("ing-pic").innerHTML = (gsrc ? '<img src="' + esc(gsrc) + '" alt="' + esc(name) + '">' : '<span class="ph">?</span>') + mapButton(name);
     $("ing-name").textContent = g.name || name;
     // relic ingredients: how many you need; villager gifts: who it's for
     $("ing-need").innerHTML = qty ? "Need <b>×" + esc(qty) + "</b>" + (owner ? " for " + esc(owner) : "") : owner ? "Gift for <b>" + esc(owner) + "</b>" + (love ? " · " + HEART + " Loved" : "") : "";
@@ -1474,15 +1417,6 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       (Array.isArray(g.madeFrom) && g.madeFrom.length ? "<dt>Made From</dt><dd>" + ingList(g.madeFrom, false) + "</dd>" : "") +
       (g.details ? "<dt>How to Get</dt><dd>" + esc(g.details) + "</dd>" : !(cat && cat.desc) ? "<dt>How to Get</dt><dd>No details for this one yet.</dd>" : "") +
       (cat && cat.desc ? "<dt>Description</dt><dd>" + esc(cat.desc) + "</dd>" : "") + usedInFacts(g.name || name);
-    // map pane for things you can gather, catch or hunt out in the world (spots from maplinks.json)
-    const ml = MAPLINKS[slug(name)], spots = ml ? ml.spots : [];
-    $("ing-map").hidden = !spots.length; $("ing-card").classList.toggle("single", !spots.length);
-    if (spots.length) {
-      const n = spots.reduce((a, p) => a + (p.count || 0), 0), more = spots.some((p) => p.count == null || p.count >= 50);
-      const count = n ? n + (more ? "+" : "") + (n === 1 && !more ? " spot" : " spots") : "Marked on the map";
-      $("ing-map-note").textContent = (ml.via ? "From " + ml.via + " · " : "") + count;
-      $("ing-map-links").innerHTML = spots.map((p) => link("map-link", p.url, "Open " + p.map + " Map")).join("");
-    }
     $("ing").hidden = false; $("ing-card").focus({ preventScroll: true });
   }
   function closeIngredient(refocus = true) { $("ing").hidden = true; if (refocus) ingFocus?.focus?.(); }
