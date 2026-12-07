@@ -42,6 +42,11 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .nav-item:hover { background: var(--chip); color: var(--fg); }
 .nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
 .main { min-width: 0; }
+/* Search start screen: a Palia landscape behind the logo and search box (only there) */
+.main.bg-home { background: linear-gradient(180deg, rgb(17 19 23 / .15) 0%, rgb(17 19 23 / .35) 55%, rgb(17 19 23 / .85) 100%), url("search-bg.webp") center 70% / cover no-repeat, var(--bg); }
+.main.bg-home .s-hint { color: #d5dbe4; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+.main.bg-home .s-logo { filter: drop-shadow(0 8px 24px rgb(0 0 0 / .45)); }
+.main.bg-home .s-form { background: rgb(24 27 32 / .82); border-color: rgb(255 255 255 / .14); backdrop-filter: blur(8px); box-shadow: 0 12px 40px rgb(0 0 0 / .35); }
 .nav-item { display: flex; align-items: center; gap: 10px; }
 .nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag { flex: none; }
@@ -1605,7 +1610,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     }).join("");
     S.shown = list;
   }
-  function showSearchView(v) { $("s-home").hidden = v !== "home"; $("s-loading").hidden = v !== "loading"; $("s-results").hidden = v !== "results"; }
+  // the landscape background shows only on the Search start screen
+  function syncSearchBg() { const onSearch = !location.hash || location.hash === "#search"; document.querySelector(".main").classList.toggle("bg-home", onSearch && !$("s-home").hidden); }
+  window.addEventListener("hashchange", syncSearchBg);
+  function showSearchView(v) { setTimeout(syncSearchBg, 0); $("s-home").hidden = v !== "home"; $("s-loading").hidden = v !== "loading"; $("s-results").hidden = v !== "results"; }
   let searchTimer = null;
   $("s-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1627,6 +1635,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     const o = S.shown[+tr.dataset.sid].open;
     if (o.item) openViewer(o.item); else if (o.vil) openVillager(o.vil); else if (o.ing) openIngredient(o.ing);
   });
+  syncSearchBg();
   document.querySelector('.nav-item[data-page="search"]').addEventListener("click", () => { if (location.hash === "#search" || !location.hash) { showSearchView("home"); setTimeout(() => $("s-q").focus(), 0); } });
 
   // ---- Items: everything in catalog.json, A to Z, with the storage chest's tabs as filters.
