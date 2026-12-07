@@ -450,6 +450,38 @@ col.c-sused { width: 30%; }
 .pick-btn { font: inherit; font-family: var(--display); font-size: 1.2rem; font-weight: 700; padding: 18px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; transition: background .15s; }
 .pick-btn:hover { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Items: every item A to Z, narrowed by storage tab and a search box */
+.it-bar { display: flex; flex-direction: column; gap: 12px; }
+.it-bar input[type=search] { font: 600 .95rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 360px; max-width: 100%; }
+.it-bar input[type=search]:focus { outline: none; border-color: var(--accent); }
+.it-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.chip-ev[aria-pressed="true"] { background: #2b2440; color: #c9b6ff; border-color: #8e78d6; }
+.ev { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px 2px 6px; border-radius: 99px; background: #2b2440; color: #c9b6ff; font-size: .7rem; font-weight: 700; vertical-align: 2px; cursor: default; }
+.ev svg { width: 11px; height: 11px; }
+.chip .ev-ic { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; }
+col.c-iwhere { width: 34%; } col.c-iused { width: 30%; }
+.it-where { color: var(--fg); font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.it-sub { display: none; }
+tr.letter td { background: var(--chip); font-family: var(--display); font-size: .9rem; padding: 4px 14px; color: var(--muted); letter-spacing: .08em; }
+#it-rows tr[data-iid] { cursor: pointer; }
+#it-rows tr[data-iid] td { transition: background .12s; }
+#it-rows tr[data-iid]:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+#it-rows td.pic img { background: var(--chip); }
+.it-note { margin: 0; color: var(--muted); font-size: .82rem; }
+/* phones: picture, name and where; used-in lives in the item card */
+@media (max-width: 640px) {
+  #page-items table { min-width: 0; table-layout: auto; }
+  #page-items col.c-item, #page-items col.c-iwhere, #page-items col.c-iused { width: auto; }
+  #page-items col.c-pic { width: 68px; }
+  #page-items td .name { white-space: normal; }
+  #page-items .tag { white-space: nowrap; }
+  #page-items .c-iwhere, #page-items .c-iused, #page-items .it-wc, #page-items .it-uc { display: none; }
+  .it-sub { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #page-items td { padding: 10px; }
+  .it-cats { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .it-cats::-webkit-scrollbar { display: none; }
+  .it-cats .chip { flex: none; }
+}
 </style>
 
 <div class="app">
@@ -457,6 +489,7 @@ col.c-sused { width: 30%; }
   <div class="brand"><img src="logo.webp" alt="Palia Tracker" width="240" height="80"></div>
   <nav class="nav" aria-label="Pages">
     <a href="#search" class="nav-item" data-page="search"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="m12.8 12.8 4 4"/></svg><span class="nav-txt">Search</span></a>
+    <a href="#items" class="nav-item" data-page="items"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg><span class="nav-txt">Items</span></a>
     <a href="#weekly-gifts" class="nav-item" data-page="weekly-gifts"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="14" height="3.5" rx="1"/><path d="M4.5 11v5.5h11V11M10 7.5v9"/><path d="M10 7.5C8.8 4.6 5.6 4 5.6 6c0 1.3 2.3 1.5 4.4 1.5zM10 7.5c1.2-2.9 4.4-3.5 4.4-1.5 0 1.3-2.3 1.5-4.4 1.5z"/></svg><span class="nav-txt">Weekly Gifts</span></a>
     <a href="#kilima-bundles" class="nav-item" data-page="kilima-bundles"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.2 10 3.5l6.8 5.7"/><path d="M5 8v8.5h3.8v-4.6h2.4v4.6H15V8"/></svg><span class="nav-txt">Kilima Bundles</span></a>
     <button class="nav-item nav-parent" id="nav-artifacts" type="button" aria-expanded="true" aria-controls="nav-artifacts-sub"><svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3h5M8.2 3v2.2C5.6 6.3 4.5 8.6 4.5 11c0 3.2 2.4 6 5.5 6s5.5-2.8 5.5-6c0-2.4-1.1-4.7-3.7-5.8V3"/><path d="M5 10.5h10"/></svg><span class="nav-txt">Artifacts</span><svg class="nav-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
@@ -525,6 +558,22 @@ col.c-sused { width: 30%; }
       </table>
     </div>
   </section>
+</div>
+
+<div class="wrap page" id="page-items" hidden>
+  <header><div class="title-row"><h1>Items</h1><span class="count" id="it-count"></span></div></header>
+  <div class="it-bar">
+    <input type="search" id="it-q" placeholder="Search Item, Place or Villager…" aria-label="Search items">
+    <div class="it-cats" id="it-cats" aria-label="Storage tab"></div>
+  </div>
+  <div class="table-box">
+    <table>
+      <colgroup><col class="c-pic"><col class="c-item"><col class="c-iwhere"><col class="c-iused"></colgroup>
+      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th class="it-wc">Where to Get</th><th class="it-uc">Used In</th></tr></thead>
+      <tbody id="it-rows"><tr><td colspan="4" class="empty">Loading the items…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="it-note">Tabs match the storage chest in game. Tap an item for full details.</p>
 </div>
 
 <div class="wrap page" id="page-weekly-gifts" hidden>
@@ -896,7 +945,7 @@ col.c-sused { width: 30%; }
   }
 
   function render() {
-    renderArtGroups(); renderGifts(); if (typeof renderSearch === "function") renderSearch();
+    renderArtGroups(); renderGifts(); if (typeof renderSearch === "function") renderSearch(); if (typeof renderItems === "function") renderItems();
     const scope = inBundle();
     const total = scope.length, done = scope.filter((i) => i.done).length;
     $("count").textContent = done + "/" + total;
@@ -1005,7 +1054,7 @@ col.c-sused { width: 30%; }
   }
   $("nav-relics").addEventListener("click", () => setRelicsOpen($("nav-relics-sub").hidden));
   try { if (localStorage.getItem("navRelics") === "0") setRelicsOpen(false); } catch (_) {}
-  const PAGES = ["search", "weekly-gifts", "kilima-bundles", "winters-wonder", "elderwood-artifacts", "highlands-artifacts", "elderwood-relics", "highlands-relics"];
+  const PAGES = ["search", "items", "weekly-gifts", "kilima-bundles", "winters-wonder", "elderwood-artifacts", "highlands-artifacts", "elderwood-relics", "highlands-relics"];
   const TABLE_TITLES = { "kilima-bundles": "Kilima Bundles", "elderwood-artifacts": "Elderwood Artifacts", "highlands-artifacts": "Royal Highlands Artifacts", "elderwood-relics": "Elderwood Relics", "highlands-relics": "Royal Highlands Relics" };
   function route() {
     const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
@@ -1185,6 +1234,7 @@ col.c-sused { width: 30%; }
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(document.activeElement?.tagName || "") || !$("lb").hidden || !$("ing").hidden || !$("vil").hidden) return;
     e.preventDefault(); if (location.hash === "#weekly-gifts") { $("vg-q").focus(); return; }
+    if (location.hash === "#items") { $("it-q").focus(); return; }
     if (!location.hash || location.hash === "#search") { ($("s-results").hidden ? $("s-q") : $("s-in")).focus(); return; }
     if (location.hash !== "#kilima-bundles") location.hash = "kilima-bundles"; setTimeout(() => $("q").focus(), 0);
   });
@@ -1210,7 +1260,7 @@ col.c-sused { width: 30%; }
     $("lb-pic").innerHTML = iconOf(it) ? '<img src="' + esc(iconOf(it)) + '" alt="' + esc(it.name) + '">' : '<span class="ph">?</span>';
     $("lb-name").textContent = it.name + (it.qty > 1 ? " ×" + it.qty : "");
     $("lb-meta").innerHTML = '<span class="chip-sm">' + typeIcon(it.type) + esc(it.type) + '</span>' + rarityChip(it.rarity) +
-      (it.bundle ? '<span class="chip-sm">' + esc(it.bundle) + '</span>' : "") + (iconOf(it) ? "" : '<span class="chip-sm">No picture yet</span>');
+      (it.bundle ? '<span class="chip-sm">' + esc(it.bundle) + '</span>' : "") + (iconOf(it) ? "" : '<span class="chip-sm">No picture yet</span>') + (eventOf(it.name) ? evBadge(eventOf(it.name)) : "");
     const loc = [it.region, needsBait(it.location) ? it.location : ""].filter(Boolean).join(" · ");
     const dash = '<span class="dim">—</span>';
     $("lb-facts").innerHTML =
@@ -1292,16 +1342,18 @@ col.c-sused { width: 30%; }
   function openIngredient(name, qty, owner, love) {
     const rel = relicNamed(name);
     if (rel) { closeIngredient(false); openViewer(rel.id); return; }
-    const g = INGS[slug(name)] || GIFTS[slug(name)] || { name };
+    const cat = IT && IT.byKey && IT.byKey[slug(name)];
+    const g = INGS[slug(name)] || GIFTS[slug(name)] || (cat ? { name: cat.name, type: cat.type, rarity: cat.rarity, location: cat.where, details: cat.details } : { name });
     if ($("ing").hidden) ingFocus = document.activeElement;
     const k = (() => { let s = slug(name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
-    const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || "";
+    const gsrc = ICONS.has(k) ? "icons/" + k + ".png" : PACK[k] || (VIL.icons && VIL.icons[k]) || (cat && cat.img) || "";
     $("ing-pic").innerHTML = gsrc ? '<img src="' + esc(gsrc) + '" alt="' + esc(name) + '">' : '<span class="ph">?</span>';
     $("ing-name").textContent = g.name || name;
     // relic ingredients: how many you need; villager gifts: who it's for
     $("ing-need").innerHTML = qty ? "Need <b>×" + esc(qty) + "</b>" + (owner ? " for " + esc(owner) : "") : owner ? "Gift for <b>" + esc(owner) + "</b>" + (love ? " · " + HEART + " Loved" : "") : "";
     $("ing-need").hidden = !qty && !owner;
-    $("ing-meta").innerHTML = (g.type ? '<span class="chip-sm">' + typeIcon(g.type) + esc(g.type) + "</span>" : "") + rarityChip(g.rarity);
+    const evName = typeof eventOf === "function" ? eventOf(g.name || name) : "";
+    $("ing-meta").innerHTML = (g.type ? '<span class="chip-sm">' + typeIcon(g.type) + esc(g.type) + "</span>" : "") + rarityChip(g.rarity) + (evName ? evBadge(evName) : "");
     const dash = '<span class="dim">—</span>', isCritter = g.type === "Fish" || g.type === "Bug";
     $("ing-facts").innerHTML =
       "<dt>Where</dt><dd>" + (g.location ? esc(g.location) : dash) + "</dd>" +
@@ -1384,25 +1436,35 @@ col.c-sused { width: 30%; }
   }
 
   // where something is used: its bundle or set, relic and recipe ingredients, villagers who love, want or like it
-  function usedIn(name) {
-    const n = norm(name), out = [], same = (x) => norm(x) === n;
+  // Built in one pass over everything and reused until the data behind it changes (the Items page asks for hundreds of names at once).
+  let usedIdx = null, usedKey = [];
+  function usedIndex() {
+    const key = [state.items, VIL, WEEK, INGS];
+    if (usedIdx && key.every((k, i) => k === usedKey[i])) return usedIdx;
+    const idx = new Map(), put = (name, e) => { const k = norm(name); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(e); };
     state.items.forEach((it) => {
       if (it.page === "villagers") return;
-      if (same(it.name)) {
-        if (!it.page && it.bundle) out.push({ label: it.bundle, sub: "Kilima Bundles", nav: "bundle:" + it.bundle });
-        else if (it.page === "artifacts") out.push({ label: it.bundle + (it.collection ? " · " + it.collection : ""), sub: PAGE_TITLE(it), nav: "page:" + it.id });
-        else if (it.page === "relics") out.push({ label: it.bundle + " line", sub: PAGE_TITLE(it), nav: "page:" + it.id });
-      }
-      const g = hasIng(it) && it.ingredients.find((x) => same(x.name));
-      if (g) out.push({ label: it.name, sub: (it.page === "relics" ? "Relic" : "Recipe") + " · needs ×" + g.qty, nav: "item:" + it.id });
+      if (!it.page && it.bundle) put(it.name, { label: it.bundle, sub: "Kilima Bundles", nav: "bundle:" + it.bundle });
+      else if (it.page === "artifacts") put(it.name, { label: it.bundle + (it.collection ? " · " + it.collection : ""), sub: PAGE_TITLE(it), nav: "page:" + it.id });
+      else if (it.page === "relics") put(it.name, { label: it.bundle + " line", sub: PAGE_TITLE(it), nav: "page:" + it.id });
+      if (hasIng(it)) { const seen = new Set(); it.ingredients.forEach((g) => { const k = norm(g.name); if (seen.has(k)) return; seen.add(k);
+        put(g.name, { label: it.name, sub: (it.page === "relics" ? "Relic" : "Recipe") + " · needs ×" + g.qty, nav: "item:" + it.id }); }); }
     });
+    // crafted materials (Gold Bar from Gold Ore…)
+    Object.values(INGS || {}).forEach((r) => (Array.isArray(r.madeFrom) ? r.madeFrom : []).forEach((g) => {
+      if (norm(g.name) !== norm(r.name)) put(g.name, { label: r.name, sub: "Crafting · needs ×" + g.qty, nav: "ing:" + r.name }); }));
+    // each villager once per gift: loves, then this week's wants, then likes
     (VIL.villagers || []).forEach((v) => {
-      const wants = (WEEK && WEEK.wants[v.name]) || [];
-      if ((v.loves || []).some((x) => same(x.name))) out.push({ label: v.name, sub: "Loves it", nav: "vil:" + v.id });
-      else if (wants.some((x) => same(x.name))) out.push({ label: v.name, sub: "Wants it this week", nav: "vil:" + v.id });
-      else if (Object.values(v.likes || {}).some((list) => list.some(same))) out.push({ label: v.name, sub: "Likes it", nav: "vil:" + v.id });
+      const subs = new Map(), mark = (n, s) => { const k = norm(n); if (!subs.has(k)) subs.set(k, [n, s]); };
+      (v.loves || []).forEach((x) => mark(x.name, "Loves it"));
+      ((WEEK && WEEK.wants[v.name]) || []).forEach((x) => mark(x.name, "Wants it this week"));
+      Object.values(v.likes || {}).forEach((list) => list.forEach((n) => mark(n, "Likes it")));
+      subs.forEach(([n, s]) => put(n, { label: v.name, sub: s, nav: "vil:" + v.id }));
     });
-    return out;
+    usedIdx = idx; usedKey = key; return idx;
+  }
+  function usedIn(name) {
+    return (usedIndex().get(norm(name)) || []).slice();
   }
   function usedInFacts(name) {
     const u = usedIn(name);
@@ -1416,6 +1478,7 @@ col.c-sused { width: 30%; }
     if (k === "bundle") goToTable({ bundle: id, tab: "all" });
     else if (k === "item") openViewer(id);
     else if (k === "vil") openVillager(id);
+    else if (k === "ing") openIngredient(id);
     else if (k === "page") {
       const it = state.items.find((x) => x.id === id); if (!it) return;
       const target = pageOfItem(it);
@@ -1475,6 +1538,67 @@ col.c-sused { width: 30%; }
     if (o.item) openViewer(o.item); else if (o.vil) openVillager(o.vil); else if (o.ing) openIngredient(o.ing);
   });
   document.querySelector('.nav-item[data-page="search"]').addEventListener("click", () => { if (location.hash === "#search" || !location.hash) { showSearchView("home"); setTimeout(() => $("s-q").focus(), 0); } });
+
+  // ---- Items: everything in catalog.json, A to Z, with the storage chest's tabs as filters.
+  // catalog.json is built by tools/items/build_catalog.py; "Used In" comes from usedIn() like everywhere else.
+  var IT = { q: "", cat: "", ev: false, data: null, rows: [] }; // var: render() can run before this line
+  const STAR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.4 3.1 3.3.3-2.5 2.2.8 3.3L6 8.2 3 9.9l.8-3.3L1.3 4.4l3.3-.3z" fill="currentColor"/></svg>';
+  function eventOf(name) { const e = IT.data && IT.byKey && IT.byKey[slug(name)]; return (e && e.event) || ""; }
+  function evBadge(ev) { return '<span class="ev" data-tip="' + esc("Limited time: " + ev + " event") + '" title="' + esc(ev + " event") + '">' + STAR + 'Event</span>'; }
+  const itPic = (e) => e.icon ? "icons/" + e.icon + ".png" : e.img || "";
+  function loadItems() {
+    if (IT.data || IT.loading) return; IT.loading = true;
+    fetch("catalog.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+      IT.data = d; IT.byKey = {}; d.items.forEach((e) => { IT.byKey[slug(e.name)] = e; }); renderItems();
+    }).catch(() => { IT.loading = false; $("it-rows").innerHTML = '<tr><td colspan="4" class="empty">Couldn\'t load the items. Refresh to try again.</td></tr>'; });
+  }
+  function renderItems() {
+    if (!IT.data || location.hash !== "#items") return;
+    const all = IT.data.items, words = wordsOf(IT.q), phrase = words.join(" ");
+    // search looks at the name, tab, where to get it, its event and where it's used (so "Hassian" finds his gifts)
+    const hit = (e) => { if (!words.length) return true;
+      if (!e.hay) e.hay = norm([e.name, e.cat, e.where, e.event, e.event ? "event" : ""].join(" "));
+      if (scoreOf(e, words, phrase)) return true;
+      const u = usedIn(e.name); if (!u.length) return false;
+      const h = norm(u.map((x) => x.label).join(" ")); return words.every((w) => h.includes(w)); };
+    const found = all.filter(hit), inTab = (e) => !IT.cat || e.cat === IT.cat, inEv = (e) => !IT.ev || !!e.event;
+    const tabs = IT.data.tabs.filter((t) => found.some((e) => e.cat === t && inEv(e)));
+    const chip = (v, label, n) => '<button class="chip" data-icat="' + esc(v) + '" aria-pressed="' + (IT.cat === v) + '">' + esc(label) + '<span class="n">' + n + '</span></button>';
+    $("it-cats").innerHTML = chip("", "All", found.filter(inEv).length) + tabs.map((t) => chip(t, t, found.filter((e) => e.cat === t && inEv(e)).length)).join("") +
+      '<button class="chip chip-ev" data-iev="1" aria-pressed="' + IT.ev + '" title="Only items you can get during limited-time events"><svg class="ev-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.4 3.1 3.3.3-2.5 2.2.8 3.3L6 8.2 3 9.9l.8-3.3L1.3 4.4l3.3-.3z" fill="currentColor"/></svg>Event<span class="n">' + found.filter((e) => e.event && inTab(e)).length + '</span></button>';
+    const list = found.filter((e) => inTab(e) && inEv(e));
+    $("it-count").textContent = list.length + (list.length === 1 ? " item" : " items");
+    IT.rows = list;
+    if (!list.length) { $("it-rows").innerHTML = '<tr><td colspan="4" class="empty">' + emptyState("search", "No items match. Try another word or tab.") + '</td></tr>'; return; }
+    let html = "", letter = null;
+    list.forEach((e, i) => {
+      const L = /[a-z]/i.test(e.name[0]) ? e.name[0].toUpperCase() : "#";
+      if (L !== letter) { letter = L; html += '<tr class="letter"><td colspan="4">' + L + '</td></tr>'; }
+      const pic = itPic(e), u = usedIn(e.name);
+      const used = u.length ? '<span class="s-used"><b>' + esc(u[0].label) + '</b>' + (u[1] ? ", " + esc(u[1].label) : "") + (u.length > 2 ? " +" + (u.length - 2) + " more" : "") + '</span>' : '<span class="dim">—</span>';
+      html += '<tr data-iid="' + i + '">' +
+        '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy" decoding="async">' : '<span class="ph">?</span>') + '</td>' +
+        '<td><div class="name">' + esc(e.name) + (e.event ? evBadge(e.event) : "") + '</div><span class="tag ' + typeClass(e.type || "") + '">' + esc(e.cat) + '</span>' + (e.rarity ? " " + rarityChip(e.rarity) : "") +
+        '<span class="it-sub">' + (e.where ? esc(e.where) : "") + '</span></td>' +
+        '<td class="it-wc">' + (e.where ? '<span class="it-where" title="' + esc(e.where) + '">' + esc(e.where) + '</span>' : '<span class="dim">—</span>') + '</td>' +
+        '<td class="it-uc">' + used + '</td></tr>';
+    });
+    $("it-rows").innerHTML = html;
+  }
+  $("it-q").addEventListener("input", (e) => { IT.q = e.target.value; renderItems(); });
+  $("it-cats").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-icat]"), v = e.target.closest("[data-iev]");
+    if (c) { IT.cat = c.dataset.icat; renderItems(); } else if (v) { IT.ev = !IT.ev; renderItems(); }
+  });
+  $("it-rows").addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-iid]"); if (!tr) return; tip.hidden = true;
+    const o = IT.rows[+tr.dataset.iid].open || "", i = o.indexOf(":"), k = o.slice(0, i), id = o.slice(i + 1);
+    if (k === "item") openViewer(id); else openIngredient(id || IT.rows[+tr.dataset.iid].name);
+  });
+  const itemsRoute = () => { if (location.hash === "#items") { loadItems(); renderItems(); } };
+  window.addEventListener("hashchange", itemsRoute); itemsRoute();
+  // the item cards can show the Event badge on any page
+  setTimeout(loadItems, 1500);
 
   // voice: Chrome's speech recognition types what you say into the box (you still press Search)
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
