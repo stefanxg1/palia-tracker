@@ -467,12 +467,16 @@ col.c-sused { width: 30%; }
 .pick-btn:hover { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* Events: sidebar section, then one page per event with tabs */
+#ev-name.has-logo { line-height: 0; }
+#page-event .title-row { align-items: center; }
+.ev-logo { display: block; height: 104px; width: auto; max-width: 100%; margin: -6px 0 -4px -6px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
+@media (max-width: 640px) { .ev-logo { height: 72px; } }
 .nav-events { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .nav-label { padding: 2px 10px 6px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .nav-tag.ev-live { display: inline-flex; align-items: center; gap: 5px; color: var(--crop); background: var(--crop-bg); border-color: transparent; }
 .nav-tag.ev-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--crop); }
 @media (prefers-reduced-motion: no-preference) { .nav-tag.ev-live i { animation: ev-pulse 2s ease-in-out infinite; } @keyframes ev-pulse { 50% { opacity: .35; } } }
-.ev-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.ev-title { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ev-when { color: var(--muted); font-weight: 600; font-size: .92rem; }
 .ev-when b { color: var(--fg); }
 #ev-root { display: flex; flex-direction: column; gap: 16px; }
@@ -1795,7 +1799,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     if (!EV) return;
     const d = EV.data[EV.id]; if (!d || location.hash.slice(1) !== "event-" + EV.id) return;
     const st = evStatus(d), done = evDone(), on = (k) => done.includes(k), now = Date.now();
-    $("ev-name").textContent = st === "past" ? d.name + " " + d.year : d.name;
+    // the event's own logo stands in for the title (the heading keeps the name for screen readers)
+    const title = st === "past" ? d.name + " " + d.year : d.name;
+    $("ev-name").innerHTML = d.logo ? '<img class="ev-logo" src="' + esc(d.logo) + '" alt="' + esc(title) + '" width="1000" height="330">' : esc(title);
+    $("ev-name").classList.toggle("has-logo", !!d.logo);
     const daysLeft = d.end ? Math.ceil((Date.parse(d.end) - now) / EV_DAY) : null;
     $("ev-when").innerHTML = st === "soon" ? "Starts " + esc(new Date(d.start).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })) :
       st === "past" ? esc(evFmt(d.start, true) + " – " + evFmt(d.end, true)) + " · Ended" :
