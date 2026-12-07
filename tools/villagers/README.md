@@ -9,4 +9,4 @@ python tools/villagers/fetch_weekly.py work    # this week's wants from palia.th
 python tools/villagers/build.py work .         # writes villagers.json, weekly.json, new icons
 ```
 
-Then publish `weekly.json`, `villagers.json`, `icons/index.json` and any new icons to both artifacts.
+This runs by itself every Monday after the reset (`.github/workflows/weekly-gifts.yml`, GitHub Actions). To run it now: Actions → Refresh weekly gifts → Run workflow.

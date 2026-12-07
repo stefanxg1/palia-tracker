@@ -9,9 +9,6 @@ on:
     - cron: "20 7 * * 1"
     - cron: "20 13 * * 1"
   workflow_dispatch:
-  push:
-    branches: [weekly-refresh]
-    paths: [".github/workflows/weekly-gifts.yml"]
 
 permissions:
   contents: write
