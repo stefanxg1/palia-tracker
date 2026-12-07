@@ -455,11 +455,14 @@ col.c-sused { width: 30%; }
 .it-bar input[type=search] { font: 600 .95rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 360px; max-width: 100%; }
 .it-bar input[type=search]:focus { outline: none; border-color: var(--accent); }
 .it-cats { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip.chip-ev[aria-pressed="true"] { background: #2b2440; color: #c9b6ff; border-color: #8e78d6; }
-.ev { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px 2px 6px; border-radius: 99px; background: #2b2440; color: #c9b6ff; font-size: .7rem; font-weight: 700; vertical-align: 2px; cursor: default; }
-.ev svg { width: 11px; height: 11px; }
-.chip .ev-ic { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; }
-col.c-iwhere { width: 34%; } col.c-iused { width: 30%; }
+/* event items: a gold star after the name, the event on hover */
+.ev { display: inline-flex; align-items: center; margin-left: 6px; color: #f4bd5c; vertical-align: -1px; cursor: default; }
+.ev svg { width: 15px; height: 15px; filter: drop-shadow(0 0 4px rgb(244 189 92 / .35)); }
+.lb-chips .ev { margin-left: 0; }
+.chip .ev-ic { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; color: #f4bd5c; }
+.chip.chip-ev[aria-pressed="true"] { background: #3a2a12; color: #f4bd5c; border-color: #b98a3a; }
+col.c-irar { width: 140px; } col.c-iwhere { width: 30%; } col.c-iused { width: 28%; }
+.it-rar-m { display: none; }
 .it-where { color: var(--fg); font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .it-sub { display: none; }
 tr.letter td { background: var(--chip); font-family: var(--display); font-size: .9rem; padding: 4px 14px; color: var(--muted); letter-spacing: .08em; }
@@ -475,7 +478,8 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   #page-items col.c-pic { width: 68px; }
   #page-items td .name { white-space: normal; }
   #page-items .tag { white-space: nowrap; }
-  #page-items .c-iwhere, #page-items .c-iused, #page-items .it-wc, #page-items .it-uc { display: none; }
+  #page-items .c-iwhere, #page-items .c-iused, #page-items .c-irar, #page-items .it-wc, #page-items .it-uc, #page-items .it-rc { display: none; }
+  .it-rar-m { display: inline-flex; margin-left: 4px; }
   .it-sub { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #page-items td { padding: 10px; }
   .it-cats { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
@@ -568,9 +572,9 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   </div>
   <div class="table-box">
     <table>
-      <colgroup><col class="c-pic"><col class="c-item"><col class="c-iwhere"><col class="c-iused"></colgroup>
-      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th class="it-wc">Where to Get</th><th class="it-uc">Used In</th></tr></thead>
-      <tbody id="it-rows"><tr><td colspan="4" class="empty">Loading the items…</td></tr></tbody>
+      <colgroup><col class="c-pic"><col class="c-item"><col class="c-irar"><col class="c-iwhere"><col class="c-iused"></colgroup>
+      <thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th class="it-rc">Rarity</th><th class="it-wc">Where to Get</th><th class="it-uc">Used In</th></tr></thead>
+      <tbody id="it-rows"><tr><td colspan="5" class="empty">Loading the items…</td></tr></tbody>
     </table>
   </div>
   <p class="it-note">Tabs match the storage chest in game. Tap an item for full details.</p>
@@ -1461,6 +1465,9 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
       Object.values(v.likes || {}).forEach((list) => list.forEach((n) => mark(n, "Likes it")));
       subs.forEach(([n, s]) => put(n, { label: v.name, sub: s, nav: "vil:" + v.id }));
     });
+    // bundles, relics and recipes first; then villagers who love it, want it this week, like it
+    const RANK = { "Loves it": 1, "Wants it this week": 2, "Likes it": 3 };
+    idx.forEach((list) => list.sort((a, b) => (RANK[a.sub] || 0) - (RANK[b.sub] || 0)));
     usedIdx = idx; usedKey = key; return idx;
   }
   function usedIn(name) {
@@ -1544,13 +1551,13 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
   var IT = { q: "", cat: "", ev: false, data: null, rows: [] }; // var: render() can run before this line
   const STAR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.4 3.1 3.3.3-2.5 2.2.8 3.3L6 8.2 3 9.9l.8-3.3L1.3 4.4l3.3-.3z" fill="currentColor"/></svg>';
   function eventOf(name) { const e = IT.data && IT.byKey && IT.byKey[slug(name)]; return (e && e.event) || ""; }
-  function evBadge(ev) { return '<span class="ev" data-tip="' + esc("Limited time: " + ev + " event") + '" title="' + esc(ev + " event") + '">' + STAR + 'Event</span>'; }
+  function evBadge(ev) { return '<span class="ev" role="img" aria-label="' + esc(ev + " event item") + '" data-tip="' + esc("Event item · " + ev) + '">' + STAR + '</span>'; }
   const itPic = (e) => e.icon ? "icons/" + e.icon + ".png" : e.img || "";
   function loadItems() {
     if (IT.data || IT.loading) return; IT.loading = true;
     fetch("catalog.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
       IT.data = d; IT.byKey = {}; d.items.forEach((e) => { IT.byKey[slug(e.name)] = e; }); renderItems();
-    }).catch(() => { IT.loading = false; $("it-rows").innerHTML = '<tr><td colspan="4" class="empty">Couldn\'t load the items. Refresh to try again.</td></tr>'; });
+    }).catch(() => { IT.loading = false; $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the items. Refresh to try again.</td></tr>'; });
   }
   function renderItems() {
     if (!IT.data || location.hash !== "#items") return;
@@ -1569,17 +1576,19 @@ tr.letter td { background: var(--chip); font-family: var(--display); font-size: 
     const list = found.filter((e) => inTab(e) && inEv(e));
     $("it-count").textContent = list.length + (list.length === 1 ? " item" : " items");
     IT.rows = list;
-    if (!list.length) { $("it-rows").innerHTML = '<tr><td colspan="4" class="empty">' + emptyState("search", "No items match. Try another word or tab.") + '</td></tr>'; return; }
+    if (!list.length) { $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">' + emptyState("search", "No items match. Try another word or tab.") + '</td></tr>'; return; }
     let html = "", letter = null;
     list.forEach((e, i) => {
       const L = /[a-z]/i.test(e.name[0]) ? e.name[0].toUpperCase() : "#";
-      if (L !== letter) { letter = L; html += '<tr class="letter"><td colspan="4">' + L + '</td></tr>'; }
+      if (L !== letter) { letter = L; html += '<tr class="letter"><td colspan="5">' + L + '</td></tr>'; }
       const pic = itPic(e), u = usedIn(e.name);
+      if (/^unspecified$/i.test(e.rarity || "")) e.rarity = "";
       const used = u.length ? '<span class="s-used"><b>' + esc(u[0].label) + '</b>' + (u[1] ? ", " + esc(u[1].label) : "") + (u.length > 2 ? " +" + (u.length - 2) + " more" : "") + '</span>' : '<span class="dim">—</span>';
       html += '<tr data-iid="' + i + '">' +
         '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy" decoding="async">' : '<span class="ph">?</span>') + '</td>' +
-        '<td><div class="name">' + esc(e.name) + (e.event ? evBadge(e.event) : "") + '</div><span class="tag ' + typeClass(e.type || "") + '">' + esc(e.cat) + '</span>' + (e.rarity ? " " + rarityChip(e.rarity) : "") +
-        '<span class="it-sub">' + (e.where ? esc(e.where) : "") + '</span></td>' +
+        '<td><div class="name">' + esc(e.name) + (e.event ? evBadge(e.event) : "") + '</div><span class="tag ' + typeClass(e.type || "") + '">' + esc(e.cat) + '</span>' +
+        (e.rarity ? '<span class="it-rar-m">' + rarityChip(e.rarity) + '</span>' : "") + '<span class="it-sub">' + (e.where ? esc(e.where) : "") + '</span></td>' +
+        '<td class="it-rc">' + (e.rarity ? rarityChip(e.rarity) : '<span class="dim">—</span>') + '</td>' +
         '<td class="it-wc">' + (e.where ? '<span class="it-where" title="' + esc(e.where) + '">' + esc(e.where) + '</span>' : '<span class="dim">—</span>') + '</td>' +
         '<td class="it-uc">' + used + '</td></tr>';
     });
