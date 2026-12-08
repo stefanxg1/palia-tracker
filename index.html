@@ -511,7 +511,9 @@ col.c-sused { width: 30%; }
 .acard .ev-ph { width: 96px; height: 96px; border-radius: 12px; }
 .acard .ev-ph svg { width: 44px; height: 44px; }
 .ev-ph-echo { color: #c9a6ff; }
-.ev-table col.c-rar { width: 140px; }
+.ev-table col.c-rar { width: 140px; } .ev-table col.c-type { width: 130px; } .ev-table col.c-item { width: 270px; } .ev-table col.c-how { width: 24%; }
+.ev-station { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.ev-table .ings .ticon { width: 18px; height: 18px; object-fit: contain; }
 #ev-root .ev-table tbody tr:not(.group) td { transition: background .12s; }
 #ev-root .ev-table tbody tr:not(.group):hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .acard .ev-sub { text-align: center; }
@@ -1939,17 +1941,31 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       const shop = EV.tab === "shop", items = shop ? d.shop : d.collect, PH = d.theme === "echo" ? ECHO_PH : EV_PH;
       const groupOf = (x) => shop ? (x.lock || "Available Now") : (x.source || "Other");
       const groups = [...new Set(items.map(groupOf))]; if (shop) groups.sort((a, b) => (b === "Available Now") - (a === "Available Now"));
-      const hasRar = items.some((x) => "rarity" in x), cols = hasRar ? 5 : 4;
-      html += '<div class="table-box"><table class="ev-table"><colgroup><col class="c-pic"><col class="c-item">' + (hasRar ? '<col class="c-rar">' : "") + '<col><col class="c-done"></colgroup>' +
-        '<thead><tr><th class="pic"><span hidden>Picture</span></th><th>Name</th>' + (hasRar ? "<th>Rarity</th>" : "") + '<th>' + (shop ? "Type" : "How to Get") + '</th><th class="c">Done</th></tr></thead><tbody>' +
+      // Type and recipe come from the item catalog unless the event file sets them
+      const cat = (x) => IT.byKey && IT.byKey[slug(x.name)], typeOf = (x) => x.type || (cat(x) || {}).cat || "";
+      const craftOf = (x) => x.craft || (cat(x) || {}).madeFrom || [];
+      const howOf = (x) => shop ? x.how || x.price : x.note;
+      // the crafting station, from the catalog's "Crafted – Worktable, …" or "Tint Crafter"
+      const stationOf = (x) => { if (x.station) return x.station; const w = (cat(x) || {}).where || "", m = w.match(/Crafted – ([^,]+)/); return m ? m[1] : /Tint Crafter/.test(w) ? "Tint Crafter" : ""; };
+      const hasRar = items.some((x) => "rarity" in x), hasType = items.some(typeOf), hasCraft = items.some((x) => craftOf(x).length);
+      const cols = 4 + hasRar + hasType + hasCraft;
+      const chip = (g) => { const ic = ingIcon(g.name) || (evPic(g.name) ? '<img class="ticon" src="' + esc(evPic(g.name)) + '" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">' : "");
+        return '<span class="ing">' + ic + '<span>' + esc(g.name) + '</span>' + (g.qty ? '<span class="ing-q">×' + esc(g.qty) + '</span>' : "") + '</span>'; };
+      const dash = '<span class="dim">—</span>';
+      html += '<div class="table-box"><table class="ev-table"><colgroup><col class="c-pic"><col class="c-item">' + (hasRar ? '<col class="c-rar">' : "") + (hasType ? '<col class="c-type">' : "") +
+        '<col class="c-how">' + (hasCraft ? '<col class="c-craft">' : "") + '<col class="c-done"></colgroup>' +
+        '<thead><tr><th class="pic"><span hidden>Picture</span></th><th>Name</th>' + (hasRar ? "<th>Rarity</th>" : "") + (hasType ? "<th>Type</th>" : "") +
+        '<th>How to Get</th>' + (hasCraft ? "<th>Crafting</th>" : "") + '<th class="c">Done</th></tr></thead><tbody>' +
         groups.map((g) => { const rows = items.filter((x) => groupOf(x) === g), gk = rows.map((x) => EV.tab + ":" + x.name);
           return '<tr class="group"><td colspan="' + cols + '"><div class="grp"><span>' + esc(g) + '<span class="gc">' + gk.filter(on).length + '/' + gk.length + '</span></span></div></td></tr>' +
-            rows.map((x) => { const k = EV.tab + ":" + x.name, pic = evPic(x.name), info = shop ? x.price : x.note;
-              return '<tr class="' + (on(k) ? "done" : "") + '"' + (IT.byKey && IT.byKey[slug(x.name)] ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
+            rows.map((x) => { const k = EV.tab + ":" + x.name, pic = evPic(x.name), how = howOf(x), craft = craftOf(x);
+              return '<tr class="' + (on(k) ? "done" : "") + '"' + (cat(x) ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
                 '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'\'">' + PH.replace('<span ', '<span style="display:none" ') : PH) + '</td>' +
                 '<td><div class="name">' + esc(x.name) + '</div></td>' +
                 (hasRar ? '<td>' + (x.rarity ? rarityChip(x.rarity) : '<span class="dim" title="Not known yet">—</span>') + '</td>' : "") +
-                '<td>' + (info ? esc(info) : '<span class="dim">—</span>') + '</td>' +
+                (hasType ? '<td>' + (typeOf(x) ? esc(typeOf(x)) : dash) + '</td>' : "") +
+                '<td>' + (how ? esc(how) + (x.howNote ? '<div class="ev-sub">' + esc(x.howNote) + '</div>' : "") : dash) + '</td>' +
+                (hasCraft ? '<td>' + (craft.length ? (stationOf(x) ? '<div class="ev-station">' + esc(stationOf(x)) + '</div>' : "") + '<div class="ings">' + craft.map(chip).join("") + '</div>' : dash) + '</td>' : "") +
                 '<td class="c">' + check(k, x.name) + '</td></tr>'; }).join(""); }).join("") + '</tbody></table></div>';
     }
     if (d.note) html += '<p class="it-note">' + esc(d.note) + (d.source ? ' <a href="' + esc(d.source) + '" target="_blank" rel="noopener">Patch notes</a>' : "") + '</p>';
