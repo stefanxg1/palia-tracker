@@ -7,7 +7,7 @@
   "start": "2026-12-08",
   "end": null,
   "source": "https://palia.com/news/patch-209",
-  "note": "From the 0.209 patch notes and the Palia Wiki. Runecrafter recipes (what each rune costs to craft) and Guild Store prices aren't listed anywhere yet.",
+  "note": "From the 0.209 patch notes and the Palia Wiki (accomplishments and Renown added on launch day). Runecrafter recipes (what each rune costs to craft), ring recipes and Guild Store prices aren't on the wiki or any database yet, and most new items have no wiki picture yet.",
   "tasks": [
     {
       "name": "Unlock Echo Expeditions",
@@ -32,18 +32,6 @@
     {
       "name": "Spellcrafting level 10",
       "note": "Max level at launch"
-    },
-    {
-      "name": "Echoling Reaper",
-      "note": "Accomplishment: unlocks the Reaper rune"
-    },
-    {
-      "name": "Plush Collector",
-      "note": "Accomplishment: unlocks the Plushcaller rune"
-    },
-    {
-      "name": "Astral Runeworker",
-      "note": "Accomplishment: unlocks the Scholar's Staff Skin"
     }
   ],
   "guide": [
@@ -173,91 +161,91 @@
     },
     {
       "name": "Royal Brawler's Ring I",
-      "source": "Rings, Tier I",
+      "source": "Rings, Tier I (Common)",
       "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
       "howNote": "+ Damage"
     },
     {
       "name": "Royal Technician's Ring I",
-      "source": "Rings, Tier I",
+      "source": "Rings, Tier I (Common)",
       "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
       "howNote": "+ Critical Strike Damage"
     },
     {
       "name": "Royal Gambler's Ring I",
-      "source": "Rings, Tier I",
+      "source": "Rings, Tier I (Common)",
       "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
       "howNote": "+ Critical Strike Chance"
     },
     {
       "name": "Royal Knight's Ring I",
-      "source": "Rings, Tier I",
+      "source": "Rings, Tier I (Common)",
       "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
       "howNote": "+ Willpower"
     },
     {
       "name": "Royal Enchanter's Ring I",
-      "source": "Rings, Tier I",
+      "source": "Rings, Tier I (Common)",
       "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
       "howNote": "+ Elemental Damage"
     },
     {
       "name": "Royal Brawler's Ring II",
-      "source": "Rings, Tier II",
+      "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Damage, + XP gained"
     },
     {
       "name": "Royal Technician's Ring II",
-      "source": "Rings, Tier II",
+      "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Critical Strike Damage, + less Slow"
     },
     {
       "name": "Royal Gambler's Ring II",
-      "source": "Rings, Tier II",
+      "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Critical Strike Chance, + Healing from Cleansing"
     },
     {
       "name": "Royal Knight's Ring II",
-      "source": "Rings, Tier II",
+      "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Willpower, + Cooldown Recovery"
     },
     {
       "name": "Royal Enchanter's Ring II",
-      "source": "Rings, Tier II",
+      "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Elemental Damage, + Status Effect Duration"
     },
     {
       "name": "Royal Brawler's Ring III",
-      "source": "Rings, Tier III",
+      "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Damage, + XP gained, + Willpower"
     },
     {
       "name": "Royal Technician's Ring III",
-      "source": "Rings, Tier III",
+      "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Critical Strike Damage, + less Slow, + Critical Strike Chance"
     },
     {
       "name": "Royal Gambler's Ring III",
-      "source": "Rings, Tier III",
+      "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Critical Strike Chance, + Healing from Cleansing, + Damage"
     },
     {
       "name": "Royal Knight's Ring III",
-      "source": "Rings, Tier III",
+      "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Willpower, + Cooldown Recovery, + less Damage taken"
     },
     {
       "name": "Royal Enchanter's Ring III",
-      "source": "Rings, Tier III",
+      "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Elemental Damage, + Status Effect Duration, + Status Effect Damage"
     },
@@ -460,6 +448,153 @@
       "source": "Path of the Expeditioner",
       "note": "Lunar Path reward",
       "type": "Sticker"
+    },
+    {
+      "name": "Expedition Underway",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete your first Expedition",
+      "howNote": "20 Renown"
+    },
+    {
+      "name": "Novice Expeditioner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 10 Expeditions",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Seasoned Expeditioner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 50 Expeditions",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Expert Expeditioner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 100 Expeditions",
+      "howNote": "60 Renown"
+    },
+    {
+      "name": "Expedition Enthusiast",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 7 different Expeditions",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Daring Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete an Expedition on Corruption Level 2",
+      "howNote": "20 Renown"
+    },
+    {
+      "name": "Dashing Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete an Expedition on Corruption Level 3",
+      "howNote": "30 Renown"
+    },
+    {
+      "name": "Deep Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete an Expedition on Corruption Level 4",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Devilish Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 7 different Expeditions on Corruption Level 4",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Echoling Invoker",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Cleanse 10 Echolings",
+      "howNote": "20 Renown"
+    },
+    {
+      "name": "Echoling Dispeller",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Cleanse 100 Echolings",
+      "howNote": "30 Renown"
+    },
+    {
+      "name": "Echoling Reaper",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Cleanse 1,000 Echolings",
+      "howNote": "40 Renown, Reaper rune"
+    },
+    {
+      "name": "Plush Collector",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Objective not on the wiki yet",
+      "howNote": "Plushcaller rune"
+    },
+    {
+      "name": "Seasoned Spellcraft",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Reach Spellcrafting level 10",
+      "howNote": "15 Renown"
+    },
+    {
+      "name": "Astral Runeworker",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Raise 7 Astral Runes to level 10",
+      "howNote": "60 Renown, Scholar's Staff Skin"
+    },
+    {
+      "name": "Tarnished Ring Discoverer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get a Common ring (tier I)",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Tarnished Ring Collector",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get all 5 Common Royal rings",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Ring Refiner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get an Uncommon ring (tier II)",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Refined Ring Collector",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get all 5 Uncommon Royal rings",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Exceptional Ring Restorer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get a Rare ring (tier III)",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Ring Bling",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get all 5 Rare Royal rings",
+      "howNote": "40 Renown"
     }
   ],
   "tabs": [
