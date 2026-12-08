@@ -168,5 +168,10 @@
       "source": "Lunar Path",
       "note": "Free track"
     }
+  ],
+  "tabs": [
+    "collect",
+    "shop",
+    "overview"
   ]
 }
