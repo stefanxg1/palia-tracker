@@ -1924,29 +1924,23 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
               return '<tr class="' + (on(k) ? "done" : "") + '" data-evopen="' + esc(i.name) + '"><td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : (d.theme === "echo" ? ECHO_PH : EV_PH)) + '</td>' +
                 '<td><div class="name">' + esc(i.name) + (i.qty > 1 ? '<span class="qty">×' + esc(i.qty) + '</span>' : "") + '</div></td><td>' + (i.where ? esc(i.where) : '<span class="dim">—</span>') + '</td><td class="c">' + check(k, i.name) + '</td></tr>'; }).join(""); }).join("") +
         '</tbody></table></div>';
-    } else if (EV.tab === "collect" && d.kind === "feature") {
-      // features (Echo Expeditions): a table grouped by source, with rarity and how to get each one
-      const groups = [...new Set(d.collect.map((x) => x.source || "Other"))], PH = d.theme === "echo" ? ECHO_PH : EV_PH;
-      html += '<div class="table-box"><table class="ev-table"><colgroup><col class="c-pic"><col class="c-item"><col class="c-rar"><col><col class="c-done"></colgroup>' +
-        '<thead><tr><th class="pic"><span hidden>Picture</span></th><th>Name</th><th>Rarity</th><th>How to Get</th><th class="c">Done</th></tr></thead><tbody>' +
-        groups.map((g) => { const rows = d.collect.filter((x) => (x.source || "Other") === g), gk = rows.map((x) => "collect:" + x.name);
-          return '<tr class="group"><td colspan="5"><div class="grp"><span>' + esc(g) + '<span class="gc">' + gk.filter(on).length + '/' + gk.length + '</span></span></div></td></tr>' +
-            rows.map((x) => { const k = "collect:" + x.name, pic = evPic(x.name);
-              return '<tr class="' + (on(k) ? "done" : "") + '"' + (IT.byKey && IT.byKey[slug(x.name)] ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
-                '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : PH) + '</td>' +
-                '<td><div class="name">' + esc(x.name) + '</div></td>' +
-                '<td>' + (x.rarity ? rarityChip(x.rarity) : '<span class="dim" title="Not known yet">—</span>') + '</td>' +
-                '<td>' + (x.note ? esc(x.note) : '<span class="dim">—</span>') + '</td>' +
-                '<td class="c">' + check(k, x.name) + '</td></tr>'; }).join(""); }).join("") + '</tbody></table></div>';
     } else {
-      const list = (EV.tab === "shop" ? d.shop : d.collect).map((x) => ({ ...x, key: EV.tab + ":" + x.name, src: EV.tab === "shop" ? (x.lock ? "Needs Unlocking" : "Available Now") : x.source || "Other" }));
-      const srcs = [...new Set(list.map((x) => x.src))]; if (EV.filter && !srcs.includes(EV.filter)) EV.filter = "";
-      if (srcs.length > 1) html += '<div class="chips ev-chips">' + ['<button class="chip" data-evf="" aria-pressed="' + !EV.filter + '">All<span class="n">' + list.length + '</span></button>']
-        .concat(srcs.map((s) => '<button class="chip" data-evf="' + esc(s) + '" aria-pressed="' + (EV.filter === s) + '">' + esc(s) + '<span class="n">' + list.filter((x) => x.src === s).length + '</span></button>')).join("") + '</div>';
-      html += '<div class="acards">' + list.filter((x) => !EV.filter || x.src === EV.filter).map((x) => { const pic = evPic(x.name);
-        return '<div class="acard' + (on(x.key) ? " done" : "") + '"><button class="acard-main" type="button" data-evopen="' + esc(x.name) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="96" height="96" loading="lazy">' : (d.theme === "echo" ? ECHO_PH : EV_PH)) +
-          '<span class="acard-name">' + esc(x.name) + '</span><span class="ev-sub">' + esc(EV.tab === "shop" ? x.price || "" : x.note || "") + '</span>' +
-          (x.lock ? '<span class="ev-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>' + esc(x.lock) + '</span>' : "") + '</button>' + check(x.key, x.name) + '</div>'; }).join("") + '</div>';
+      // Shop and Collect: a table grouped by where it comes from (Collect) or what unlocks it (Shop)
+      const shop = EV.tab === "shop", items = shop ? d.shop : d.collect, PH = d.theme === "echo" ? ECHO_PH : EV_PH;
+      const groupOf = (x) => shop ? (x.lock || "Available Now") : (x.source || "Other");
+      const groups = [...new Set(items.map(groupOf))]; if (shop) groups.sort((a, b) => (b === "Available Now") - (a === "Available Now"));
+      const hasRar = items.some((x) => "rarity" in x), cols = hasRar ? 5 : 4;
+      html += '<div class="table-box"><table class="ev-table"><colgroup><col class="c-pic"><col class="c-item">' + (hasRar ? '<col class="c-rar">' : "") + '<col><col class="c-done"></colgroup>' +
+        '<thead><tr><th class="pic"><span hidden>Picture</span></th><th>Name</th>' + (hasRar ? "<th>Rarity</th>" : "") + '<th>' + (shop ? "Type" : "How to Get") + '</th><th class="c">Done</th></tr></thead><tbody>' +
+        groups.map((g) => { const rows = items.filter((x) => groupOf(x) === g), gk = rows.map((x) => EV.tab + ":" + x.name);
+          return '<tr class="group"><td colspan="' + cols + '"><div class="grp"><span>' + esc(g) + '<span class="gc">' + gk.filter(on).length + '/' + gk.length + '</span></span></div></td></tr>' +
+            rows.map((x) => { const k = EV.tab + ":" + x.name, pic = evPic(x.name), info = shop ? x.price : x.note;
+              return '<tr class="' + (on(k) ? "done" : "") + '"' + (IT.byKey && IT.byKey[slug(x.name)] ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
+                '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'\'">' + PH.replace('<span ', '<span style="display:none" ') : PH) + '</td>' +
+                '<td><div class="name">' + esc(x.name) + '</div></td>' +
+                (hasRar ? '<td>' + (x.rarity ? rarityChip(x.rarity) : '<span class="dim" title="Not known yet">—</span>') + '</td>' : "") +
+                '<td>' + (info ? esc(info) : '<span class="dim">—</span>') + '</td>' +
+                '<td class="c">' + check(k, x.name) + '</td></tr>'; }).join(""); }).join("") + '</tbody></table></div>';
     }
     if (d.note) html += '<p class="it-note">' + esc(d.note) + (d.source ? ' <a href="' + esc(d.source) + '" target="_blank" rel="noopener">Patch notes</a>' : "") + '</p>';
     $("ev-root").innerHTML = html;
