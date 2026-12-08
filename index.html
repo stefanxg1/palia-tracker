@@ -506,6 +506,8 @@ col.c-sused { width: 30%; }
 .acard .ev-ph svg { width: 44px; height: 44px; }
 .ev-ph-echo { color: #c9a6ff; }
 .ev-table col.c-rar { width: 140px; }
+#ev-root .ev-table tbody tr:not(.group) td { transition: background .12s; }
+#ev-root .ev-table tbody tr:not(.group):hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .acard .ev-sub { text-align: center; }
 .ev-lock { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); text-align: center; }
 .ev-lock svg { width: 11px; height: 11px; flex: none; }
@@ -1898,6 +1900,8 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     }
     const tabs = [["overview", d.kind === "feature" ? "Guide" : "Overview", (d.endingSoon || []).length || keys.tasks.length || d.goal || (d.guide || []).length, keys.tasks], ["bundles", "Bundles", keys.bundles.length, keys.bundles],
       ["shop", "Shop", keys.shop.length, keys.shop], ["collect", d.kind === "feature" ? "Runes & Rings" : "Collect", keys.collect.length, keys.collect]].filter((t) => t[2]);
+    // an event can set its own tab order ("tabs": ["collect", "shop", "overview"]); the first tab opens by default
+    if (Array.isArray(d.tabs)) { const rank = (id) => { const i = d.tabs.indexOf(id); return i < 0 ? 99 : i; }; tabs.sort((a, b) => rank(a[0]) - rank(b[0])); }
     if (!tabs.some((t) => t[0] === EV.tab)) EV.tab = tabs[0][0];
     let html = '<div class="ev-tabs" role="tablist">' + tabs.map(([id, label, , k]) => '<button type="button" role="tab" data-evtab="' + id + '" aria-selected="' + (EV.tab === id) + '">' + label +
       (k.length ? '<span class="n">' + k.filter(on).length + '/' + k.length + '</span>' : "") + '</button>').join("") + '</div>';
