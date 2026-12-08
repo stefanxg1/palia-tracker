@@ -624,6 +624,11 @@ table.eb-table { min-width: 880px; }
   border-radius: 8px; padding: 6px 8px; text-align: right; -moz-appearance: textfield; }
 .eb-in::-webkit-outer-spin-button, .eb-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .eb-in:focus { outline: none; border-color: var(--accent); }
+.eb-makes { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; color: var(--muted); font-size: .78rem; font-weight: 700; cursor: default; }
+.eb-mk { width: 42px; font: 700 .82rem var(--body); font-variant-numeric: tabular-nums; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 3px 5px; text-align: right; -moz-appearance: textfield; }
+.eb-mk::-webkit-outer-spin-button, .eb-mk::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.eb-mk:focus { outline: none; border-color: var(--accent); }
 .eb-of { color: var(--muted); font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .eb-left { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .eb-left b { color: var(--fg); }
@@ -2105,6 +2110,9 @@ tr.eb-hide { display: none; }
   }
   function ebSubs(evId) { try { return (prog["eventbundles:" + evId] || {}).sub || {}; } catch (_) { return {}; } }
   function ebGot(evId, it) { const n = parseInt(ebSubs(evId)[it.name], 10); return Math.max(0, Math.min(it.qty, isNaN(n) ? 0 : n)); }
+  // how many one craft or cook gives: your own number if you've set one on the page, else the event file's "makes", else 1
+  function ebMakes(evId, it) { let m = 0; try { m = parseInt(((prog["eventbundles:" + evId] || {}).makes || {})[it.name], 10); } catch (_) {} return m > 0 ? m : it.makes || 1; }
+  function ebSaveMakes(evId, name, n) { let cur = {}; try { cur = (prog["eventbundles:" + evId] || {}).makes || {}; } catch (_) {} if (col) col.doc("eventbundles:" + evId).update({ makes: { ...cur, [name]: n } }); }
   function ebSave(evId, name, n) { if (col) col.doc("eventbundles:" + evId).update({ sub: { ...ebSubs(evId), [name]: n } }); }
   function ebCat(name) { return IT.byKey && IT.byKey[slug(name)]; }
   function ebRecipe(it) { return it.craft || (ebCat(it.name) || {}).madeFrom || []; }
@@ -2128,10 +2136,10 @@ tr.eb-hide { display: none; }
       if (sub && sub.length && depth < 6) { put(craft, "craft", name, n); sub.forEach((g) => add(g.name, g.qty * n, depth + 1)); }
       else put(gather, "gather", name, n);
     };
-    rows.forEach(({ it, left }) => {
+    rows.forEach(({ ev, it, left }) => {
       if (!left) return;
       const rec = ebRecipe(it);
-      if (rec.length) { const times = Math.ceil(left / (it.makes || 1)); rec.forEach((g) => add(g.name, g.qty * times, 1)); }
+      if (rec.length) { const times = Math.ceil(left / ebMakes(ev.id, it)); rec.forEach((g) => add(g.name, g.qty * times, 1)); }
       else if (ebStation(it)) unknown.push({ name: it.name, qty: left });
       else { put(gather, "gather", it.name, left); if (it.star) stars[it.name] = true; }
     });
@@ -2200,11 +2208,16 @@ tr.eb-hide { display: none; }
   function ebCraftCell(r) {
     const { it, left } = r, rec = ebRecipe(it), st = ebStation(it), dash = '<span class="dim">—</span>';
     if (!rec.length) return st ? '<span class="dim">' + esc(st) + ' · recipe isn\'t on the wiki yet</span>' : dash;
-    const makes = it.makes || 1, times = Math.ceil(left / makes);
-    // what's left to craft, in total; once it's all submitted, the recipe for one craft
-    const head = (st ? esc(st) + " · " : "") + (left ? times + (times === 1 ? " craft" : " crafts") + (makes > 1 ? " (" + makes + " each)" : "") : "Per craft" + (makes > 1 ? " (makes " + makes + ")" : ""));
-    return '<div class="ev-station">' + head + '</div><div class="ings">' + rec.map((g) => ebChip(g.name, g.qty * (left ? times : 1))).join("") + '</div>';
+    const makes = ebMakes(r.ev.id, it);
+    return '<div class="ev-station eb-head">' + ebCraftHead(r, st, makes) + '</div><div class="ings eb-ings">' + ebCraftChips(r, rec, makes) + '</div>' +
+      '<label class="eb-makes">Makes <input class="eb-mk" type="number" inputmode="numeric" min="1" max="99" step="1" value="' + makes + '" data-ebmk="' + esc(r.ev.id + "|" + it.name) + '" aria-label="' + esc("How many " + it.name + " one craft makes") + '"> per craft</label>';
   }
+  // what's left to craft, in total (crafts round up, so the last one can give a few extra); once it's all submitted, the recipe for one craft
+  function ebCraftHead(r, st, makes) {
+    const times = Math.ceil(r.left / makes), extra = times * makes - r.left;
+    return (st ? esc(st) + " · " : "") + (r.left ? times + (times === 1 ? " craft" : " crafts") + (makes > 1 ? " → " + times * makes + (extra ? " (" + extra + " extra)" : "") : "") : "Per craft");
+  }
+  function ebCraftChips(r, rec, makes) { const times = r.left ? Math.ceil(r.left / makes) : 1; return rec.map((g) => ebChip(g.name, g.qty * times)).join(""); }
   function ebSummary(rows) {
     const n = ebNeeds(rows), box = $("eb-sum");
     if (!n.craft.length && !n.gather.length && !n.unknown.length) { box.hidden = true; return; }
@@ -2262,25 +2275,35 @@ tr.eb-hide { display: none; }
   }
   function ebCardExtras(name) {
     if (!ebShown || ebShown.it.name !== name || location.hash !== "#event-bundles") return;
-    const { ev, b, it } = ebShown, got = ebGot(ev.id, it), left = it.qty - got, rec = ebRecipe(it), st = ebStation(it), makes = it.makes || 1, times = Math.ceil(left / makes);
+    const { ev, b, it } = ebShown, got = ebGot(ev.id, it), left = it.qty - got, rec = ebRecipe(it), st = ebStation(it), makes = ebMakes(ev.id, it), times = Math.ceil(left / makes);
     $("ing-need").hidden = false;
     $("ing-need").innerHTML = left ? "<b>" + left + "</b> left · " + got + " of " + it.qty + " submitted" : "All <b>" + it.qty + "</b> submitted";
     const f = [];
     f.push("<dt>Bundle</dt><dd>" + esc(b.name) + " · " + esc(ev.name) + "</dd>");
     if (it.star) f.push('<dt>Quality</dt><dd><span class="eb-star">' + STAR + 'Gold Star</span> Only gold star (best) quality counts' + (rec.length ? ", so cook or craft with gold star ingredients" : "") + '.</dd>');
     if (rec.length) {
-      f.push("<dt>To Craft</dt><dd>" + (st ? esc(st) + " · " : "") + (left ? times + (times === 1 ? " craft" : " crafts") + (makes > 1 ? ", " + makes + " each" : "") + " for the " + left + " left" : "nothing left to craft") + "</dd>");
+      f.push("<dt>To Craft</dt><dd>" + (st ? esc(st) + " · " : "") + (left ? times + (times === 1 ? " craft" : " crafts") + (makes > 1 ? " of " + makes + " each (" + times * makes + ")" : "") + " for the " + left + " left" : "nothing left to craft") + "</dd>");
       f.push('<dt>' + (left ? "Materials for What's Left" : "Materials per Craft") + '</dt><dd><ul class="eb-mats">' + ebMatLines(rec, left ? times : 1, 0, [it.name]) + '</ul></dd>');
     } else if (st) f.push("<dt>To Craft</dt><dd>" + esc(st) + " · the recipe isn't on the wiki yet</dd>");
     $("ing-facts").insertAdjacentHTML("afterbegin", f.join(""));
   }
   $("eb-rows").addEventListener("click", (e) => {
-    if (e.target.closest(".eb-sub, [data-ing]")) return; // the number box and ingredient chips do their own thing
+    if (e.target.closest(".eb-sub, .eb-makes, [data-ing]")) return; // the number box and ingredient chips do their own thing
     const tr = e.target.closest("tr[data-ebrow]"); if (tr) ebOpenRow(tr.dataset.ebrow);
   });
+  $("eb-rows").addEventListener("input", (e) => {
+    const inp = e.target.closest(".eb-mk"); if (!inp) return;
+    const [evId, name] = inp.dataset.ebmk.split("|"), r = ebRows().find((x) => x.ev.id === evId && x.it.name === name); if (!r) return;
+    const n = parseInt(inp.value, 10); if (!(n >= 1 && n <= 99)) return;
+    ebSaveMakes(evId, name, n);
+    const cell = inp.closest(".eb-craft");
+    cell.querySelector(".eb-head").innerHTML = ebCraftHead(r, ebStation(r.it), n); cell.querySelector(".eb-ings").innerHTML = ebCraftChips(r, ebRecipe(r.it), n);
+    ebTotals(ebRows());
+  });
+  $("eb-rows").addEventListener("change", (e) => { if (e.target.closest(".eb-mk")) renderEventBundles(); });
   // leaving the box: tidy the number (empty → 0, over the amount → the amount) and move the row to its tab
   $("eb-rows").addEventListener("change", (e) => { if (e.target.closest(".eb-in")) renderEventBundles(); });
-  $("eb-rows").addEventListener("focusin", (e) => { if (e.target.closest(".eb-in")) e.target.select(); });
+  $("eb-rows").addEventListener("focusin", (e) => { if (e.target.closest(".eb-in, .eb-mk")) e.target.select(); });
   $("eb-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-ebtab]"); if (b) { EB.tab = b.dataset.ebtab; renderEventBundles(); } });
   let ebQT; $("eb-q").addEventListener("input", () => { clearTimeout(ebQT); ebQT = setTimeout(ebSearch, 120); });
   $("eb-q").addEventListener("keydown", (e) => { if (e.key === "Escape" && e.target.value) { e.target.value = ""; ebSearch(); } });

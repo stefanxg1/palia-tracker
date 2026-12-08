@@ -109,7 +109,8 @@
         },
         {
           "name": "Rockhopper Legs",
-          "qty": 20
+          "qty": 20,
+          "makes": 3
         },
         {
           "name": "Sushi",
