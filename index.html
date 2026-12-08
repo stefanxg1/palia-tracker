@@ -485,6 +485,12 @@ col.c-sused { width: 30%; }
 .ev-tabs button { border: 0; background: transparent; color: var(--muted); font: 700 .9rem var(--body); padding: 8px 18px; border-radius: 9px; cursor: pointer; transition: background .15s, color .15s; }
 .ev-tabs button:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, var(--chip)); }
 .ev-tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.ev-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ev-nav input[type=search] { font: 600 .9rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; width: 300px; max-width: 100%; }
+.ev-nav input[type=search]:focus { outline: none; border-color: var(--accent); }
+.ev-tabs button.nomatch { opacity: .45; }
+#ev-root .ev-hide { display: none !important; }
+.ev-none { padding: 40px 20px; text-align: center; color: var(--muted); }
 .ev-tabs .n { font-weight: 600; opacity: .7; margin-left: 6px; font-variant-numeric: tabular-nums; }
 .ev-over { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
 .ev-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
@@ -809,6 +815,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     </div>
     <div class="bar" id="ev-bar-wrap"><i id="ev-bar"></i></div>
   </header>
+  <div class="ev-nav" id="ev-nav" hidden><div id="ev-tabs"></div><input type="search" id="ev-q" placeholder="Search this page…" aria-label="Search this page" autocomplete="off"></div>
   <div id="ev-root"><div class="empty">Loading the event…</div></div>
 </div>
 </main>
@@ -1852,7 +1859,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   }
   function showEvent(id) {
     if (!EV) return; // too early: the call at the end of this part runs it again
-    if (EV.id !== id) { EV.id = id; EV.tab = ""; EV.filter = ""; }
+    if (EV.id !== id) { EV.id = id; EV.tab = ""; EV.filter = ""; $("ev-q").value = ""; }
     evLoadList(); loadItems();
     if (EV.data[id]) { renderEvent(); return; }
     fetch("events/" + encodeURIComponent(id) + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); })
@@ -1893,6 +1900,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
         ? '<svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="6" fill="currentColor" stroke="none"/><path d="M21 21a15.5 15.5 0 0 0 0 22M43 21a15.5 15.5 0 0 1 0 22"/><path d="M12 12a28 28 0 0 0 0 40M52 12a28 28 0 0 1 0 40"/></svg>'
         : '<svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/></svg>';
       const pill = st === "soon" ? "Coming Soon" : d.kind === "feature" ? "Guide Coming Soon" : "Getting the list ready";
+      $("ev-nav").hidden = true;
       $("ev-root").innerHTML = '<section class="soon' + (d.theme ? " soon-" + esc(d.theme) : "") + '">' + icon + '<span class="soon-pill">' + pill + '</span><h2>' + esc(d.update || d.name) + '</h2><p>' + esc(d.note || "") + '</p>' +
         ((d.highlights || []).length ? '<ul class="soon-list">' + d.highlights.map((h) => '<li>' + esc(h) + '</li>').join("") + '</ul>' : "") +
         ((d.sources || []).length ? '<p class="it-note">Source: ' + d.sources.map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + '</a>').join(", ") + '</p>' : "") + '</section>';
@@ -1903,8 +1911,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     // an event can set its own tab order ("tabs": ["collect", "shop", "overview"]); the first tab opens by default
     if (Array.isArray(d.tabs)) { const rank = (id) => { const i = d.tabs.indexOf(id); return i < 0 ? 99 : i; }; tabs.sort((a, b) => rank(a[0]) - rank(b[0])); }
     if (!tabs.some((t) => t[0] === EV.tab)) EV.tab = tabs[0][0];
-    let html = '<div class="ev-tabs" role="tablist">' + tabs.map(([id, label, , k]) => '<button type="button" role="tab" data-evtab="' + id + '" aria-selected="' + (EV.tab === id) + '">' + label +
+    $("ev-nav").hidden = false;
+    $("ev-tabs").innerHTML = '<div class="ev-tabs" role="tablist">' + tabs.map(([id, label, , k]) => '<button type="button" role="tab" data-evtab="' + id + '" aria-selected="' + (EV.tab === id) + '">' + label +
       (k.length ? '<span class="n">' + k.filter(on).length + '/' + k.length + '</span>' : "") + '</button>').join("") + '</div>';
+    let html = "";
     const check = (key, name, size) => '<button class="check' + (size ? " sm" : "") + '" type="button" role="checkbox" aria-checked="' + on(key) + '" aria-label="' + esc("Mark " + name + " as done") + '" data-evck="' + esc(key) + '">' + CHECK + '</button>';
     if (EV.tab === "overview") {
       const left = (iso) => { const n = Math.ceil((Date.parse(iso) - now) / EV_DAY); return n <= 0 ? "Ended" : n + "d"; };
@@ -1944,7 +1954,37 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     }
     if (d.note) html += '<p class="it-note">' + esc(d.note) + (d.source ? ' <a href="' + esc(d.source) + '" target="_blank" rel="noopener">Patch notes</a>' : "") + '</p>';
     $("ev-root").innerHTML = html;
+    evSearch();
   }
+  // search: filters the open tab as you type, and dims tabs with nothing that matches
+  function evSearch() {
+    const d = EV.data[EV.id], q = $("ev-q").value.trim().toLowerCase(), root = $("ev-root"); if (!d) return;
+    const hit = (...t) => !q || t.filter(Boolean).join(" ").toLowerCase().includes(q);
+    const n = { overview: (d.tasks || []).filter((t) => hit(t.name, t.note)).length + (d.guide || []).reduce((a, g) => a + g.items.filter((i) => hit(g.title, i)).length, 0) +
+        (d.goal ? (d.goal.milestones || []).filter((m) => hit(d.goal.name, m.goal, m.reward)).length : 0) + (d.endingSoon || []).filter((x) => hit(x.name, x.note)).length,
+      bundles: (d.bundles || []).reduce((a, b) => a + b.items.filter((i) => hit(b.name, b.reward, i.name, i.where)).length, 0),
+      shop: (d.shop || []).filter((x) => hit(x.name, x.lock || "Available Now", x.price)).length,
+      collect: (d.collect || []).filter((x) => hit(x.name, x.source, x.note, x.rarity)).length };
+    document.querySelectorAll("#ev-tabs [data-evtab]").forEach((b) => b.classList.toggle("nomatch", !!q && !n[b.dataset.evtab]));
+    // tables: hide rows that don't match; a matching group name keeps its whole group
+    root.querySelectorAll("tbody").forEach((tb) => { let grp = null, gHit = false, any = false;
+      const close = () => { if (grp) grp.classList.toggle("ev-hide", !any); };
+      [...tb.rows].forEach((r) => { if (r.classList.contains("group")) { close(); grp = r; gHit = hit(r.querySelector(".grp > span").firstChild.textContent); any = false; return; }
+        const show = gHit || hit(r.textContent); r.classList.toggle("ev-hide", !show); if (show) any = true; }); close(); });
+    // guide boxes: hide lines that don't match; a matching box title keeps the whole box
+    root.querySelectorAll(".ev-box").forEach((box) => { const tHit = hit(box.querySelector("h2").textContent); let any = tHit;
+      box.querySelectorAll(".ev-task, .ev-mile, .ev-soonrow, .ev-list li").forEach((el) => { const show = tHit || hit(el.textContent); el.classList.toggle("ev-hide", !show); if (show) any = true; });
+      box.classList.toggle("ev-hide", !any); });
+    let none = root.querySelector(".ev-none");
+    const empty = !!q && !n[EV.tab];
+    if (empty && !none) { none = document.createElement("div"); none.className = "ev-none"; root.prepend(none); }
+    if (none) { none.hidden = !empty; if (empty) { const other = Object.keys(n).filter((k) => n[k] && document.querySelector('#ev-tabs [data-evtab="' + k + '"]'));
+      none.textContent = "Nothing here matches “" + $("ev-q").value.trim() + "”." + (other.length ? " Try the tabs that aren't dimmed." : ""); } }
+    root.querySelectorAll(".table-box, .ev-over").forEach((el) => el.classList.toggle("ev-hide", empty));
+  }
+  let evQT; $("ev-q").addEventListener("input", () => { clearTimeout(evQT); evQT = setTimeout(evSearch, 120); });
+  $("ev-q").addEventListener("keydown", (e) => { if (e.key === "Escape" && e.target.value) { e.target.value = ""; evSearch(); } });
+  $("ev-tabs").addEventListener("click", (e) => { const t = e.target.closest("[data-evtab]"); if (t) { EV.tab = t.dataset.evtab; EV.filter = ""; renderEvent(); } });
   $("ev-root").addEventListener("click", (e) => {
     const t = e.target.closest("[data-evtab]"), f = e.target.closest("[data-evf]"), c = e.target.closest("[data-evck]"), o = e.target.closest("[data-evopen]");
     if (t) { EV.tab = t.dataset.evtab; EV.filter = ""; renderEvent(); }
