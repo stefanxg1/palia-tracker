@@ -553,5 +553,13 @@
   "where": "Grow-A-Snowman",
   "details": "Community reward from the Grow-A-Snowman event when players worldwide open 11 million Snowman Presents (Winterlights 2026).",
   "event": "Winterlights"
- }
+ },
+{
+ "name": "Teatime Tiered Tray",
+ "cat": "Knickknacks",
+ "rarity": "Epic",
+ "where": "Crafted – Worktable",
+ "details": "Teatime set recipe, learned through Inspiration while crafting other Teatime decor. Made from 3 Jadium Bar, 3 Ceramic and 1 Silk.",
+ "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Teatime_Tiered_Tray.png?v=95d111"
+}
 ]
