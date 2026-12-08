@@ -7,6 +7,7 @@ Sources, in order (the first one to name an item wins; later ones only fill gaps
   ingredients.json  relic ingredients (hand-written)
   gifts.json        villager gifts
   villagers.json    names in the villagers' liked-gift lists
+  tools/items/extra_items.json  items added by hand before the wiki has pages for them (always read)
   extra files       optional lists of {"name", "cat", "where", "event", ...} added by hand or from the wiki
 
 Each entry gets a storage tab ("cat", the same tabs as the in-game storage chest),
@@ -164,12 +165,14 @@ def main(extras):
             if w.get("details") and k not in have_text:
                 details[k] = w["details"]
 
-    for path in extras:
+    for path in [ROOT / "tools/items/extra_items.json"] + list(extras):
+        if not Path(path).exists():
+            continue
         for e in json.loads(Path(path).read_text(encoding="utf-8")):
             e.setdefault("open", "ing:" + e["name"])
             if e.get("cat") not in TABS:
                 e["cat"] = tab_for(e["name"], e.get("type"), e.get("cat") or "")
-            add(slug(e["name"]), {k: e.get(k, "") for k in ("name", "cat", "type", "rarity", "where", "details", "event", "open", "img")})
+            add(slug(e["name"]), {k: e.get(k, "") for k in ("name", "cat", "type", "rarity", "where", "details", "desc", "event", "open", "img")})
 
     # pictures: icons/<slug>.png when the app has it; "img" (a full URL) otherwise
     for k, e in out.items():
