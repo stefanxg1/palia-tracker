@@ -105,20 +105,24 @@
       "items": [
         {
           "name": "Petit Fives",
-          "qty": 15
+          "qty": 15,
+          "makes": 3
         },
         {
           "name": "Rockhopper Legs",
-          "qty": 20
+          "qty": 20,
+          "makes": 3
         },
         {
           "name": "Sushi",
           "qty": 10,
-          "star": true
+          "star": true,
+          "makes": 3
         },
         {
           "name": "Stuffed Cabbage Rolls",
-          "qty": 20
+          "qty": 20,
+          "makes": 3
         }
       ]
     },
