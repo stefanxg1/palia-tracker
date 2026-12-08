@@ -33,7 +33,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; }
-.app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: 296px minmax(0, 1fr); min-height: 100vh; }
 .side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line);
   padding: 24px 14px 24px max(14px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 22px; }
 .brand { font-family: var(--display); font-size: 1.35rem; font-weight: 700; padding: 0 10px; letter-spacing: .01em; }
@@ -47,7 +47,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .main.bg-home .s-hint { color: #d5dbe4; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
 .main.bg-home .s-logo { filter: drop-shadow(0 8px 24px rgb(0 0 0 / .45)); }
 .main.bg-home .s-form { background: rgb(24 27 32 / .82); border-color: rgb(255 255 255 / .14); backdrop-filter: blur(8px); box-shadow: 0 12px 40px rgb(0 0 0 / .35); }
-.nav-item { display: flex; align-items: center; gap: 10px; }
+.nav-item { display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; }
 .nav-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag { flex: none; }
 .art-mode .filter-btn, .art-mode #filters, .art-mode #type-chips, .art-mode #clear,
@@ -93,7 +93,7 @@ col.c-aitem { width: 340px; }
 .nav-chev { width: 12px; height: 12px; flex: none; transition: transform .2s; }
 .nav-parent[aria-expanded="false"] .nav-chev { transform: rotate(-90deg); }
 .nav-sub { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 2px 19px; padding-left: 10px; border-left: 1px solid var(--line); }
-.nav-child { padding-top: 7px; padding-bottom: 7px; font-size: .88rem; }
+.nav-child { padding-top: 7px; padding-bottom: 7px; font-size: .88rem; min-height: 38px; }
 .nav-child .nav-ic { width: 16px; height: 16px; }
 @media (max-width: 800px) { .nav-sub { flex-direction: row; margin: 0; border-left: 0; padding-left: 0; } }
 .nav-ic { width: 18px; height: 18px; flex: none; opacity: .85; }
@@ -518,7 +518,6 @@ col.c-sused { width: 30%; }
 .ev-feature .nav-ic, .ev-feature[aria-current="page"] .nav-ic { color: #a9d4ff; opacity: 1; width: 20px; height: 20px; }
 .ev-ft { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .ev-ft .nav-txt { font-family: var(--display); font-size: 1.02rem; line-height: 1.2; letter-spacing: .01em; }
-.ev-ft-sub { font-size: .74rem; font-weight: 700; color: #9cc3e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-tag.ev-soon { color: #a9d4ff; border-color: #3b5d80; background: rgb(15 25 38 / .6); }
 .ev-theme-winter::before, .ev-theme-winter::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .ev-theme-winter::before { opacity: .55; background-size: 96px 72px;
@@ -538,8 +537,6 @@ col.c-sused { width: 30%; }
 .ev-theme-echo[aria-current="page"] { border-color: #b78cff; background: linear-gradient(160deg, #351f58 0%, #20152f 72%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px #b78cff, 0 6px 22px -8px rgb(170 120 255 / .6); }
 .ev-theme-echo .nav-ic, .ev-theme-echo[aria-current="page"] .nav-ic { color: #c9a6ff; }
-.ev-theme-echo .ev-ft-sub { color: #bfa3e8; }
-.ev-feature .ev-ft .nav-txt { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
 .ev-theme-echo .nav-tag.ev-soon { color: #d7c0ff; border-color: #6a43a0; background: rgb(25 14 40 / .6); }
 .nav-tag.ev-new { color: #1b1229; background: #c9a6ff; border-color: transparent; }
 .ev-theme-echo::before, .ev-theme-echo::after { content: ""; position: absolute; z-index: 0; pointer-events: none; }
@@ -1839,15 +1836,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   function evNav() {
     // only live and upcoming events show; ended ones leave the sidebar
     const cur = EV.list.filter((e) => evStatus(e) !== "past");
-    // live and upcoming events: a featured card in the event's theme (falling snow for winter) with a countdown line
-    const days = (iso) => Math.ceil((Date.parse(iso) - Date.now()) / EV_DAY);
-    const when = (e) => { const st = evStatus(e);
-      if (st === "soon") { const start = new Date(e.start), today = new Date().toDateString() === start.toDateString(), n = days(e.start);
-        return today ? (e.kind === "feature" ? "Arrives today" : "Starts today") : n <= 1 ? "Starts tomorrow" : "Starts " + start.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }); }
-      if (!e.end) return e.sub || "On now"; const n = days(e.end); return n <= 1 ? "Last day" : n + " days left"; };
+    // live and upcoming events: a featured card in the event's theme (falling snow for winter, echo rings for Echo Expeditions)
     const feature = (e) => { const st = evStatus(e);
       return '<a href="#event-' + esc(e.id) + '" class="nav-item ev-feature' + (e.theme ? " ev-theme-" + esc(e.theme) : "") + '" data-page="event-' + esc(e.id) + '">' + evIcon(e) +
-        '<span class="ev-ft"><span class="nav-txt">' + esc(evLabel(e)) + '</span><span class="ev-ft-sub">' + esc(when(e)) + '</span></span>' +
+        '<span class="ev-ft"><span class="nav-txt">' + esc(evLabel(e)) + '</span></span>' +
         (st === "live" ? (e.kind === "feature" ? '<span class="nav-tag ev-new">New</span>' : '<span class="nav-tag ev-live"><i></i>Live</span>') : '<span class="nav-tag ev-soon">Soon</span>') + '</a>'; };
     $("nav-events").innerHTML = cur.map(feature).join("");
     $("nav-events").hidden = !cur.length;
