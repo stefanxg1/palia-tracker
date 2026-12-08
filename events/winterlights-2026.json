@@ -286,8 +286,8 @@
     }
   ],
   "tabs": [
-    "collect",
     "shop",
+    "collect",
     "overview"
   ]
 }
