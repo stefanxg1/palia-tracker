@@ -532,6 +532,31 @@ col.c-sused { width: 30%; }
   @keyframes ev-snow { to { background-position: 18px 72px; } }
   @keyframes ev-snow-b { to { background-position: 10px 110px; } }
 }
+/* Echo Expeditions in the sidebar: dark purple, rings echoing out of the icon and a slow shimmer */
+.ev-theme-echo { border-color: #4b2f73; background: linear-gradient(160deg, #2d1a4a 0%, #1b1229 72%); color: #efe4ff; }
+.ev-theme-echo:hover { background: linear-gradient(160deg, #351f58 0%, #20152f 72%); border-color: #6a43a0; color: #fff; }
+.ev-theme-echo[aria-current="page"] { border-color: #b78cff; background: linear-gradient(160deg, #351f58 0%, #20152f 72%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px #b78cff, 0 6px 22px -8px rgb(170 120 255 / .6); }
+.ev-theme-echo .nav-ic, .ev-theme-echo[aria-current="page"] .nav-ic { color: #c9a6ff; }
+.ev-theme-echo .ev-ft-sub { color: #bfa3e8; }
+.ev-feature .ev-ft .nav-txt { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
+.ev-theme-echo .nav-tag.ev-soon { color: #d7c0ff; border-color: #6a43a0; background: rgb(25 14 40 / .6); }
+.nav-tag.ev-new { color: #1b1229; background: #c9a6ff; border-color: transparent; }
+.ev-theme-echo::before, .ev-theme-echo::after { content: ""; position: absolute; z-index: 0; pointer-events: none; }
+.ev-theme-echo::before { inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(201 166 255 / .16) 50%, transparent 65%) 130% 0 / 260% 100% no-repeat; }
+.ev-theme-echo::after { left: 22px; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 1.5px solid #c9a6ff; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ev-theme-echo::before { animation: ev-shimmer 5s ease-in-out infinite; }
+  .ev-theme-echo::after { animation: ev-echo 2.8s ease-out infinite; }
+  @keyframes ev-shimmer { 0%, 30% { background-position: 130% 0; } 70%, 100% { background-position: -30% 0; } }
+  @keyframes ev-echo { 0% { transform: scale(.5); opacity: .75; } 100% { transform: scale(3.4); opacity: 0; } }
+}
+.soon-list { margin: 6px auto 0; padding: 0; list-style: none; max-width: 560px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.soon-list li { position: relative; padding-left: 20px; color: var(--fg); font-size: .92rem; line-height: 1.45; }
+.soon-list li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.soon-echo .soon-icon { color: #c9a6ff; }
+.soon-echo .soon-pill { background: #2d1a4a; color: #d7c0ff; }
+.soon-echo .soon-list li::before { background: #c9a6ff; }
 /* Interactive Map: palia.th.gl's map in a frame, one pill per area */
 .map-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .map-row .it-cats { flex: 1; min-width: 0; }
@@ -1808,18 +1833,22 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     fetch("events/index.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { EV.list = d.events || []; evNav(); if (EV.id) renderEvent(); }).catch(() => {});
   }
   const EV_IC = '<svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6"/></svg>';
+  // Echo Expeditions: rings spreading out from a centre point
+  const ECHO_IC = '<svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="2" fill="currentColor" stroke="none"/><path d="M6.5 6.5a5 5 0 0 0 0 7M13.5 6.5a5 5 0 0 1 0 7"/><path d="M4 4a8.5 8.5 0 0 0 0 12M16 4a8.5 8.5 0 0 1 0 12"/></svg>';
+  const evIcon = (e) => e.theme === "echo" ? ECHO_IC : EV_IC;
   function evNav() {
     // only live and upcoming events show; ended ones leave the sidebar
     const cur = EV.list.filter((e) => evStatus(e) !== "past");
     // live and upcoming events: a featured card in the event's theme (falling snow for winter) with a countdown line
     const days = (iso) => Math.ceil((Date.parse(iso) - Date.now()) / EV_DAY);
     const when = (e) => { const st = evStatus(e);
-      if (st === "soon") { const n = days(e.start); return n <= 1 ? "Starts tomorrow" : "Starts " + new Date(e.start).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }); }
-      if (!e.end) return "On now"; const n = days(e.end); return n <= 1 ? "Last day" : n + " days left"; };
+      if (st === "soon") { const start = new Date(e.start), today = new Date().toDateString() === start.toDateString(), n = days(e.start);
+        return today ? (e.kind === "feature" ? "Arrives today" : "Starts today") : n <= 1 ? "Starts tomorrow" : "Starts " + start.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }); }
+      if (!e.end) return e.sub || "On now"; const n = days(e.end); return n <= 1 ? "Last day" : n + " days left"; };
     const feature = (e) => { const st = evStatus(e);
-      return '<a href="#event-' + esc(e.id) + '" class="nav-item ev-feature' + (e.theme ? " ev-theme-" + esc(e.theme) : "") + '" data-page="event-' + esc(e.id) + '">' + EV_IC +
+      return '<a href="#event-' + esc(e.id) + '" class="nav-item ev-feature' + (e.theme ? " ev-theme-" + esc(e.theme) : "") + '" data-page="event-' + esc(e.id) + '">' + evIcon(e) +
         '<span class="ev-ft"><span class="nav-txt">' + esc(evLabel(e)) + '</span><span class="ev-ft-sub">' + esc(when(e)) + '</span></span>' +
-        (st === "live" ? '<span class="nav-tag ev-live"><i></i>Live</span>' : '<span class="nav-tag ev-soon">Soon</span>') + '</a>'; };
+        (st === "live" ? (e.kind === "feature" ? '<span class="nav-tag ev-new">New</span>' : '<span class="nav-tag ev-live"><i></i>Live</span>') : '<span class="nav-tag ev-soon">Soon</span>') + '</a>'; };
     $("nav-events").innerHTML = cur.map(feature).join("");
     $("nav-events").hidden = !cur.length;
     const h = location.hash.slice(1); document.querySelectorAll("#nav-events .nav-item[data-page]").forEach((a) => { if (a.dataset.page === h) a.setAttribute("aria-current", "page"); });
@@ -1850,7 +1879,9 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     $("ev-name").innerHTML = d.logo ? '<img class="ev-logo" src="' + esc(d.logo) + '" alt="' + esc(title) + '" width="1000" height="330">' : esc(title);
     $("ev-name").classList.toggle("has-logo", !!d.logo);
     const daysLeft = d.end ? Math.ceil((Date.parse(d.end) - now) / EV_DAY) : null;
-    $("ev-when").innerHTML = st === "soon" ? "Starts " + esc(new Date(d.start).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })) :
+    const startDay = new Date(d.start), isToday = new Date().toDateString() === startDay.toDateString();
+    $("ev-when").innerHTML = st === "soon" ? (isToday ? (d.kind === "feature" ? "Arrives today" : "Starts today") : "Starts " + esc(startDay.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))) :
+      d.kind === "feature" && st === "live" ? esc(d.update ? "New in " + d.update : "") :
       st === "past" ? esc(evFmt(d.start, true) + " – " + evFmt(d.end, true)) + " · Ended" :
       esc(evFmt(d.start) + (d.end ? " – " + evFmt(d.end) : "")) + (daysLeft != null ? ' · <b>' + daysLeft + (daysLeft === 1 ? " day" : " days") + " left</b>" : "");
     // everything you can tick, per tab
@@ -1860,9 +1891,13 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     $("ev-count").textContent = all.length ? nDone + "/" + all.length : ""; $("ev-bar-wrap").hidden = !all.length;
     $("ev-bar").style.width = all.length ? (nDone / all.length * 100) + "%" : "0";
     if (!all.length) {
-      $("ev-root").innerHTML = '<section class="soon"><svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/></svg>' +
-        '<span class="soon-pill">' + (st === "soon" ? "Coming Soon" : "Getting the list ready") + '</span><h2>' + esc(d.update || d.name) + '</h2><p>' + esc(d.note || "") + '</p>' +
-'</section>';
+      const icon = d.theme === "echo"
+        ? '<svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="6" fill="currentColor" stroke="none"/><path d="M21 21a15.5 15.5 0 0 0 0 22M43 21a15.5 15.5 0 0 1 0 22"/><path d="M12 12a28 28 0 0 0 0 40M52 12a28 28 0 0 1 0 40"/></svg>'
+        : '<svg class="soon-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M25 9l7 6 7-6M25 55l7-6 7 6M6 27l9-2-3-9M58 37l-9 2 3 9M6 37l9 2-3 9M58 27l-9-2 3-9"/></svg>';
+      const pill = st === "soon" ? "Coming Soon" : d.kind === "feature" ? "Guide Coming Soon" : "Getting the list ready";
+      $("ev-root").innerHTML = '<section class="soon' + (d.theme ? " soon-" + esc(d.theme) : "") + '">' + icon + '<span class="soon-pill">' + pill + '</span><h2>' + esc(d.update || d.name) + '</h2><p>' + esc(d.note || "") + '</p>' +
+        ((d.highlights || []).length ? '<ul class="soon-list">' + d.highlights.map((h) => '<li>' + esc(h) + '</li>').join("") + '</ul>' : "") +
+        ((d.sources || []).length ? '<p class="it-note">Source: ' + d.sources.map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + '</a>').join(", ") + '</p>' : "") + '</section>';
       return;
     }
     const tabs = [["overview", "Overview", (d.endingSoon || []).length || keys.tasks.length || d.goal, keys.tasks], ["bundles", "Bundles", keys.bundles.length, keys.bundles],

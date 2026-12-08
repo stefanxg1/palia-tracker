@@ -1,0 +1,26 @@
+{
+  "id": "echo-expeditions",
+  "name": "Echo Expeditions",
+  "kind": "feature",
+  "theme": "echo",
+  "update": "Winter's Echo: Beyond the Veil",
+  "start": "2026-12-08T18:00:00Z",
+  "end": null,
+  "note": "Palia's new co-op dungeon crawling arrives with today's Beyond the Veil update on every platform. This page will hold the guide: expeditions, Spellcrafting, Astral Runes, rewards and what to bring.",
+  "highlights": [
+    "Explore Echo Expeditions solo or with friends: levels of light-action encounters where you cleanse Echo manifestations.",
+    "Spellcrafting arrives as the tenth skill, along with Astral Runes.",
+    "Fully cooperative and mostly optional: no PvP or leaderboards, and farming, decorating and plush hunting stay as they are.",
+    "You can jump into expeditions right away and leave the story for later.",
+    "Later updates add more Astral Runes, new expeditions, more Echolings and a higher level cap."
+  ],
+  "sources": [
+    "https://palia.com/news/palia-nintendo-switch-2-edition"
+  ],
+  "endingSoon": [],
+  "tasks": [],
+  "goal": null,
+  "bundles": [],
+  "shop": [],
+  "collect": []
+}

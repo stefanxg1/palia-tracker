@@ -1,3 +1,4 @@
 {"events":[
+  {"id": "echo-expeditions", "name": "Echo Expeditions", "kind": "feature", "start": "2026-12-08T18:00:00Z", "end": null, "theme": "echo", "sub": "New in Beyond the Veil"},
   {"id": "winterlights-2026", "name": "Winterlights", "year": 2026, "start": "2026-12-08", "end": null, "theme": "winter"}
 ]}
