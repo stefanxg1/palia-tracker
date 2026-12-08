@@ -537,16 +537,15 @@ col.c-sused { width: 30%; }
 .ev-theme-echo[aria-current="page"] { border-color: #b78cff; background: linear-gradient(160deg, #351f58 0%, #20152f 72%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px #b78cff, 0 6px 22px -8px rgb(170 120 255 / .6); }
 .ev-theme-echo .nav-ic, .ev-theme-echo[aria-current="page"] .nav-ic { color: #c9a6ff; }
-.ev-theme-echo .nav-tag.ev-soon { color: #d7c0ff; border-color: #6a43a0; background: rgb(25 14 40 / .6); }
-.nav-tag.ev-new { color: #1b1229; background: #c9a6ff; border-color: transparent; }
-.ev-theme-echo::before, .ev-theme-echo::after { content: ""; position: absolute; z-index: 0; pointer-events: none; }
-.ev-theme-echo::before { inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(201 166 255 / .16) 50%, transparent 65%) 130% 0 / 260% 100% no-repeat; }
-.ev-theme-echo::after { left: 22px; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 1.5px solid #c9a6ff; opacity: 0; }
+.ev-theme-echo::before, .ev-theme-echo::after { content: ""; position: absolute; inset: -24px; z-index: 0; pointer-events: none; filter: blur(10px); }
+/* purple smoke drifting slowly behind the card */
+.ev-theme-echo::before { background: radial-gradient(38% 70% at 18% 62%, rgb(168 110 255 / .38), transparent 70%), radial-gradient(30% 60% at 62% 30%, rgb(120 70 210 / .34), transparent 70%), radial-gradient(26% 55% at 92% 75%, rgb(205 160 255 / .22), transparent 70%); }
+.ev-theme-echo::after { background: radial-gradient(34% 65% at 40% 85%, rgb(150 90 240 / .26), transparent 70%), radial-gradient(28% 60% at 80% 20%, rgb(185 135 255 / .2), transparent 70%); }
 @media (prefers-reduced-motion: no-preference) {
-  .ev-theme-echo::before { animation: ev-shimmer 5s ease-in-out infinite; }
-  .ev-theme-echo::after { animation: ev-echo 2.8s ease-out infinite; }
-  @keyframes ev-shimmer { 0%, 30% { background-position: 130% 0; } 70%, 100% { background-position: -30% 0; } }
-  @keyframes ev-echo { 0% { transform: scale(.5); opacity: .75; } 100% { transform: scale(3.4); opacity: 0; } }
+  .ev-theme-echo::before { animation: ev-smoke 11s ease-in-out infinite alternate; }
+  .ev-theme-echo::after { animation: ev-smoke-b 15s ease-in-out infinite alternate; }
+  @keyframes ev-smoke { 0% { transform: translate(-14px, 5px) scale(1); opacity: .85; } 50% { transform: translate(10px, -5px) scale(1.1); opacity: 1; } 100% { transform: translate(18px, 3px) scale(1.04); opacity: .8; } }
+  @keyframes ev-smoke-b { 0% { transform: translate(16px, -3px) scale(1.06); opacity: .7; } 50% { transform: translate(-8px, 6px) scale(1); opacity: 1; } 100% { transform: translate(-18px, -4px) scale(1.12); opacity: .75; } }
 }
 .soon-list { margin: 6px auto 0; padding: 0; list-style: none; max-width: 560px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .soon-list li { position: relative; padding-left: 20px; color: var(--fg); font-size: .92rem; line-height: 1.45; }
@@ -1837,10 +1836,9 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     // only live and upcoming events show; ended ones leave the sidebar
     const cur = EV.list.filter((e) => evStatus(e) !== "past");
     // live and upcoming events: a featured card in the event's theme (falling snow for winter, echo rings for Echo Expeditions)
-    const feature = (e) => { const st = evStatus(e);
-      return '<a href="#event-' + esc(e.id) + '" class="nav-item ev-feature' + (e.theme ? " ev-theme-" + esc(e.theme) : "") + '" data-page="event-' + esc(e.id) + '">' + evIcon(e) +
+    const feature = (e) => '<a href="#event-' + esc(e.id) + '" class="nav-item ev-feature' + (e.theme ? " ev-theme-" + esc(e.theme) : "") + '" data-page="event-' + esc(e.id) + '">' + evIcon(e) +
         '<span class="ev-ft"><span class="nav-txt">' + esc(evLabel(e)) + '</span></span>' +
-        (st === "live" ? (e.kind === "feature" ? '<span class="nav-tag ev-new">New</span>' : '<span class="nav-tag ev-live"><i></i>Live</span>') : '<span class="nav-tag ev-soon">Soon</span>') + '</a>'; };
+        '</a>';
     $("nav-events").innerHTML = cur.map(feature).join("");
     $("nav-events").hidden = !cur.length;
     const h = location.hash.slice(1); document.querySelectorAll("#nav-events .nav-item[data-page]").forEach((a) => { if (a.dataset.page === h) a.setAttribute("aria-current", "page"); });
