@@ -511,6 +511,8 @@ col.c-sused { width: 30%; }
 .acard .ev-sub { text-align: center; }
 .ev-lock { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); text-align: center; }
 .ev-lock svg { width: 11px; height: 11px; flex: none; }
+.ev-ret { font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); border-radius: 99px; padding: 1px 8px; }
+.acard:has(.ev-ret) .acard-main > img, .acard:has(.ev-ret) .ev-ph { opacity: .75; }
 #ev-root tr[data-evopen] { cursor: pointer; }
 #ev-root tr[data-evopen]:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 /* featured (live or upcoming) event in the sidebar; winter theme: frosted blue with slowly falling snow */
@@ -1939,13 +1941,14 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
                 '<td>' + (x.note ? esc(x.note) : '<span class="dim">—</span>') + '</td>' +
                 '<td class="c">' + check(k, x.name) + '</td></tr>'; }).join(""); }).join("") + '</tbody></table></div>';
     } else {
-      const list = (EV.tab === "shop" ? d.shop : d.collect).map((x) => ({ ...x, key: EV.tab + ":" + x.name, src: EV.tab === "shop" ? (x.lock ? "Needs Unlocking" : "Available Now") : x.source || "Other" }));
+      // "returning" items were in last year's event and aren't confirmed yet: their own filter and a small badge
+      const list = (EV.tab === "shop" ? d.shop : d.collect).map((x) => ({ ...x, key: EV.tab + ":" + x.name, src: x.returning ? "From Last Year" : EV.tab === "shop" ? (x.lock ? "Needs Unlocking" : "Available Now") : x.source || "Other" }));
       const srcs = [...new Set(list.map((x) => x.src))]; if (EV.filter && !srcs.includes(EV.filter)) EV.filter = "";
       if (srcs.length > 1) html += '<div class="chips ev-chips">' + ['<button class="chip" data-evf="" aria-pressed="' + !EV.filter + '">All<span class="n">' + list.length + '</span></button>']
         .concat(srcs.map((s) => '<button class="chip" data-evf="' + esc(s) + '" aria-pressed="' + (EV.filter === s) + '">' + esc(s) + '<span class="n">' + list.filter((x) => x.src === s).length + '</span></button>')).join("") + '</div>';
       html += '<div class="acards">' + list.filter((x) => !EV.filter || x.src === EV.filter).map((x) => { const pic = evPic(x.name);
         return '<div class="acard' + (on(x.key) ? " done" : "") + '"><button class="acard-main" type="button" data-evopen="' + esc(x.name) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="96" height="96" loading="lazy">' : (d.theme === "echo" ? ECHO_PH : EV_PH)) +
-          '<span class="acard-name">' + esc(x.name) + '</span><span class="ev-sub">' + esc(EV.tab === "shop" ? x.price || "" : x.note || "") + '</span>' +
+          (x.returning ? '<span class="ev-ret" data-tip="In last year\'s Winterlights; not confirmed for this year yet">From Last Year</span>' : "") + '<span class="acard-name">' + esc(x.name) + '</span><span class="ev-sub">' + esc(EV.tab === "shop" ? x.price || "" : x.note || "") + '</span>' +
           (x.lock ? '<span class="ev-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>' + esc(x.lock) + '</span>' : "") + '</button>' + check(x.key, x.name) + '</div>'; }).join("") + '</div>';
     }
     if (d.note) html += '<p class="it-note">' + esc(d.note) + (d.source ? ' <a href="' + esc(d.source) + '" target="_blank" rel="noopener">Patch notes</a>' : "") + '</p>';

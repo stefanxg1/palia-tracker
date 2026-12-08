@@ -8,7 +8,7 @@
   "end": null,
   "theme": "winter",
   "source": "https://palia.com/news/patch-209",
-  "note": "From the 0.209 patch notes. The end date hasn't been announced yet; store prices weren't listed.",
+  "note": "From the 0.209 patch notes. Items marked From Last Year were in last year's Winterlights and aren't confirmed for this year yet. The end date and store prices haven't been announced.",
   "endingSoon": [],
   "tasks": [
     {
@@ -90,6 +90,116 @@
     {
       "name": "Snowflake Tiled Floor",
       "price": "Flooring"
+    },
+    {
+      "name": "Side Icicles",
+      "price": "Winterlights Store",
+      "returning": true
+    },
+    {
+      "name": "Pitch Icicles",
+      "price": "Winterlights Store",
+      "returning": true
+    },
+    {
+      "name": "Corner Icicles",
+      "price": "Winterlights Store",
+      "returning": true
+    },
+    {
+      "name": "Winterlights Candy Ornament",
+      "price": "Recipe · 150 Gold",
+      "returning": true,
+      "lock": "After last year's Winterlights Quest"
+    },
+    {
+      "name": "Winterlights Orb Ornament",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After last year's Winterlights Quest"
+    },
+    {
+      "name": "Winterlights Brass Ornament",
+      "price": "Recipe · 150 Gold",
+      "returning": true,
+      "lock": "After last year's Winterlights Quest"
+    },
+    {
+      "name": "Winterlights Icy Tree Topper",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After last year's Winterlights Quest"
+    },
+    {
+      "name": "Winterlights Ashura Ornament",
+      "price": "Recipe · 150 Gold",
+      "returning": true,
+      "lock": "After last year's Winterlights Quest"
+    },
+    {
+      "name": "Winterlights Reth Ornament",
+      "price": "Recipe · 150 Gold",
+      "returning": true,
+      "lock": "After last year's Winterlights Quest"
+    },
+    {
+      "name": "Wintery Tint",
+      "price": "Recipe · this update only",
+      "returning": true
+    },
+    {
+      "name": "Snowy Log Carrier",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Log Dining Chair",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Dining Table",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Small Bench",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Garden Sernuk",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Stump Chair",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Large Snowy Bench",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Stool",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
+    },
+    {
+      "name": "Snowy Chapaa",
+      "price": "Recipe",
+      "returning": true,
+      "lock": "After all of Zeki's chests"
     }
   ],
   "collect": [
@@ -167,6 +277,36 @@
       "name": "Silver Armored Ferris",
       "source": "Lunar Path",
       "note": "Free track"
+    },
+    {
+      "name": "Snowman Plush",
+      "source": "Snowman Presents",
+      "note": "Presents, or craft it",
+      "returning": true
+    },
+    {
+      "name": "Winterlights Snowball",
+      "source": "Snowman Presents",
+      "note": "Presents",
+      "returning": true
+    },
+    {
+      "name": "String Lights Long",
+      "source": "Bulletin Board",
+      "note": "Monthly Bundle Quest recipe",
+      "returning": true
+    },
+    {
+      "name": "String Lights Corner",
+      "source": "Bulletin Board",
+      "note": "Monthly Bundle Quest recipe",
+      "returning": true
+    },
+    {
+      "name": "String Lights Short",
+      "source": "Bulletin Board",
+      "note": "Monthly Bundle Quest recipe",
+      "returning": true
     }
   ],
   "tabs": [
