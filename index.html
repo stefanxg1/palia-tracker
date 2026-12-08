@@ -505,6 +505,7 @@ col.c-sused { width: 30%; }
 .acard .ev-ph { width: 96px; height: 96px; border-radius: 12px; }
 .acard .ev-ph svg { width: 44px; height: 44px; }
 .ev-ph-echo { color: #c9a6ff; }
+.ev-table col.c-rar { width: 140px; }
 .acard .ev-sub { text-align: center; }
 .ev-lock { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); text-align: center; }
 .ev-lock svg { width: 11px; height: 11px; flex: none; }
@@ -1919,6 +1920,20 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
               return '<tr class="' + (on(k) ? "done" : "") + '" data-evopen="' + esc(i.name) + '"><td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : (d.theme === "echo" ? ECHO_PH : EV_PH)) + '</td>' +
                 '<td><div class="name">' + esc(i.name) + (i.qty > 1 ? '<span class="qty">×' + esc(i.qty) + '</span>' : "") + '</div></td><td>' + (i.where ? esc(i.where) : '<span class="dim">—</span>') + '</td><td class="c">' + check(k, i.name) + '</td></tr>'; }).join(""); }).join("") +
         '</tbody></table></div>';
+    } else if (EV.tab === "collect" && d.kind === "feature") {
+      // features (Echo Expeditions): a table grouped by source, with rarity and how to get each one
+      const groups = [...new Set(d.collect.map((x) => x.source || "Other"))], PH = d.theme === "echo" ? ECHO_PH : EV_PH;
+      html += '<div class="table-box"><table class="ev-table"><colgroup><col class="c-pic"><col class="c-item"><col class="c-rar"><col><col class="c-done"></colgroup>' +
+        '<thead><tr><th class="pic"><span hidden>Picture</span></th><th>Name</th><th>Rarity</th><th>How to Get</th><th class="c">Done</th></tr></thead><tbody>' +
+        groups.map((g) => { const rows = d.collect.filter((x) => (x.source || "Other") === g), gk = rows.map((x) => "collect:" + x.name);
+          return '<tr class="group"><td colspan="5"><div class="grp"><span>' + esc(g) + '<span class="gc">' + gk.filter(on).length + '/' + gk.length + '</span></span></div></td></tr>' +
+            rows.map((x) => { const k = "collect:" + x.name, pic = evPic(x.name);
+              return '<tr class="' + (on(k) ? "done" : "") + '"' + (IT.byKey && IT.byKey[slug(x.name)] ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
+                '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : PH) + '</td>' +
+                '<td><div class="name">' + esc(x.name) + '</div></td>' +
+                '<td>' + (x.rarity ? rarityChip(x.rarity) : '<span class="dim" title="Not known yet">—</span>') + '</td>' +
+                '<td>' + (x.note ? esc(x.note) : '<span class="dim">—</span>') + '</td>' +
+                '<td class="c">' + check(k, x.name) + '</td></tr>'; }).join(""); }).join("") + '</tbody></table></div>';
     } else {
       const list = (EV.tab === "shop" ? d.shop : d.collect).map((x) => ({ ...x, key: EV.tab + ":" + x.name, src: EV.tab === "shop" ? (x.lock ? "Needs Unlocking" : "Available Now") : x.source || "Other" }));
       const srcs = [...new Set(list.map((x) => x.src))]; if (EV.filter && !srcs.includes(EV.filter)) EV.filter = "";

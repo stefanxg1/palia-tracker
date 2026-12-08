@@ -77,62 +77,74 @@
     {
       "name": "Pyro Mage",
       "source": "Astral Runes",
-      "note": "Granted when you unlock Echo Expeditions"
+      "note": "Granted when you unlock Echo Expeditions",
+      "rarity": ""
     },
     {
       "name": "Boreal Ranger",
       "source": "Astral Runes",
-      "note": "Spellcrafting Guild Store, level 2"
+      "note": "Spellcrafting Guild Store, level 2",
+      "rarity": ""
     },
     {
       "name": "Strategist",
       "source": "Astral Runes",
-      "note": "Spellcrafting Guild Store, level 5"
+      "note": "Spellcrafting Guild Store, level 5",
+      "rarity": ""
     },
     {
       "name": "Kingsguard",
       "source": "Astral Runes",
-      "note": "Spellcrafting Guild Store, level 10"
+      "note": "Spellcrafting Guild Store, level 10",
+      "rarity": ""
     },
     {
       "name": "Tempest",
       "source": "Astral Runes",
-      "note": "Mailed after the \"Beyond the Veil\" quest"
+      "note": "Mailed after the \"Beyond the Veil\" quest",
+      "rarity": ""
     },
     {
       "name": "Reaper",
       "source": "Astral Runes",
-      "note": "Echoling Reaper Accomplishment"
+      "note": "Echoling Reaper Accomplishment",
+      "rarity": ""
     },
     {
       "name": "Plushcaller",
       "source": "Astral Runes",
-      "note": "Plush Collector Accomplishment"
+      "note": "Plush Collector Accomplishment",
+      "rarity": ""
     },
     {
       "name": "Royal Brawler's Ring",
       "source": "Rings",
-      "note": "Expedition drop from level 4"
+      "note": "Expedition drop from level 4",
+      "rarity": ""
     },
     {
       "name": "Royal Technician's Ring",
       "source": "Rings",
-      "note": "Expedition drop from level 4"
+      "note": "Expedition drop from level 4",
+      "rarity": ""
     },
     {
       "name": "Royal Gambler's Ring",
       "source": "Rings",
-      "note": "Expedition drop from level 4"
+      "note": "Expedition drop from level 4",
+      "rarity": ""
     },
     {
       "name": "Royal Knight's Ring",
       "source": "Rings",
-      "note": "Expedition drop from level 4"
+      "note": "Expedition drop from level 4",
+      "rarity": ""
     },
     {
       "name": "Royal Enchanter's Ring",
       "source": "Rings",
-      "note": "Expedition drop from level 4"
+      "note": "Expedition drop from level 4",
+      "rarity": ""
     }
   ]
 }
