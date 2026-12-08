@@ -640,6 +640,17 @@ table.eb-table { min-width: 880px; }
 .eb-name { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
 .eb-name:hover, .eb-name:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; outline: none; }
 tr.eb-hide { display: none; }
+#eb-rows tr[data-ebrow] { cursor: pointer; }
+#eb-rows tr[data-ebrow] td { transition: background .12s; }
+#eb-rows tr[data-ebrow]:hover td, #eb-rows tr[data-ebrow]:focus-within td { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+#eb-rows tr[data-ebrow]:hover .eb-name { color: var(--accent); }
+.eb-mats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.eb-mats li.sub { margin-left: calc(var(--d) * 16px - 8px); padding-left: 8px; border-left: 2px solid var(--line); }
+.eb-mat { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 0; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.eb-mat .ticon { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.eb-mat-n { min-width: 0; }
+.eb-mat:hover .eb-mat-n, .eb-mat:focus-visible .eb-mat-n { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.eb-mat-w { margin: 2px 0 0 24px; color: var(--muted); font-size: .8rem; font-weight: 600; line-height: 1.35; }
 @media (max-width: 640px) {
   .eb-table col.c-ewhere, .eb-table .eb-wc, .eb-table td.eb-w { display: none; }
   table.eb-table { min-width: 520px; }
@@ -1506,7 +1517,7 @@ tr.eb-hide { display: none; }
   const MAPS_BY_REGION = { Kilima: "Kilima Village", Bahari: "Bahari Bay", "Home Plot": "Housing Plot", Elderwood: "Elderwood", "Royal Highlands": "Royal Highlands" };
   let MAPLINKS = {};
   fetch("maplinks.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { MAPLINKS = d; }).catch(() => {});
-  fetch("gifts.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { GIFTS = d; }).catch(() => {});
+  fetch("gifts.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { GIFTS = d; if (typeof renderEventBundles === "function") renderEventBundles(); }).catch(() => {});
   function openViewer(id) {
     const it = state.items.find((i) => i.id === id); if (!it) return;
     lastFocus = document.activeElement; viewing = id;
@@ -1562,6 +1573,7 @@ tr.eb-hide { display: none; }
       (Array.isArray(g.madeFrom) && g.madeFrom.length ? "<dt>Made From</dt><dd>" + ingList(g.madeFrom, false) + "</dd>" : "") +
       (g.details ? "<dt>How to Get</dt><dd>" + esc(g.details) + "</dd>" : !(cat && cat.desc) ? "<dt>How to Get</dt><dd>No details for this one yet.</dd>" : "") +
       (cat && cat.desc ? "<dt>Description</dt><dd>" + esc(cat.desc) + "</dd>" : "") + usedInFacts(g.name || name);
+    if (typeof ebCardExtras === "function") ebCardExtras(name);
     $("ing").hidden = false; $("ing-card").focus({ preventScroll: true });
   }
   function closeIngredient(refocus = true) { $("ing").hidden = true; if (refocus) ingFocus?.focus?.(); }
@@ -2172,11 +2184,11 @@ tr.eb-hide { display: none; }
   }
   function ebRow(r) {
     const { ev, it, got, left } = r, c = ebCat(it.name), pic = c ? itPic(c) : "", PH = ev.theme === "echo" ? ECHO_PH : EV_PH;
-    const ing = INGS[slug(it.name)] || {}, where = it.where || ing.location || (c || {}).where || "";
+    const ing = ebInfo(it.name), where = it.where || ing.location || (c || {}).where || "";
     const extra = [needsBait(ing.bait) ? withIcon(baitIcon(ing.bait), ing.bait) : "", needsBait(ing.time) ? withIcon(timeIcons(ing.time), ing.time) : ""].filter(Boolean).join(" ");
     return '<tr class="' + (left ? "" : "done") + '" data-ebrow="' + esc(ev.id + "|" + it.name) + '">' +
       '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : PH) + '</td>' +
-      '<td><div class="name"><button type="button" class="eb-name" data-ing="' + esc(it.name) + '" data-qty="' + esc(it.qty) + '">' + esc(it.name) + '</button><span class="qty">×' + esc(it.qty) + '</span></div>' +
+      '<td><div class="name"><button type="button" class="eb-name" data-ebopen="' + esc(ev.id + "|" + it.name) + '" aria-label="' + esc("Details for " + it.name) + '">' + esc(it.name) + '</button><span class="qty">×' + esc(it.qty) + '</span></div>' +
         (it.star ? '<span class="eb-star" data-tip="Needs gold star (best) quality">' + STAR + 'Gold Star</span>' : "") +
         '<span class="eb-left">' + ebLeftText(r) + '</span></td>' +
       '<td class="eb-w">' + (where ? esc(where) : '<span class="dim">—</span>') + (extra ? '<div class="ev-sub">' + extra + '</div>' : "") + '</td>' +
@@ -2226,6 +2238,45 @@ tr.eb-hide { display: none; }
     const r = { ev: d, it, got: n, left: it.qty - n }, tr = inp.closest("tr");
     tr.classList.toggle("done", !r.left); tr.querySelector(".eb-left").innerHTML = ebLeftText(r); tr.querySelector(".eb-craft").innerHTML = ebCraftCell(r);
     ebTotals(ebRows());
+  });
+  // what the app knows about a thing: ingredients.json, then gifts.json (fish, bugs, ores, crops…), then the catalog
+  function ebInfo(name) { const k = slug(name), c = ebCat(name) || {}; return INGS[k] || GIFTS[k] || { name, location: c.where, rarity: c.rarity, type: c.type }; }
+  // the details card for a bundle row: the usual item card, plus what this bundle needs and everything it takes to make the rest
+  var ebShown = null;
+  function ebOpenRow(key) {
+    const [evId, name] = key.split("|"), d = EB.events.find((x) => x.id === evId); if (!d) return;
+    const it = [].concat(...d.bundles.map((b) => b.items)).find((x) => x.name === name); if (!it) return;
+    ebShown = { ev: d, b: d.bundles.find((b) => b.items.includes(it)), it }; tip.hidden = true;
+    openIngredient(name);
+  }
+  // one line per material, indented under what it's crafted into: amount, where to get it, time of day and bait
+  function ebMatLines(list, mult, depth, seen) {
+    return list.map((g) => {
+      const q = g.qty * mult, info = ebInfo(g.name), sub = (ebCat(g.name) || {}).madeFrom, deeper = sub && sub.length && depth < 5 && !seen.includes(g.name);
+      const bits = [info.location ? esc(info.location) : "", needsBait(info.time) && !/^any time$/i.test(info.time) ? withIcon(timeIcons(info.time), info.time) : "", needsBait(info.bait) ? withIcon(baitIcon(info.bait), "Bait: " + info.bait) : ""].filter(Boolean);
+      return '<li' + (depth ? ' class="sub" style="--d:' + depth + '"' : "") + '><button type="button" class="eb-mat" data-ing="' + esc(g.name) + '" data-qty="' + esc(q) + '">' + (ebIcon(g.name) || '<i class="ing-dot"></i>') +
+        '<span class="eb-mat-n">' + esc(g.name) + '</span><span class="ing-q">×' + esc(q.toLocaleString()) + '</span></button>' +
+        (deeper ? '<div class="eb-mat-w">Craft from:</div>' : bits.length ? '<div class="eb-mat-w">' + bits.join(" · ") + '</div>' : "") + '</li>' +
+        (deeper ? ebMatLines(sub, q, depth + 1, seen.concat(g.name)) : "");
+    }).join("");
+  }
+  function ebCardExtras(name) {
+    if (!ebShown || ebShown.it.name !== name || location.hash !== "#event-bundles") return;
+    const { ev, b, it } = ebShown, got = ebGot(ev.id, it), left = it.qty - got, rec = ebRecipe(it), st = ebStation(it), makes = it.makes || 1, times = Math.ceil(left / makes);
+    $("ing-need").hidden = false;
+    $("ing-need").innerHTML = left ? "<b>" + left + "</b> left · " + got + " of " + it.qty + " submitted" : "All <b>" + it.qty + "</b> submitted";
+    const f = [];
+    f.push("<dt>Bundle</dt><dd>" + esc(b.name) + " · " + esc(ev.name) + "</dd>");
+    if (it.star) f.push('<dt>Quality</dt><dd><span class="eb-star">' + STAR + 'Gold Star</span> Only gold star (best) quality counts' + (rec.length ? ", so cook or craft with gold star ingredients" : "") + '.</dd>');
+    if (rec.length) {
+      f.push("<dt>To Craft</dt><dd>" + (st ? esc(st) + " · " : "") + (left ? times + (times === 1 ? " craft" : " crafts") + (makes > 1 ? ", " + makes + " each" : "") + " for the " + left + " left" : "nothing left to craft") + "</dd>");
+      f.push('<dt>' + (left ? "Materials for What's Left" : "Materials per Craft") + '</dt><dd><ul class="eb-mats">' + ebMatLines(rec, left ? times : 1, 0, [it.name]) + '</ul></dd>');
+    } else if (st) f.push("<dt>To Craft</dt><dd>" + esc(st) + " · the recipe isn't on the wiki yet</dd>");
+    $("ing-facts").insertAdjacentHTML("afterbegin", f.join(""));
+  }
+  $("eb-rows").addEventListener("click", (e) => {
+    if (e.target.closest(".eb-sub, [data-ing]")) return; // the number box and ingredient chips do their own thing
+    const tr = e.target.closest("tr[data-ebrow]"); if (tr) ebOpenRow(tr.dataset.ebrow);
   });
   // leaving the box: tidy the number (empty → 0, over the amount → the amount) and move the row to its tab
   $("eb-rows").addEventListener("change", (e) => { if (e.target.closest(".eb-in")) renderEventBundles(); });
