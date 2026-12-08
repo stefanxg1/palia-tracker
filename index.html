@@ -504,6 +504,7 @@ col.c-sused { width: 30%; }
 .ev-ph svg { width: 26px; height: 26px; }
 .acard .ev-ph { width: 96px; height: 96px; border-radius: 12px; }
 .acard .ev-ph svg { width: 44px; height: 44px; }
+.ev-ph-echo { color: #c9a6ff; }
 .acard .ev-sub { text-align: center; }
 .ev-lock { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); text-align: center; }
 .ev-lock svg { width: 11px; height: 11px; flex: none; }
@@ -547,6 +548,9 @@ col.c-sused { width: 30%; }
   @keyframes ev-smoke { 0% { transform: translate(-14px, 5px) scale(1); opacity: .85; } 50% { transform: translate(10px, -5px) scale(1.1); opacity: 1; } 100% { transform: translate(18px, 3px) scale(1.04); opacity: .8; } }
   @keyframes ev-smoke-b { 0% { transform: translate(16px, -3px) scale(1.06); opacity: .7; } 50% { transform: translate(-8px, 6px) scale(1); opacity: 1; } 100% { transform: translate(-18px, -4px) scale(1.12); opacity: .75; } }
 }
+.ev-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.ev-list li { position: relative; padding-left: 16px; font-size: .88rem; line-height: 1.45; }
+.ev-list li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .soon-list { margin: 6px auto 0; padding: 0; list-style: none; max-width: 560px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .soon-list li { position: relative; padding-left: 20px; color: var(--fg); font-size: .92rem; line-height: 1.45; }
 .soon-list li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -1860,6 +1864,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   }
   const evPic = (name) => { const e = IT.byKey && IT.byKey[slug(name)]; return e ? itPic(e) : ""; };
   const EV_PH = '<span class="ph ev-ph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/></svg></span>';
+  const ECHO_PH = '<span class="ph ev-ph ev-ph-echo" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="M6.5 6.5a5 5 0 0 0 0 7M13.5 6.5a5 5 0 0 1 0 7"/><path d="M4 4a8.5 8.5 0 0 0 0 12M16 4a8.5 8.5 0 0 1 0 12"/></svg></span>';
   function renderEvent() {
     if (!EV) return;
     const d = EV.data[EV.id]; if (!d || location.hash.slice(1) !== "event-" + EV.id) return;
@@ -1890,8 +1895,8 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
         ((d.sources || []).length ? '<p class="it-note">Source: ' + d.sources.map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + '</a>').join(", ") + '</p>' : "") + '</section>';
       return;
     }
-    const tabs = [["overview", "Overview", (d.endingSoon || []).length || keys.tasks.length || d.goal, keys.tasks], ["bundles", "Bundles", keys.bundles.length, keys.bundles],
-      ["shop", "Shop", keys.shop.length, keys.shop], ["collect", "Collect", keys.collect.length, keys.collect]].filter((t) => t[2]);
+    const tabs = [["overview", d.kind === "feature" ? "Guide" : "Overview", (d.endingSoon || []).length || keys.tasks.length || d.goal || (d.guide || []).length, keys.tasks], ["bundles", "Bundles", keys.bundles.length, keys.bundles],
+      ["shop", "Shop", keys.shop.length, keys.shop], ["collect", d.kind === "feature" ? "Runes & Rings" : "Collect", keys.collect.length, keys.collect]].filter((t) => t[2]);
     if (!tabs.some((t) => t[0] === EV.tab)) EV.tab = tabs[0][0];
     let html = '<div class="ev-tabs" role="tablist">' + tabs.map(([id, label, , k]) => '<button type="button" role="tab" data-evtab="' + id + '" aria-selected="' + (EV.tab === id) + '">' + label +
       (k.length ? '<span class="n">' + k.filter(on).length + '/' + k.length + '</span>' : "") + '</button>').join("") + '</div>';
@@ -1901,16 +1906,17 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       html += '<div class="ev-over">' +
         ((d.endingSoon || []).length ? '<section class="ev-box"><h2>Ending Soon</h2>' + d.endingSoon.map((x) => { const l = x.ends ? left(x.ends) : "";
           return '<div class="ev-soonrow"><span class="ev-days' + (l !== "Ended" && parseInt(l, 10) <= 7 ? " warn" : "") + '">' + esc(l || "—") + '</span><div><div class="name">' + esc(x.name) + '</div><div class="ev-sub">' + esc(x.note || "") + '</div></div></div>'; }).join("") + '</section>' : "") +
-        (keys.tasks.length ? '<section class="ev-box"><h2>Event Tasks</h2>' + d.tasks.map((t) => { const k = "task:" + t.name;
+        (keys.tasks.length ? '<section class="ev-box"><h2>' + (d.kind === "feature" ? "Getting Started" : "Event Tasks") + '</h2>' + d.tasks.map((t) => { const k = "task:" + t.name;
           return '<div class="ev-task' + (on(k) ? " done" : "") + '">' + check(k, t.name, true) + '<div><div class="name">' + esc(t.name) + '</div><div class="ev-sub">' + esc(t.note || "") + '</div></div></div>'; }).join("") + '</section>' : "") +
         (d.goal ? '<section class="ev-box"><h2>' + esc(d.goal.name) + '</h2>' + (d.goal.milestones || []).map((m) => '<div class="ev-mile"><b>' + esc(m.goal) + '</b><span>' + esc(m.reward) + '</span></div>').join("") +
-          '<p class="ev-sub">' + esc(d.goal.note || "") + '</p></section>' : "") + '</div>';
+          '<p class="ev-sub">' + esc(d.goal.note || "") + '</p></section>' : "") +
+        (d.guide || []).map((g) => '<section class="ev-box"><h2>' + esc(g.title) + '</h2><ul class="ev-list">' + g.items.map((i) => '<li>' + esc(i) + '</li>').join("") + '</ul></section>').join("") + '</div>';
     } else if (EV.tab === "bundles") {
       html += '<div class="table-box"><table><colgroup><col class="c-pic"><col class="c-item"><col><col class="c-done"></colgroup><thead><tr><th class="pic"><span hidden>Picture</span></th><th>Item</th><th>Where to Get</th><th class="c">Done</th></tr></thead><tbody>' +
         d.bundles.map((b) => { const bk = b.items.map((i) => "bundle:" + i.name);
           return '<tr class="group"><td colspan="4"><div class="grp"><span>' + esc(b.name) + '<span class="gc">' + bk.filter(on).length + '/' + bk.length + '</span></span>' + (b.reward ? '<span class="rew">' + esc(b.reward) + '</span>' : "") + '</div></td></tr>' +
             b.items.map((i) => { const k = "bundle:" + i.name, pic = evPic(i.name);
-              return '<tr class="' + (on(k) ? "done" : "") + '" data-evopen="' + esc(i.name) + '"><td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : EV_PH) + '</td>' +
+              return '<tr class="' + (on(k) ? "done" : "") + '" data-evopen="' + esc(i.name) + '"><td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : (d.theme === "echo" ? ECHO_PH : EV_PH)) + '</td>' +
                 '<td><div class="name">' + esc(i.name) + (i.qty > 1 ? '<span class="qty">×' + esc(i.qty) + '</span>' : "") + '</div></td><td>' + (i.where ? esc(i.where) : '<span class="dim">—</span>') + '</td><td class="c">' + check(k, i.name) + '</td></tr>'; }).join(""); }).join("") +
         '</tbody></table></div>';
     } else {
@@ -1919,7 +1925,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       if (srcs.length > 1) html += '<div class="chips ev-chips">' + ['<button class="chip" data-evf="" aria-pressed="' + !EV.filter + '">All<span class="n">' + list.length + '</span></button>']
         .concat(srcs.map((s) => '<button class="chip" data-evf="' + esc(s) + '" aria-pressed="' + (EV.filter === s) + '">' + esc(s) + '<span class="n">' + list.filter((x) => x.src === s).length + '</span></button>')).join("") + '</div>';
       html += '<div class="acards">' + list.filter((x) => !EV.filter || x.src === EV.filter).map((x) => { const pic = evPic(x.name);
-        return '<div class="acard' + (on(x.key) ? " done" : "") + '"><button class="acard-main" type="button" data-evopen="' + esc(x.name) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="96" height="96" loading="lazy">' : EV_PH) +
+        return '<div class="acard' + (on(x.key) ? " done" : "") + '"><button class="acard-main" type="button" data-evopen="' + esc(x.name) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="96" height="96" loading="lazy">' : (d.theme === "echo" ? ECHO_PH : EV_PH)) +
           '<span class="acard-name">' + esc(x.name) + '</span><span class="ev-sub">' + esc(EV.tab === "shop" ? x.price || "" : x.note || "") + '</span>' +
           (x.lock ? '<span class="ev-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>' + esc(x.lock) + '</span>' : "") + '</button>' + check(x.key, x.name) + '</div>'; }).join("") + '</div>';
     }

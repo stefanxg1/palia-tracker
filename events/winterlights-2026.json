@@ -3,14 +3,170 @@
   "name": "Winterlights",
   "logo": "events/winterlights-logo.webp",
   "year": 2026,
-  "update": "Winter's Echo: Beyond the Veil",
+  "update": "Winter's Echo: Beyond the Veil (0.209)",
   "start": "2026-12-08",
   "end": null,
-  "note": "Winterlights returns with the Winter's Echo: Beyond the Veil update on Tuesday, 8 December. The bundles, store items and event drops get filled in here from the patch notes.",
+  "theme": "winter",
+  "source": "https://palia.com/news/patch-209",
+  "note": "From the 0.209 patch notes. The end date hasn't been announced yet; store prices weren't listed.",
   "endingSoon": [],
-  "tasks": [],
-  "goal": null,
+  "tasks": [
+    {
+      "name": "Zeki's treasure hunt",
+      "note": "Find his chests hidden around Kilima Valley: new spots and new hints this year"
+    },
+    {
+      "name": "Bulletin Board quest",
+      "note": "Earns what you need for the store's Player Titles and unlocks Frozen Ore"
+    },
+    {
+      "name": "Unlock Frozen Ore",
+      "note": "Through the Bulletin Board quest, or a one-time Gold purchase at City Hall"
+    },
+    {
+      "name": "Collect Snowman Presents",
+      "note": "Chance to drop when you gather with any skill; each holds a prize or coal"
+    }
+  ],
+  "goal": {
+    "name": "Grow-A-Snowman",
+    "note": "Every Snowman Present players find counts. Runs throughout Winterlights.",
+    "milestones": [
+      {
+        "goal": "1M",
+        "reward": "2× Hunter's Horn, Festive Snowman Plush"
+      },
+      {
+        "goal": "2M",
+        "reward": "Super Lucky Prize, Festive Snowman Big Plush"
+      },
+      {
+        "goal": "4M",
+        "reward": "10× Tailor Tickets, Festive Snowman Bigger Plush"
+      },
+      {
+        "goal": "7M",
+        "reward": "Super Lucky Prize, Festive Snowman Giant Plush"
+      },
+      {
+        "goal": "11M",
+        "reward": "2× Stackable Chapaa Pillow, Festive Snowman Giga Plush"
+      }
+    ]
+  },
   "bundles": [],
-  "shop": [],
-  "collect": []
+  "shop": [
+    {
+      "name": "The Sugar Plum Fairy",
+      "price": "Player Title",
+      "lock": "After the Bulletin Board quest"
+    },
+    {
+      "name": "The Rat King / Queen / Ruler",
+      "price": "Player Title",
+      "lock": "After the Bulletin Board quest"
+    },
+    {
+      "name": "The Nutcracker",
+      "price": "Player Title",
+      "lock": "After the Bulletin Board quest"
+    },
+    {
+      "name": "Wreath Icon",
+      "price": "Profile Icon"
+    },
+    {
+      "name": "Cheery Chapaa Ice Statue",
+      "price": "Decor"
+    },
+    {
+      "name": "Festive Chapaa Ice Statue",
+      "price": "Decor"
+    },
+    {
+      "name": "Ice-encrusted Wallpaper",
+      "price": "Wallpaper"
+    },
+    {
+      "name": "Snowflake Tiled Floor",
+      "price": "Flooring"
+    }
+  ],
+  "collect": [
+    {
+      "name": "Coal",
+      "source": "Snowman Presents",
+      "note": "Spend it in the Winterlights Store"
+    },
+    {
+      "name": "Festive Snowman Plush",
+      "source": "Grow-A-Snowman",
+      "note": "1M milestone"
+    },
+    {
+      "name": "Festive Snowman Big Plush",
+      "source": "Grow-A-Snowman",
+      "note": "2M milestone"
+    },
+    {
+      "name": "Festive Snowman Bigger Plush",
+      "source": "Grow-A-Snowman",
+      "note": "4M milestone"
+    },
+    {
+      "name": "Festive Snowman Giant Plush",
+      "source": "Grow-A-Snowman",
+      "note": "7M milestone"
+    },
+    {
+      "name": "Festive Snowman Giga Plush",
+      "source": "Grow-A-Snowman",
+      "note": "11M milestone"
+    },
+    {
+      "name": "Builders Ice Wall",
+      "source": "Frozen Ore",
+      "note": "Crafted with Frozen Ore"
+    },
+    {
+      "name": "Builders Ice Floor",
+      "source": "Frozen Ore",
+      "note": "Crafted with Frozen Ore"
+    },
+    {
+      "name": "Builders Ice Block (L)",
+      "source": "Frozen Ore",
+      "note": "Crafted with Frozen Ore"
+    },
+    {
+      "name": "Builders Ice Block (S)",
+      "source": "Frozen Ore",
+      "note": "Crafted with Frozen Ore"
+    },
+    {
+      "name": "Snowpods",
+      "source": "Log-in Rewards",
+      "note": "10 to collect"
+    },
+    {
+      "name": "Frosted Castle Home Line",
+      "source": "Lunar Path",
+      "note": "21 pieces, free track of the Path of the Expeditioner"
+    },
+    {
+      "name": "Sun Knight Plate Armor",
+      "source": "Lunar Path",
+      "note": "Free track"
+    },
+    {
+      "name": "Sun Knight Helm",
+      "source": "Lunar Path",
+      "note": "Free track"
+    },
+    {
+      "name": "Silver Armored Ferris",
+      "source": "Lunar Path",
+      "note": "Free track"
+    }
+  ]
 }

@@ -4,23 +4,135 @@
   "kind": "feature",
   "theme": "echo",
   "update": "Winter's Echo: Beyond the Veil",
-  "start": "2026-12-08T18:00:00Z",
+  "start": "2026-12-08",
   "end": null,
-  "note": "Palia's new co-op dungeon crawling arrives with today's Beyond the Veil update on every platform. This page will hold the guide: expeditions, Spellcrafting, Astral Runes, rewards and what to bring.",
-  "highlights": [
-    "Explore Echo Expeditions solo or with friends: levels of light-action encounters where you cleanse Echo manifestations.",
-    "Spellcrafting arrives as the tenth skill, along with Astral Runes.",
-    "Fully cooperative and mostly optional: no PvP or leaderboards, and farming, decorating and plush hunting stay as they are.",
-    "You can jump into expeditions right away and leave the story for later.",
-    "Later updates add more Astral Runes, new expeditions, more Echolings and a higher level cap."
+  "source": "https://palia.com/news/patch-209",
+  "note": "From the 0.209 patch notes.",
+  "tasks": [
+    {
+      "name": "Unlock Echo Expeditions",
+      "note": "Finish \"The Lion and the Lamb\", then start \"The Thing With Feathers\" at Enfield Manor, or open it from the Feature Guide"
+    },
+    {
+      "name": "Solo tutorial Expedition",
+      "note": "Teaches targeting, spellcasting and cleansing"
+    },
+    {
+      "name": "\"Beyond the Veil\" quest",
+      "note": "The Tempest rune arrives by mail afterwards"
+    },
+    {
+      "name": "Spellcrafting level 3",
+      "note": "Equip a Major and a Minor rune: five spells"
+    },
+    {
+      "name": "Spellcrafting level 10",
+      "note": "Max level at launch"
+    }
   ],
-  "sources": [
-    "https://palia.com/news/palia-nintendo-switch-2-edition"
+  "guide": [
+    {
+      "title": "How Expeditions Work",
+      "items": [
+        "Solo or with up to three friends. A run takes about 10–15 minutes.",
+        "The party leader picks the Expedition. Difficulty adjusts as players join or leave.",
+        "Cleanse the Echolings in each Echo Realm location: cleansing one restores your Willpower and hurts the others.",
+        "Out of Willpower, you go down until a party member revives you. If everyone goes down, you restart at the last Recall Point, and attempts are limited.",
+        "Higher Corruption Levels mean tougher Echolings and more variety. Higher-level players can still help on lower ones."
+      ]
+    },
+    {
+      "title": "Spellcrafting",
+      "items": [
+        "Palia's tenth skill, max level 10 at launch.",
+        "Levels unlock Astral Runes, accessories and harder Expeditions.",
+        "Runes are crafted at the Runecrafter in the Expedition Sanctuary and slotted into the Staff of the Cosmos. Each rune levels up on its own.",
+        "From level 4, Expeditions can drop Royal rings (I). Tier II and III recipes are in the Spellcrafting Guild Store at levels 7 and 9."
+      ]
+    },
+    {
+      "title": "Rewards",
+      "items": [
+        "Spellcrafting XP and Reward Packs: Chef's, Farmer's, Angler's, Forager's, Hunter's, Bug Scout's, Miner's, Rancher's and Lumberjack's.",
+        "Corruption Level 4 adds Collector's, Designer's and Starstone Packs.",
+        "Trade packs at the Trading Posts in the Sanctuary. You can receive up to 10 packs from other players a day.",
+        "A new set of Expeditions every day. Party with friends to play their sets too.",
+        "Optional Expedition Boosts give the whole party bonus XP (one is used per run)."
+      ]
+    },
+    {
+      "title": "Settings Worth a Look",
+      "items": [
+        "Camera: Soft Lock, Hard Lock or No Recentering.",
+        "Lock-on sensitivity and recenter delay.",
+        "Rebind spellcasting, spell selection and targeting."
+      ]
+    }
   ],
   "endingSoon": [],
-  "tasks": [],
   "goal": null,
   "bundles": [],
   "shop": [],
-  "collect": []
+  "collect": [
+    {
+      "name": "Pyro Mage",
+      "source": "Astral Runes",
+      "note": "Granted when you unlock Echo Expeditions"
+    },
+    {
+      "name": "Boreal Ranger",
+      "source": "Astral Runes",
+      "note": "Spellcrafting Guild Store, level 2"
+    },
+    {
+      "name": "Strategist",
+      "source": "Astral Runes",
+      "note": "Spellcrafting Guild Store, level 5"
+    },
+    {
+      "name": "Kingsguard",
+      "source": "Astral Runes",
+      "note": "Spellcrafting Guild Store, level 10"
+    },
+    {
+      "name": "Tempest",
+      "source": "Astral Runes",
+      "note": "Mailed after the \"Beyond the Veil\" quest"
+    },
+    {
+      "name": "Reaper",
+      "source": "Astral Runes",
+      "note": "Echoling Reaper Accomplishment"
+    },
+    {
+      "name": "Plushcaller",
+      "source": "Astral Runes",
+      "note": "Plush Collector Accomplishment"
+    },
+    {
+      "name": "Royal Brawler's Ring",
+      "source": "Rings",
+      "note": "Expedition drop from level 4"
+    },
+    {
+      "name": "Royal Technician's Ring",
+      "source": "Rings",
+      "note": "Expedition drop from level 4"
+    },
+    {
+      "name": "Royal Gambler's Ring",
+      "source": "Rings",
+      "note": "Expedition drop from level 4"
+    },
+    {
+      "name": "Royal Knight's Ring",
+      "source": "Rings",
+      "note": "Expedition drop from level 4"
+    },
+    {
+      "name": "Royal Enchanter's Ring",
+      "source": "Rings",
+      "note": "Expedition drop from level 4"
+    }
+  ]
 }
