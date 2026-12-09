@@ -19,6 +19,13 @@ The weekly gifts workflow runs this too, so the catalog stays in step with new g
    It only fills gaps. Its "how to get" text goes to `details.json` (for items the app has no text for),
    which the page loads the first time an item card opens. "Used In" on the cards comes from these recipes too.
 
+## New items before the wiki has pages
+
+`tools/items/extra_items.json` holds items added by hand from patch notes, before the wiki has pages for them
+(currently patch 0.209: Echo Expeditions rewards, rings and Reward Packs, the Snowy Chalet set, Frozen Ore, Snowpods and more).
+`build_catalog.py` always reads it, so the weekly workflow keeps them. An item there only fills gaps: once the wiki
+has a page and `wiki_items.json` / `wiki_details.json` know the item, their data wins.
+
 ## Updating the item details
 
 ```

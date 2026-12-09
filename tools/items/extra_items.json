@@ -1,0 +1,565 @@
+[
+ {
+  "name": "Helpful Echoling Plush",
+  "cat": "Plushes",
+  "where": "Collector's Pack",
+  "details": "Found in the Collector's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+ },
+ {
+  "name": "Astronomer's Daybed",
+  "cat": "Sittables",
+  "where": "Designer's Pack",
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+ },
+ {
+  "name": "Echoling Training Dummy",
+  "cat": "Decor",
+  "where": "Designer's Pack",
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Echoling_Training_Dummy.png/128px-Echoling_Training_Dummy.png?v=360288"
+ },
+ {
+  "name": "Wall Mounted Staff",
+  "cat": "Decor",
+  "where": "Designer's Pack",
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Wall_Mounted_Staff.png/128px-Wall_Mounted_Staff.png?v=e3561d"
+ },
+ {
+  "name": "Lord Bahari Tint",
+  "cat": "Tints",
+  "where": "Designer's Pack",
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+ },
+ {
+  "name": "Essence of Echo Tint",
+  "cat": "Tints",
+  "where": "Designer's Pack",
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+ },
+ {
+  "name": "Echo Chamber",
+  "cat": "Decor",
+  "where": "Beyond the Veil",
+  "details": "Reward for completing the main story quest Beyond the Veil."
+ },
+ {
+  "name": "Royal Brawler's Ring I",
+  "cat": "Equipment",
+  "where": "Echo Expeditions",
+  "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
+  "rarity": "Common",
+  "desc": "Accessory for Echo Expeditions: Increases Damage."
+ },
+ {
+  "name": "Royal Brawler's Ring II",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained."
+ },
+ {
+  "name": "Royal Brawler's Ring III",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained; Increases Willpower."
+ },
+ {
+  "name": "Royal Technician's Ring I",
+  "cat": "Equipment",
+  "where": "Echo Expeditions",
+  "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
+  "rarity": "Common",
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage."
+ },
+ {
+  "name": "Royal Technician's Ring II",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow."
+ },
+ {
+  "name": "Royal Technician's Ring III",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow; Increases Critical Strike Chance."
+ },
+ {
+  "name": "Royal Gambler's Ring I",
+  "cat": "Equipment",
+  "where": "Echo Expeditions",
+  "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
+  "rarity": "Common",
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance."
+ },
+ {
+  "name": "Royal Gambler's Ring II",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing."
+ },
+ {
+  "name": "Royal Gambler's Ring III",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing; Increases Damage."
+ },
+ {
+  "name": "Royal Knight's Ring I",
+  "cat": "Equipment",
+  "where": "Echo Expeditions",
+  "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
+  "rarity": "Common",
+  "desc": "Accessory for Echo Expeditions: Increases Willpower."
+ },
+ {
+  "name": "Royal Knight's Ring II",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate."
+ },
+ {
+  "name": "Royal Knight's Ring III",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate; Reduces Damage."
+ },
+ {
+  "name": "Royal Enchanter's Ring I",
+  "cat": "Equipment",
+  "where": "Echo Expeditions",
+  "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
+  "rarity": "Common",
+  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage."
+ },
+ {
+  "name": "Royal Enchanter's Ring II",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration."
+ },
+ {
+  "name": "Royal Enchanter's Ring III",
+  "cat": "Equipment",
+  "where": "Spellcrafting Guild Store recipe",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration; Increases Damage Dealt by Status Effects."
+ },
+ {
+  "name": "Chef's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of cooked dishes."
+ },
+ {
+  "name": "Farmer's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of crops."
+ },
+ {
+  "name": "Angler's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of fish."
+ },
+ {
+  "name": "Forager's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of forageables."
+ },
+ {
+  "name": "Hunter's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of pelts and hunting trophies."
+ },
+ {
+  "name": "Bug Scout's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of insects."
+ },
+ {
+  "name": "Miner's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of ore."
+ },
+ {
+  "name": "Rancher's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of treat packs."
+ },
+ {
+  "name": "Lumberjack's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions",
+  "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
+  "desc": "Contains a random variety of lumber, seeds and resin."
+ },
+ {
+  "name": "Collector's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions (Corruption Level 4)",
+  "details": "Reward Pack from Corruption Level 4 Echo Expeditions only. Tradeable at the Trading Posts in the Expedition Sanctuary.",
+  "desc": "A random plushie."
+ },
+ {
+  "name": "Designer's Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions (Corruption Level 4)",
+  "details": "Reward Pack from Corruption Level 4 Echo Expeditions only. Tradeable at the Trading Posts in the Expedition Sanctuary.",
+  "desc": "Unique Expedition rewards: Astronomer's Daybed, Echoling Training Dummy, Wall Mounted Staff, Lord Bahari Tint, Essence of Echo Tint."
+ },
+ {
+  "name": "Starstone Pack",
+  "cat": "Other",
+  "where": "Echo Expeditions (Corruption Level 4)",
+  "details": "Reward Pack from Corruption Level 4 Echo Expeditions only. Tradeable at the Trading Posts in the Expedition Sanctuary.",
+  "desc": "A variety of random starstones."
+ },
+ {
+  "name": "Snowy Chalet Dinner Table",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Furniture Store",
+  "details": "Recipe in the Snowy Chalet Starter Pack, sold at the Furniture Store from Furniture Making level 25.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Dinner_Table.png/128px-Snowy_Chalet_Dinner_Table.png?v=f36fc0"
+ },
+ {
+  "name": "Snowy Chalet Floor Lamp",
+  "cat": "Lights",
+  "where": "Crafted – Worktable, Furniture Store",
+  "details": "Recipe in the Snowy Chalet Starter Pack, sold at the Furniture Store from Furniture Making level 25.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Floor_Lamp.png/128px-Snowy_Chalet_Floor_Lamp.png?v=4cba29"
+ },
+ {
+  "name": "Snowy Chalet Nightstand",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Furniture Store",
+  "details": "Recipe in the Snowy Chalet Starter Pack, sold at the Furniture Store from Furniture Making level 25.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Nightstand.png/128px-Snowy_Chalet_Nightstand.png?v=cd900d"
+ },
+ {
+  "name": "Snowy Chalet Armoire",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Armoire.png/128px-Snowy_Chalet_Armoire.png?v=a87c1e"
+ },
+ {
+  "name": "Snowy Chalet Bed",
+  "cat": "Sittables",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Bed.png/128px-Snowy_Chalet_Bed.png?v=85c26b"
+ },
+ {
+  "name": "Snowy Chalet Cabinet",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Cabinet.png/128px-Snowy_Chalet_Cabinet.png?v=45acb4"
+ },
+ {
+  "name": "Snowy Chalet Chair",
+  "cat": "Sittables",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Chair.png/128px-Snowy_Chalet_Chair.png?v=0ea0ad"
+ },
+ {
+  "name": "Snowy Chalet Chandelier",
+  "cat": "Lights",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Chandelier.png/128px-Snowy_Chalet_Chandelier.png?v=0cfbdf"
+ },
+ {
+  "name": "Snowy Chalet Coffee Table",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Coffee_Table.png/128px-Snowy_Chalet_Coffee_Table.png?v=194320"
+ },
+ {
+  "name": "Snowy Chalet Drink Tray",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Drink_Tray.png/128px-Snowy_Chalet_Drink_Tray.png?v=06ba18"
+ },
+ {
+  "name": "Snowy Chalet Flower Vase",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Flower_Vase.png/128px-Snowy_Chalet_Flower_Vase.png?v=f89f21"
+ },
+ {
+  "name": "Snowy Chalet Loveseat",
+  "cat": "Sittables",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Loveseat.png/128px-Snowy_Chalet_Loveseat.png?v=60f03a"
+ },
+ {
+  "name": "Snowy Chalet Rug",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Rug.png/128px-Snowy_Chalet_Rug.png?v=3434e3"
+ },
+ {
+  "name": "Snowy Chalet Screen",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Screen.png/128px-Snowy_Chalet_Screen.png?v=698e23"
+ },
+ {
+  "name": "Snowy Chalet Stool",
+  "cat": "Sittables",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Stool.png/128px-Snowy_Chalet_Stool.png?v=5a4514"
+ },
+ {
+  "name": "Snowy Chalet Table Lamp",
+  "cat": "Lights",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Table_Lamp.png/128px-Snowy_Chalet_Table_Lamp.png?v=042299"
+ },
+ {
+  "name": "Snowy Chalet Terrarium",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Terrarium.png/128px-Snowy_Chalet_Terrarium.png?v=7ff707"
+ },
+ {
+  "name": "Snowy Chalet Vanity",
+  "cat": "Decor",
+  "where": "Crafted – Worktable, Inspiration",
+  "details": "Recipe learned through Inspiration while crafting (Snowy Chalet set).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Vanity.png/128px-Snowy_Chalet_Vanity.png?v=bdfde9"
+ },
+ {
+  "name": "Frozen Ore",
+  "cat": "Materials",
+  "where": "Mining, Diamondust Dawnspur",
+  "details": "Unlock it through this patch's Bulletin Board quest or a one-time gold purchase at City Hall. Then it very occasionally drops while mining; the Diamondust Dawnspur (Premium Store mount) gathers it much more reliably.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frozen_Ore.png/128px-Frozen_Ore.png?v=741345"
+ },
+ {
+  "name": "Builders Ice Wall",
+  "cat": "Decor",
+  "where": "Crafted – Worktable",
+  "details": "Crafted with Frozen Ore."
+ },
+ {
+  "name": "Builders Ice Floor",
+  "cat": "Decor",
+  "where": "Crafted – Worktable",
+  "details": "Crafted with Frozen Ore."
+ },
+ {
+  "name": "Builders Ice Block (L)",
+  "cat": "Decor",
+  "where": "Crafted – Worktable",
+  "details": "Crafted with Frozen Ore."
+ },
+ {
+  "name": "Builders Ice Block (S)",
+  "cat": "Decor",
+  "where": "Crafted – Worktable",
+  "details": "Crafted with Frozen Ore."
+ },
+ {
+  "name": "Stone Brick Flooring",
+  "cat": "Surfaces",
+  "where": "Frosted Castle Home Line",
+  "details": "Unlocked by crafting every piece of the Frosted Castle Home Line (free rewards on the Path of the Expeditioner)."
+ },
+ {
+  "name": "Pale Stone Wall",
+  "cat": "Surfaces",
+  "where": "Frosted Castle Home Line",
+  "details": "Unlocked by crafting every piece of the Frosted Castle Home Line (free rewards on the Path of the Expeditioner)."
+ },
+ {
+  "name": "Darkened Stone Wall",
+  "cat": "Surfaces",
+  "where": "Frosted Castle Home Line",
+  "details": "Unlocked by crafting every piece of the Frosted Castle Home Line (free rewards on the Path of the Expeditioner)."
+ },
+ {
+  "name": "Klaus the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Douglas the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Ronnie the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Nicholas the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Leonard the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Mitt the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Luz the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Holly the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Carol the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Cyprus the Snowpod",
+  "cat": "Decor",
+  "where": "Login Rewards",
+  "details": "Login reward in patch 0.209."
+ },
+ {
+  "name": "Snowflake Banner",
+  "cat": "Decor",
+  "where": "Path of the Expeditioner",
+  "details": "Recipe from the Path of the Expeditioner (Lunar Path).",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowflake_Banner.png/128px-Snowflake_Banner.png?v=aa6642"
+ },
+ {
+  "name": "Mounted Kingsguard Armor",
+  "cat": "Decor",
+  "where": "Path of the Expeditioner",
+  "details": "Reward on the Path of the Expeditioner (Lunar Path)."
+ },
+ {
+  "name": "Diamondust Dawnspur Plush",
+  "cat": "Plushes",
+  "where": "Path of the Expeditioner",
+  "details": "Reward on the Path of the Expeditioner (Lunar Path)."
+ },
+ {
+  "name": "Cheery Chapaa Ice Statue",
+  "cat": "Decor",
+  "where": "Winterlights Store",
+  "details": "Sold in the Winterlights Store for Coal (from Snowman Presents) during Winterlights 2026.",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Festive Chapaa Ice Statue",
+  "cat": "Decor",
+  "where": "Winterlights Store",
+  "details": "Sold in the Winterlights Store for Coal (from Snowman Presents) during Winterlights 2026.",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Ice-encrusted Wallpaper",
+  "cat": "Surfaces",
+  "where": "Winterlights Store",
+  "details": "Sold in the Winterlights Store for Coal (from Snowman Presents) during Winterlights 2026.",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Snowflake Tiled Floor",
+  "cat": "Surfaces",
+  "where": "Winterlights Store",
+  "details": "Sold in the Winterlights Store for Coal (from Snowman Presents) during Winterlights 2026.",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Festive Snowman Plush",
+  "cat": "Plushes",
+  "where": "Grow-A-Snowman",
+  "details": "Community reward from the Grow-A-Snowman event when players worldwide open 1 million Snowman Presents (Winterlights 2026).",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Festive Snowman Big Plush",
+  "cat": "Plushes",
+  "where": "Grow-A-Snowman",
+  "details": "Community reward from the Grow-A-Snowman event when players worldwide open 2 million Snowman Presents (Winterlights 2026).",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Festive Snowman Bigger Plush",
+  "cat": "Plushes",
+  "where": "Grow-A-Snowman",
+  "details": "Community reward from the Grow-A-Snowman event when players worldwide open 4 million Snowman Presents (Winterlights 2026).",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Festive Snowman Giant Plush",
+  "cat": "Plushes",
+  "where": "Grow-A-Snowman",
+  "details": "Community reward from the Grow-A-Snowman event when players worldwide open 7 million Snowman Presents (Winterlights 2026).",
+  "event": "Winterlights"
+ },
+ {
+  "name": "Festive Snowman Giga Plush",
+  "cat": "Plushes",
+  "where": "Grow-A-Snowman",
+  "details": "Community reward from the Grow-A-Snowman event when players worldwide open 11 million Snowman Presents (Winterlights 2026).",
+  "event": "Winterlights"
+ },
+{
+ "name": "Teatime Tiered Tray",
+ "cat": "Knickknacks",
+ "rarity": "Epic",
+ "where": "Crafted – Worktable",
+ "details": "Teatime set recipe, learned through Inspiration while crafting other Teatime decor. Made from 3 Jadium Bar, 3 Ceramic and 1 Silk.",
+ "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Teatime_Tiered_Tray.png?v=95d111"
+}
+]

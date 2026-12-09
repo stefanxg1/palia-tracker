@@ -54,7 +54,115 @@
       }
     ]
   },
-  "bundles": [],
+  "bundles": [
+    {
+      "name": "Artisanal Gift Wrappings",
+      "items": [
+        {
+          "name": "Silk",
+          "qty": 35
+        },
+        {
+          "name": "Cerulean Cicada",
+          "qty": 10,
+          "star": true
+        },
+        {
+          "name": "Inky Dragonfly",
+          "qty": 10,
+          "star": true
+        },
+        {
+          "name": "Wintery Tint",
+          "qty": 100,
+          "makes": 20
+        }
+      ]
+    },
+    {
+      "name": "Winterlights Decor",
+      "items": [
+        {
+          "name": "Winterlights Silver Wreath",
+          "qty": 25
+        },
+        {
+          "name": "Snowy Parasol",
+          "qty": 20
+        },
+        {
+          "name": "Snowy Chalet Table Lamp",
+          "qty": 20
+        },
+        {
+          "name": "Snowy Chalet Flower Vase",
+          "qty": 20
+        }
+      ]
+    },
+    {
+      "name": "Amuse Bouche",
+      "items": [
+        {
+          "name": "Petit Fives",
+          "qty": 15,
+          "makes": 3
+        },
+        {
+          "name": "Rockhopper Legs",
+          "qty": 20,
+          "makes": 3
+        },
+        {
+          "name": "Sushi",
+          "qty": 10,
+          "star": true,
+          "makes": 3
+        },
+        {
+          "name": "Stuffed Cabbage Rolls",
+          "qty": 20,
+          "makes": 3
+        }
+      ]
+    },
+    {
+      "name": "Fashionable Party Favors",
+      "items": [
+        {
+          "name": "Angelfish",
+          "qty": 1
+        },
+        {
+          "name": "Mirror Carp",
+          "qty": 5,
+          "star": true
+        },
+        {
+          "name": "Teatime Tiered Tray",
+          "qty": 15,
+          "craft": [
+            {
+              "name": "Jadium Bar",
+              "qty": 3
+            },
+            {
+              "name": "Ceramic",
+              "qty": 3
+            },
+            {
+              "name": "Silk",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Teatime Tea Tray",
+          "qty": 15
+        }
+      ]
+    }
+  ],
   "shop": [
     {
       "name": "The Sugar Plum Fairy",

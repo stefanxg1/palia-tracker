@@ -7,7 +7,7 @@
   "start": "2026-12-08",
   "end": null,
   "source": "https://palia.com/news/patch-209",
-  "note": "From the 0.209 patch notes.",
+  "note": "From the 0.209 patch notes and the Palia Wiki (accomplishments and Renown added on launch day). Runecrafter recipes (what each rune costs to craft), ring recipes and Guild Store prices aren't on the wiki or any database yet, and most new items have no wiki picture yet.",
   "tasks": [
     {
       "name": "Unlock Echo Expeditions",
@@ -20,6 +20,10 @@
     {
       "name": "\"Beyond the Veil\" quest",
       "note": "The Tempest rune arrives by mail afterwards"
+    },
+    {
+      "name": "Activate the Path of the Expeditioner",
+      "note": "The free track has the Frosted Castle Home Line, Expedition XP Boosts and more"
     },
     {
       "name": "Spellcrafting level 3",
@@ -51,13 +55,38 @@
       ]
     },
     {
+      "title": "Spellcrafting Levels",
+      "items": [
+        "Level 1: Pyro Mage (granted when you unlock Expeditions).",
+        "Level 2: Boreal Ranger recipe in the Guild Store.",
+        "Level 3: two rune slots, Major (3 spells) and Minor (2 secondary spells).",
+        "Level 4: rings (tier I) start dropping from Expeditions.",
+        "Level 5: Strategist recipe.",
+        "Level 7: tier II ring recipes.",
+        "Level 9: tier III ring recipes.",
+        "Level 10: Kingsguard recipe. Max level at launch.",
+        "Each rune: Profile Icon at rune level 7, Player Title at rune level 10."
+      ]
+    },
+    {
       "title": "Rewards",
       "items": [
-        "Spellcrafting XP and Reward Packs: Chef's, Farmer's, Angler's, Forager's, Hunter's, Bug Scout's, Miner's, Rancher's and Lumberjack's.",
-        "Corruption Level 4 adds Collector's, Designer's and Starstone Packs.",
-        "Trade packs at the Trading Posts in the Sanctuary. You can receive up to 10 packs from other players a day.",
-        "A new set of Expeditions every day. Party with friends to play their sets too.",
-        "Optional Expedition Boosts give the whole party bonus XP (one is used per run)."
+        "Every run gives Spellcrafting XP, XP for your equipped runes, a Reward Pack and a chance at a ring.",
+        "Each Corruption Level offers 2–3 Expeditions a day, each with its Reward Pack shown. Finish the set to roll new ones, or join a friend's run: everyone has a different set.",
+        "Packs at any level: Chef's (cooked dishes), Farmer's (crops), Angler's (fish), Forager's (forageables), Hunter's (pelts and trophies), Bug Scout's (insects), Miner's (ore), Rancher's (treat packs), Lumberjack's (lumber, seeds, resin). Higher levels give better and more materials.",
+        "Corruption Level 4 only: Collector's Pack (a random plushie, e.g. the Helpful Echoling Plush), Designer's Pack (the unique Expedition decor and tints), Starstone Pack (random starstones).",
+        "Some Expeditions give Bonus XP instead of a pack.",
+        "Packs are tradeable for free at the Trading Posts in the Sanctuary; you can receive up to 10 a day.",
+        "Runes below your highest-level rune earn bonus XP, so trying a new one catches up quickly."
+      ]
+    },
+    {
+      "title": "Premium Store",
+      "items": [
+        "Stellar Pyro Mage: a Pyro Mage variant built around Burn (Scorching Fireball, Volatile Conflagration, Ignition Beam). Same power, different playstyle; own icon at level 7 and the Master of the Flames title at level 10.",
+        "Infernal Scepter Bundle (1,700 Palia Coins): Infernal Scepter Staff Skin and Stellar Pyro Mage.",
+        "Runewarrior Bundle (3,412 Palia Coins): Runewarrior Outfit, Infernal Scepter Staff Skin, Stellar Pyro Mage and 3 Expedition Boosts.",
+        "Expedition Boosts: 3 for 100 or 15 for 425 Palia Coins. Every non-Premium rune can be earned by playing."
       ]
     },
     {
@@ -77,74 +106,495 @@
     {
       "name": "Pyro Mage",
       "source": "Astral Runes",
+      "type": "Astral Rune",
       "note": "Granted when you unlock Echo Expeditions",
-      "rarity": ""
+      "howNote": "Spells: Fireball, Conflagration, Phoenixfire Ray"
     },
     {
       "name": "Boreal Ranger",
       "source": "Astral Runes",
-      "note": "Spellcrafting Guild Store, level 2",
-      "rarity": ""
+      "type": "Astral Rune",
+      "note": "Recipe from the Spellcrafting Guild Store at level 2, crafted at the Runecrafter",
+      "howNote": "Spells: Snowstrike, Cold Front, Permafrost"
     },
     {
       "name": "Strategist",
       "source": "Astral Runes",
-      "note": "Spellcrafting Guild Store, level 5",
-      "rarity": ""
+      "type": "Astral Rune",
+      "note": "Recipe from the Spellcrafting Guild Store at level 5, crafted at the Runecrafter",
+      "howNote": "Spells: Analytic Strike, Ley Lines, Convergence"
     },
     {
       "name": "Kingsguard",
       "source": "Astral Runes",
-      "note": "Spellcrafting Guild Store, level 10",
-      "rarity": ""
+      "type": "Astral Rune",
+      "note": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter",
+      "howNote": "Spells: Noble Cleave, Divine Reign, Royal Decree"
     },
     {
       "name": "Tempest",
       "source": "Astral Runes",
+      "type": "Astral Rune",
       "note": "Mailed after the \"Beyond the Veil\" quest",
-      "rarity": ""
+      "howNote": "Spells: Piercing Wind, Shear Shot, Tornado"
     },
     {
       "name": "Reaper",
       "source": "Astral Runes",
+      "type": "Astral Rune",
       "note": "Echoling Reaper Accomplishment",
-      "rarity": ""
+      "howNote": "Spells: Scythe Throw, Culling Circle, Reaper's Toll"
     },
     {
       "name": "Plushcaller",
       "source": "Astral Runes",
+      "type": "Astral Rune",
       "note": "Plush Collector Accomplishment",
-      "rarity": ""
+      "howNote": "Spells: Duskwing Ray, Maws Attacks, Frogbert's Revenge"
     },
     {
-      "name": "Royal Brawler's Ring",
-      "source": "Rings",
-      "note": "Expedition drop from level 4",
-      "rarity": ""
+      "name": "Stellar Pyro Mage",
+      "source": "Astral Runes",
+      "type": "Astral Rune",
+      "note": "Premium Store: Infernal Scepter or Runewarrior Bundle",
+      "howNote": "Spells: Scorching Fireball, Volatile Conflagration, Ignition Beam"
     },
     {
-      "name": "Royal Technician's Ring",
-      "source": "Rings",
-      "note": "Expedition drop from level 4",
-      "rarity": ""
+      "name": "Royal Brawler's Ring I",
+      "source": "Rings, Tier I (Common)",
+      "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
+      "howNote": "+ Damage"
     },
     {
-      "name": "Royal Gambler's Ring",
-      "source": "Rings",
-      "note": "Expedition drop from level 4",
-      "rarity": ""
+      "name": "Royal Technician's Ring I",
+      "source": "Rings, Tier I (Common)",
+      "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
+      "howNote": "+ Critical Strike Damage"
     },
     {
-      "name": "Royal Knight's Ring",
-      "source": "Rings",
-      "note": "Expedition drop from level 4",
-      "rarity": ""
+      "name": "Royal Gambler's Ring I",
+      "source": "Rings, Tier I (Common)",
+      "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
+      "howNote": "+ Critical Strike Chance"
     },
     {
-      "name": "Royal Enchanter's Ring",
-      "source": "Rings",
-      "note": "Expedition drop from level 4",
-      "rarity": ""
+      "name": "Royal Knight's Ring I",
+      "source": "Rings, Tier I (Common)",
+      "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
+      "howNote": "+ Willpower"
+    },
+    {
+      "name": "Royal Enchanter's Ring I",
+      "source": "Rings, Tier I (Common)",
+      "note": "Chance to drop from Expeditions, Spellcrafting level 4+",
+      "howNote": "+ Elemental Damage"
+    },
+    {
+      "name": "Royal Brawler's Ring II",
+      "source": "Rings, Tier II (Uncommon)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 7",
+      "howNote": "+ Damage, + XP gained"
+    },
+    {
+      "name": "Royal Technician's Ring II",
+      "source": "Rings, Tier II (Uncommon)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 7",
+      "howNote": "+ Critical Strike Damage, + less Slow"
+    },
+    {
+      "name": "Royal Gambler's Ring II",
+      "source": "Rings, Tier II (Uncommon)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 7",
+      "howNote": "+ Critical Strike Chance, + Healing from Cleansing"
+    },
+    {
+      "name": "Royal Knight's Ring II",
+      "source": "Rings, Tier II (Uncommon)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 7",
+      "howNote": "+ Willpower, + Cooldown Recovery"
+    },
+    {
+      "name": "Royal Enchanter's Ring II",
+      "source": "Rings, Tier II (Uncommon)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 7",
+      "howNote": "+ Elemental Damage, + Status Effect Duration"
+    },
+    {
+      "name": "Royal Brawler's Ring III",
+      "source": "Rings, Tier III (Rare)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 9",
+      "howNote": "+ Damage, + XP gained, + Willpower"
+    },
+    {
+      "name": "Royal Technician's Ring III",
+      "source": "Rings, Tier III (Rare)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 9",
+      "howNote": "+ Critical Strike Damage, + less Slow, + Critical Strike Chance"
+    },
+    {
+      "name": "Royal Gambler's Ring III",
+      "source": "Rings, Tier III (Rare)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 9",
+      "howNote": "+ Critical Strike Chance, + Healing from Cleansing, + Damage"
+    },
+    {
+      "name": "Royal Knight's Ring III",
+      "source": "Rings, Tier III (Rare)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 9",
+      "howNote": "+ Willpower, + Cooldown Recovery, + less Damage taken"
+    },
+    {
+      "name": "Royal Enchanter's Ring III",
+      "source": "Rings, Tier III (Rare)",
+      "note": "Recipe from the Spellcrafting Guild Store at level 9",
+      "howNote": "+ Elemental Damage, + Status Effect Duration, + Status Effect Damage"
+    },
+    {
+      "name": "Helpful Echoling Plush",
+      "source": "Expedition Rewards",
+      "note": "Collector's Pack (Corruption Level 4)"
+    },
+    {
+      "name": "Astronomer's Daybed",
+      "source": "Expedition Rewards",
+      "note": "Designer's Pack (Corruption Level 4)"
+    },
+    {
+      "name": "Echoling Training Dummy",
+      "source": "Expedition Rewards",
+      "note": "Designer's Pack (Corruption Level 4)"
+    },
+    {
+      "name": "Wall Mounted Staff",
+      "source": "Expedition Rewards",
+      "note": "Designer's Pack (Corruption Level 4)"
+    },
+    {
+      "name": "Lord Bahari Tint",
+      "source": "Expedition Rewards",
+      "note": "Designer's Pack (Corruption Level 4)"
+    },
+    {
+      "name": "Essence of Echo Tint",
+      "source": "Expedition Rewards",
+      "note": "Designer's Pack (Corruption Level 4)"
+    },
+    {
+      "name": "Echo Chamber",
+      "source": "Expedition Rewards",
+      "note": "\"Beyond the Veil\" quest"
+    },
+    {
+      "name": "Scholar's Staff Skin",
+      "source": "Expedition Rewards",
+      "type": "Staff Skin",
+      "note": "Astral Runeworker Accomplishment"
+    },
+    {
+      "name": "Pyro Mage Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Pyro Mage rune level 7"
+    },
+    {
+      "name": "Boreal Ranger Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Boreal Ranger rune level 7"
+    },
+    {
+      "name": "Strategist Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Strategist rune level 7"
+    },
+    {
+      "name": "Kingsguard Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Kingsguard rune level 7"
+    },
+    {
+      "name": "Tempest Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Tempest rune level 7"
+    },
+    {
+      "name": "Reaper Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Reaper rune level 7"
+    },
+    {
+      "name": "Plushcaller Profile Icon",
+      "source": "Profile Icons",
+      "type": "Profile Icon",
+      "note": "Plushcaller rune level 7"
+    },
+    {
+      "name": "Wreathed in Flames",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Pyro Mage rune level 10"
+    },
+    {
+      "name": "Of the Frozen Fields",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Boreal Ranger rune level 10"
+    },
+    {
+      "name": "Mastermind",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Strategist rune level 10"
+    },
+    {
+      "name": "Oathsworn",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Kingsguard rune level 10"
+    },
+    {
+      "name": "One with the Wind",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Tempest rune level 10"
+    },
+    {
+      "name": "Keeper of the Veil",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Reaper rune level 10"
+    },
+    {
+      "name": "Friends in Soft Places",
+      "source": "Player Titles",
+      "type": "Player Title",
+      "note": "Plushcaller rune level 10"
+    },
+    {
+      "name": "Morningstar Staff",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Staff Skin"
+    },
+    {
+      "name": "Wand of Hope",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Staff Skin"
+    },
+    {
+      "name": "Valkyrie Staff",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Staff Skin"
+    },
+    {
+      "name": "Staff of Frost",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Staff Skin"
+    },
+    {
+      "name": "Snowflake Banner",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward"
+    },
+    {
+      "name": "Mounted Kingsguard Armor",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward"
+    },
+    {
+      "name": "Diamondust Dawnspur Plush",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward"
+    },
+    {
+      "name": "Cosmos Nameplate",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Nameplate"
+    },
+    {
+      "name": "Always Cold",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Player Title"
+    },
+    {
+      "name": "Mystical Wizard Hat",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path, free track",
+      "type": "Outfit"
+    },
+    {
+      "name": "I'm down! Sticker",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Sticker"
+    },
+    {
+      "name": "This one! Sticker",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Sticker"
+    },
+    {
+      "name": "We did it! Sticker",
+      "source": "Path of the Expeditioner",
+      "note": "Lunar Path reward",
+      "type": "Sticker"
+    },
+    {
+      "name": "Expedition Underway",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete your first Expedition",
+      "howNote": "20 Renown"
+    },
+    {
+      "name": "Novice Expeditioner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 10 Expeditions",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Seasoned Expeditioner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 50 Expeditions",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Expert Expeditioner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 100 Expeditions",
+      "howNote": "60 Renown"
+    },
+    {
+      "name": "Expedition Enthusiast",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 7 different Expeditions",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Daring Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete an Expedition on Corruption Level 2",
+      "howNote": "20 Renown"
+    },
+    {
+      "name": "Dashing Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete an Expedition on Corruption Level 3",
+      "howNote": "30 Renown"
+    },
+    {
+      "name": "Deep Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete an Expedition on Corruption Level 4",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Devilish Dungeoneer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Complete 7 different Expeditions on Corruption Level 4",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Echoling Invoker",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Cleanse 10 Echolings",
+      "howNote": "20 Renown"
+    },
+    {
+      "name": "Echoling Dispeller",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Cleanse 100 Echolings",
+      "howNote": "30 Renown"
+    },
+    {
+      "name": "Echoling Reaper",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Cleanse 1,000 Echolings",
+      "howNote": "40 Renown, Reaper rune"
+    },
+    {
+      "name": "Plush Collector",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Objective not on the wiki yet",
+      "howNote": "Plushcaller rune"
+    },
+    {
+      "name": "Seasoned Spellcraft",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Reach Spellcrafting level 10",
+      "howNote": "15 Renown"
+    },
+    {
+      "name": "Astral Runeworker",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Raise 7 Astral Runes to level 10",
+      "howNote": "60 Renown, Scholar's Staff Skin"
+    },
+    {
+      "name": "Tarnished Ring Discoverer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get a Common ring (tier I)",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Tarnished Ring Collector",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get all 5 Common Royal rings",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Ring Refiner",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get an Uncommon ring (tier II)",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Refined Ring Collector",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get all 5 Uncommon Royal rings",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Exceptional Ring Restorer",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get a Rare ring (tier III)",
+      "howNote": "40 Renown"
+    },
+    {
+      "name": "Ring Bling",
+      "source": "Accomplishments",
+      "type": "Accomplishment",
+      "note": "Get all 5 Rare Royal rings",
+      "howNote": "40 Renown"
     }
   ],
   "tabs": [
