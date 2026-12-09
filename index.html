@@ -1521,11 +1521,19 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   // ---- Search: one box for everything (bundle items, artifacts, relics, villagers, fish, bugs, ingredients, gifts).
   // It runs when you press Enter or click Search; the results table can then be narrowed by kind and by a second box.
   var S = null; // var: render() can run before this line
-  S = { q: "", within: "", kind: "", results: [] };
+  S = { q: "", within: "", kind: "", results: [], run: 0 };
+  // an event result: open the event on the right tab, already searched for the item
+  function openEventItem(o) {
+    location.hash = "event-" + o.ev; route();
+    if (o.tab) EV.tab = o.tab; $("ev-q").value = o.name || ""; renderEvent(); window.scrollTo(0, 0);
+  }
   const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "");
-  const KIND_ORDER = ["Bundle Item", "Artifact", "Relic", "Villager", "Fish", "Bug", "Crop", "Food", "Meat", "Gatherable", "Material", "Equipment", "Seed", "Currency", "Other"];
-  const KIND_PLURAL = { "Bundle Item": "Bundle Items", Artifact: "Artifacts", Relic: "Relics", Villager: "Villagers", Fish: "Fish", Bug: "Bugs", Crop: "Crops", Food: "Food",
-    Meat: "Meat", Gatherable: "Gatherables", Material: "Materials", Equipment: "Equipment", Seed: "Seeds", Currency: "Currency", Other: "Other" };
+  const KIND_ORDER = ["Event", "Bundle Item", "Artifact", "Relic", "Villager", "Fish", "Bug", "Crop", "Food", "Meat", "Gatherable", "Material", "Equipment", "Seed", "Decor", "Plush", "Tint", "Quest Item", "Currency", "Other"];
+  const KIND_PLURAL = { Event: "Events", "Bundle Item": "Bundle Items", Artifact: "Artifacts", Relic: "Relics", Villager: "Villagers", Fish: "Fish", Bug: "Bugs", Crop: "Crops", Food: "Food",
+    Meat: "Meat", Gatherable: "Gatherables", Material: "Materials", Equipment: "Equipment", Seed: "Seeds", Decor: "Decor", Plush: "Plushes", Tint: "Tints", "Quest Item": "Quest Items", Currency: "Currency", Other: "Other" };
+  // the Items page's storage tabs, folded into the search's kinds
+  const CAT_KIND = { Fish: "Fish", Bugs: "Bug", Crops: "Crop", Cooking: "Food", Materials: "Material", Equipment: "Equipment", Gatherables: "Gatherable", Growables: "Seed",
+    Decor: "Decor", Surfaces: "Decor", Knickknacks: "Decor", Lights: "Decor", Sittables: "Decor", Plushes: "Plush", Tints: "Tint", "Quest Items": "Quest Item" };
   const pageOfItem = (it) => (it.region === "Elderwood" ? "elderwood-" : "highlands-") + it.page;
   const PAGE_TITLE = (it) => (it.region === "Elderwood" ? "Elderwood " : "Royal Highlands ") + (it.page === "artifacts" ? "Artifacts" : "Relics");
 
@@ -1542,6 +1550,19 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       if (!g || !g.name) return;
       const kind = KIND_PLURAL[g.type] ? g.type : "Other", k = (() => { const s = slug(g.name).replace(/^any-/, ""); return ING_ALIAS[s] || s; })();
       add({ name: g.name, kind, type: g.type, rarity: g.rarity, bait: g.bait, region: g.region, location: g.location || "", pk: k, open: { ing: g.name } });
+    });
+    // everything on the Items page (catalog.json): furniture, plushes, tints, quest items…
+    ((IT && IT.data && IT.data.items) || []).forEach((c) => { const o = String(c.open || ""), i = o.indexOf(":");
+      add({ name: c.name, kind: CAT_KIND[c.cat] || "Other", type: c.cat, rarity: c.rarity, location: c.where && c.where !== "Unavailable" ? c.where : (c.event ? c.event + " event" : ""),
+        bundle: [c.event, c.desc].filter(Boolean).join(" "), pic: itPic(c),
+        open: i > 0 && o.slice(0, i) === "item" ? { item: o.slice(i + 1) } : { ing: i > 0 ? o.slice(i + 1) : c.name } }); });
+    // event pages and everything on them that isn't in the catalog yet (runes, rings, titles…)
+    (EV && EV.list || []).forEach((m) => { const d = EV.data[m.id]; if (!d || evStatus(d) === "past") return;
+      add({ name: d.name, kind: "Event", type: d.kind === "feature" ? "New feature" : "Event", location: d.update ? "New in " + d.update : "", pic: d.logo || "", open: { ev: m.id } });
+      const tabName = { shop: "Shop", collect: d.kind === "feature" ? "Runes & Rings" : "Collect" };
+      ["shop", "collect"].forEach((tab) => (d[tab] || []).forEach((x) => add({ name: x.name, kind: "Event", type: x.type || tabName[tab], rarity: x.rarity,
+        location: d.name + " · " + tabName[tab], bundle: [x.lock, x.source, x.how, x.note].filter(Boolean).join(" "), pic: evPic(x.name), open: { ev: m.id, tab, name: x.name } })));
+      (d.bundles || []).forEach((b) => b.items.forEach((x) => add({ name: x.name, kind: "Event", type: "Bundle", location: d.name + " · " + b.name, bundle: x.where, pic: evPic(x.name), open: { ev: m.id, tab: "bundles", name: x.name } })));
     });
     return out;
   }
@@ -1665,7 +1686,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
       const pic = e.pic || (e.pk && (ICONS.has(e.pk) ? "icons/" + e.pk + ".png" : PACK[e.pk] || (VIL.icons && VIL.icons[e.pk]))) || "";
       const u = usedIn(e.name), used = u.length ? '<span class="s-used"><b>' + esc(u[0].label) + '</b>' + (u[1] ? ", " + esc(u[1].label) : "") + (u.length > 2 ? " +" + (u.length - 2) + " more" : "") + '</span>' : '<span class="dim">—</span>';
       return '<tr data-sid="' + i + '">' +
-        '<td class="pic">' + (pic ? '<img' + (e.round ? ' class="vg-pic"' : "") + ' src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy">' : '<span class="ph">?</span>') + '</td>' +
+        '<td class="pic">' + (pic ? '<img' + (e.round ? ' class="vg-pic"' : "") + ' src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy" onerror="this.outerHTML=\'<span class=ph>?</span>\'">' : '<span class="ph">?</span>') + '</td>' +
         '<td><div class="name">' + esc(e.name) + '</div><span class="tag ' + typeClass(e.kind === "Bundle Item" ? e.type : e.kind) + '">' + (e.kind === "Villager" || e.kind === "Bundle Item" ? "" : typeIcon(e.kind)) + esc(e.kind === "Bundle Item" ? (e.type ? e.type + " · " : "") + "Bundle" : e.kind) + '</span></td>' +
         '<td>' + (e.rarity ? rarityChip(e.rarity) : '<span class="dim">—</span>') + '</td>' +
         '<td>' + (e.location ? esc(e.location) : '<span class="dim">—</span>') + '</td>' +
@@ -1684,11 +1705,14 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
     if (rec) rec.stop();
     showSearchView("loading"); clearTimeout(searchTimer);
     loadPack();
-    searchTimer = setTimeout(() => {
+    const run = ++S.run, beat = new Promise((res) => { searchTimer = setTimeout(res, 550); });
+    const data = Promise.all([loadItems(), evLoadAll()].map((p) => Promise.race([p, new Promise((res) => setTimeout(res, 6000))])));
+    Promise.all([beat, data]).then(() => {
+      if (run !== S.run) return;
       Object.assign(S, { q, within: "", kind: "", results: runSearch(q) });
       $("s-in").value = ""; $("s-for").innerHTML = "for <b>“" + esc(q) + "”</b>";
       showSearchView("results"); renderSearch(); window.scrollTo(0, 0);
-    }, 550);
+    });
   });
   $("s-new").addEventListener("click", () => { showSearchView("home"); $("s-q").focus(); $("s-q").select(); });
   $("s-in").addEventListener("input", (e) => { S.within = e.target.value; renderSearch(); });
@@ -1696,7 +1720,7 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   $("s-rows").addEventListener("click", (e) => {
     const tr = e.target.closest("tr[data-sid]"); if (!tr || !S.shown) return;
     const o = S.shown[+tr.dataset.sid].open;
-    if (o.item) openViewer(o.item); else if (o.vil) openVillager(o.vil); else if (o.ing) openIngredient(o.ing);
+    if (o.ev) openEventItem(o); else if (o.item) openViewer(o.item); else if (o.vil) openVillager(o.vil); else if (o.ing) openIngredient(o.ing);
   });
   syncSearchBg();
   document.querySelector('.nav-item[data-page="search"]').addEventListener("click", () => { if (location.hash === "#search" || !location.hash) { showSearchView("home"); setTimeout(() => $("s-q").focus(), 0); } });
@@ -1710,10 +1734,10 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   // pictures: the app's own icons/, else the wiki's (catalog.json keeps only the part after /images/)
   const itPic = (e) => e.icon ? "icons/" + e.icon + ".png" : e.img ? (/^https?:/.test(e.img) ? e.img : "https://palia.wiki.gg/images/" + e.img) : "";
   function loadItems() {
-    if (IT.data || IT.loading) return; IT.loading = true;
-    fetch("catalog.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+    if (IT.data) return Promise.resolve(); if (IT.promise) return IT.promise; IT.loading = true;
+    return IT.promise = fetch("catalog.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
       IT.data = d; IT.byKey = {}; d.items.forEach((e) => { IT.byKey[slug(e.name)] = e; }); renderItems(); if (typeof renderEvent === "function") renderEvent();
-    }).catch(() => { IT.loading = false; $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the items. Refresh to try again.</td></tr>'; });
+    }).catch(() => { IT.loading = false; IT.promise = null; $("it-rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load the items. Refresh to try again.</td></tr>'; });
   }
   function renderItems() {
     if (!IT.data || location.hash !== "#items") return;
@@ -1841,8 +1865,13 @@ tr.it-more .s-spin { display: inline-block; width: 16px; height: 16px; border-wi
   const evFmt = (d, year) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}) });
   const evLabel = (e) => e.name + (evStatus(e) === "past" ? " " + e.year : "");
   function evLoadList() {
-    if (EV.list || EV.listLoading) return; EV.listLoading = true;
-    fetch("events/index.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { EV.list = d.events || []; evNav(); if (EV.id) renderEvent(); }).catch(() => {});
+    if (EV.list) return Promise.resolve(); if (EV.listPromise) return EV.listPromise;
+    return EV.listPromise = fetch("events/index.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { EV.list = d.events || []; evNav(); if (EV.id) renderEvent(); }).catch(() => { EV.listPromise = null; });
+  }
+  // for the search: every current event's full data
+  function evLoadAll() {
+    return evLoadList().then(() => Promise.all((EV.list || []).filter((e) => evStatus(e) !== "past" && !EV.data[e.id]).map((e) =>
+      fetch("events/" + encodeURIComponent(e.id) + ".json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => { if (d) EV.data[e.id] = d; }).catch(() => {}))));
   }
   const EV_IC = '<svg class="nav-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M3.5 6.25l13 7.5M3.5 13.75l13-7.5"/><path d="M8 3.8 10 5.4l2-1.6M8 16.2l2-1.6 2 1.6"/></svg>';
   // Echo Expeditions: rings spreading out from a centre point
