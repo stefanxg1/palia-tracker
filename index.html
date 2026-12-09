@@ -2051,6 +2051,13 @@ tr.eb-hide { display: none; }
       const shop = EV.tab === "shop", items = shop ? d.shop : d.collect, PH = d.theme === "echo" ? ECHO_PH : EV_PH;
       const groupOf = (x) => shop ? (x.lock || "Available Now") : (x.source || "Other");
       const groups = [...new Set(items.map(groupOf))]; if (shop) groups.sort((a, b) => (b === "Available Now") - (a === "Available Now"));
+      // Runes & Rings: a pill for each group (Astral Runes, Rings Tier I…) to show just that group
+      const pills = d.kind === "feature" && !shop && groups.length > 1;
+      if (!pills || !groups.includes(EV.filter)) EV.filter = "";
+      const shown = EV.filter ? [EV.filter] : groups;
+      if (pills) { const cnt = (g) => { const k = items.filter((x) => groupOf(x) === g).map((x) => EV.tab + ":" + x.name); return k.filter(on).length + "/" + k.length; };
+        html += '<div class="chips ev-pills" role="toolbar" aria-label="Show group">' + ['<button type="button" class="chip" data-evf="" aria-pressed="' + !EV.filter + '">All<span class="n">' + items.filter((x) => on(EV.tab + ":" + x.name)).length + "/" + items.length + '</span></button>']
+          .concat(groups.map((g) => '<button type="button" class="chip" data-evf="' + esc(g) + '" aria-pressed="' + (EV.filter === g) + '">' + esc(g.replace(/\s*\(.*\)$/, "").replace(/^Rings, /, "Rings ")) + '<span class="n">' + cnt(g) + '</span></button>')).join("") + '</div>'; }
       // Type and recipe come from the item catalog unless the event file sets them
       const cat = (x) => IT.byKey && IT.byKey[slug(x.name)], typeOf = (x) => x.type || (cat(x) || {}).cat || "";
       const craftOf = (x) => x.craft || (cat(x) || {}).madeFrom || [];
@@ -2066,7 +2073,7 @@ tr.eb-hide { display: none; }
         '<col class="c-how">' + (hasCraft ? '<col class="c-craft">' : "") + '<col class="c-done"></colgroup>' +
         '<thead><tr><th class="pic"><span hidden>Picture</span></th><th>Name</th>' + (hasRar ? "<th>Rarity</th>" : "") + (hasType ? "<th>Type</th>" : "") +
         '<th>How to Get</th>' + (hasCraft ? "<th>Crafting</th>" : "") + '<th class="c">Done</th></tr></thead><tbody>' +
-        groups.map((g) => { const rows = items.filter((x) => groupOf(x) === g), gk = rows.map((x) => EV.tab + ":" + x.name);
+        shown.map((g) => { const rows = items.filter((x) => groupOf(x) === g), gk = rows.map((x) => EV.tab + ":" + x.name);
           return '<tr class="group"><td colspan="' + cols + '"><div class="grp"><span>' + esc(g) + '<span class="gc">' + gk.filter(on).length + '/' + gk.length + '</span></span></div></td></tr>' +
             rows.map((x) => { const k = EV.tab + ":" + x.name, pic = evPic(x.name), how = howOf(x), craft = craftOf(x);
               return '<tr class="' + (on(k) ? "done" : "") + '"' + (cat(x) ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
@@ -2102,10 +2109,11 @@ tr.eb-hide { display: none; }
       box.querySelectorAll(".ev-task, .ev-mile, .ev-soonrow, .ev-list li").forEach((el) => { const show = tHit || hit(el.textContent); el.classList.toggle("ev-hide", !show); if (show) any = true; });
       box.classList.toggle("ev-hide", !any); });
     let none = root.querySelector(".ev-none");
-    const empty = !!q && !n[EV.tab];
-    if (empty && !none) { none = document.createElement("div"); none.className = "ev-none"; root.prepend(none); }
+    const tbl = root.querySelector("tbody");
+    const empty = !!q && (tbl ? ![...tbl.rows].some((r) => !r.classList.contains("group") && !r.classList.contains("ev-hide")) : !n[EV.tab]);
+    if (empty && !none) { none = document.createElement("div"); none.className = "ev-none"; const pl = root.querySelector(".ev-pills"); if (pl) pl.after(none); else root.prepend(none); }
     if (none) { none.hidden = !empty; if (empty) { const other = Object.keys(n).filter((k) => n[k] && document.querySelector('#ev-tabs [data-evtab="' + k + '"]'));
-      none.textContent = "Nothing here matches “" + $("ev-q").value.trim() + "”." + (other.length ? " Try the tabs that aren't dimmed." : ""); } }
+      none.textContent = "Nothing here matches “" + $("ev-q").value.trim() + "”." + (EV.filter && n[EV.tab] ? " Try All." : other.length ? " Try the tabs that aren't dimmed." : ""); } }
     root.querySelectorAll(".table-box, .ev-over").forEach((el) => el.classList.toggle("ev-hide", empty));
   }
   let evQT; $("ev-q").addEventListener("input", () => { clearTimeout(evQT); evQT = setTimeout(evSearch, 120); });
