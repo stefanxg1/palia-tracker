@@ -3,13 +3,15 @@
   "name": "Helpful Echoling Plush",
   "cat": "Plushes",
   "where": "Collector's Pack",
-  "details": "Found in the Collector's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+  "details": "Found in the Collector's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Helpful_Echoling_Plush.png/128px-Helpful_Echoling_Plush.png?v=9fcab7"
  },
  {
   "name": "Astronomer's Daybed",
   "cat": "Sittables",
   "where": "Designer's Pack",
-  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Astronomer%27s_Daybed.png/128px-Astronomer%27s_Daybed.png?v=e718bc"
  },
  {
   "name": "Echoling Training Dummy",
@@ -29,19 +31,22 @@
   "name": "Lord Bahari Tint",
   "cat": "Tints",
   "where": "Designer's Pack",
-  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Lord_Bahari_Tint.png/128px-Lord_Bahari_Tint.png?v=1eb068"
  },
  {
   "name": "Essence of Echo Tint",
   "cat": "Tints",
   "where": "Designer's Pack",
-  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions."
+  "details": "Found in the Designer's Pack, a Reward Pack from Corruption Level 4 Echo Expeditions.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Essence_of_Echo_Tint.png/128px-Essence_of_Echo_Tint.png?v=253044"
  },
  {
   "name": "Echo Chamber",
   "cat": "Decor",
   "where": "Beyond the Veil",
-  "details": "Reward for completing the main story quest Beyond the Veil."
+  "details": "Reward for completing the main story quest Beyond the Veil.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Echo_Chamber.png/128px-Echo_Chamber.png?v=546d34"
  },
  {
   "name": "Royal Brawler's Ring I",
@@ -49,21 +54,24 @@
   "where": "Echo Expeditions",
   "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
   "rarity": "Common",
-  "desc": "Accessory for Echo Expeditions: Increases Damage."
+  "desc": "Accessory for Echo Expeditions: Increases Damage.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_I.png?v=f4e9c8"
  },
  {
   "name": "Royal Brawler's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
-  "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained."
+  "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_II.png?v=5e0cc3"
  },
  {
   "name": "Royal Brawler's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
-  "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained; Increases Willpower."
+  "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained; Increases Willpower.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_III.png?v=154a67"
  },
  {
   "name": "Royal Technician's Ring I",
@@ -71,21 +79,24 @@
   "where": "Echo Expeditions",
   "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
   "rarity": "Common",
-  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage."
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_I.png?v=d8f167"
  },
  {
   "name": "Royal Technician's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
-  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow."
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_II.png?v=ee0818"
  },
  {
   "name": "Royal Technician's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
-  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow; Increases Critical Strike Chance."
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow; Increases Critical Strike Chance.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_III.png?v=2a681e"
  },
  {
   "name": "Royal Gambler's Ring I",
@@ -93,21 +104,24 @@
   "where": "Echo Expeditions",
   "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
   "rarity": "Common",
-  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance."
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_I.png?v=77cbc7"
  },
  {
   "name": "Royal Gambler's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
-  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing."
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_II.png?v=6658e5"
  },
  {
   "name": "Royal Gambler's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
-  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing; Increases Damage."
+  "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing; Increases Damage.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_III.png?v=111a6a"
  },
  {
   "name": "Royal Knight's Ring I",
@@ -115,21 +129,24 @@
   "where": "Echo Expeditions",
   "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
   "rarity": "Common",
-  "desc": "Accessory for Echo Expeditions: Increases Willpower."
+  "desc": "Accessory for Echo Expeditions: Increases Willpower.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_I.png?v=709251"
  },
  {
   "name": "Royal Knight's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
-  "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate."
+  "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_II.png?v=abb2c6"
  },
  {
   "name": "Royal Knight's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
-  "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate; Reduces Damage."
+  "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate; Reduces Damage.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_III.png?v=4186d8"
  },
  {
   "name": "Royal Enchanter's Ring I",
@@ -137,105 +154,120 @@
   "where": "Echo Expeditions",
   "details": "Chance to drop when you finish an Echo Expedition, from Spellcrafting level 4.",
   "rarity": "Common",
-  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage."
+  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_I.png?v=8804e0"
  },
  {
   "name": "Royal Enchanter's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
-  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration."
+  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_II.png?v=c62735"
  },
  {
   "name": "Royal Enchanter's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
-  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration; Increases Damage Dealt by Status Effects."
+  "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration; Increases Damage Dealt by Status Effects.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_III.png?v=409ef0"
  },
  {
   "name": "Chef's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of cooked dishes."
+  "desc": "Contains a random variety of cooked dishes.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Chef%27s_Pack_I.png?v=391294"
  },
  {
   "name": "Farmer's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of crops."
+  "desc": "Contains a random variety of crops.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Farmer%27s_Pack_I.png/128px-Farmer%27s_Pack_I.png?v=706def"
  },
  {
   "name": "Angler's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of fish."
+  "desc": "Contains a random variety of fish.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Angler%27s_Pack_I.png/128px-Angler%27s_Pack_I.png?v=fbda59"
  },
  {
   "name": "Forager's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of forageables."
+  "desc": "Contains a random variety of forageables.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Forager%27s_Pack_I.png/128px-Forager%27s_Pack_I.png?v=787d58"
  },
  {
   "name": "Hunter's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of pelts and hunting trophies."
+  "desc": "Contains a random variety of pelts and hunting trophies.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hunter%27s_Pack_I.png/128px-Hunter%27s_Pack_I.png?v=cc3ecd"
  },
  {
   "name": "Bug Scout's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of insects."
+  "desc": "Contains a random variety of insects.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bug_Scout%27s_Pack_I.png/128px-Bug_Scout%27s_Pack_I.png?v=54189e"
  },
  {
   "name": "Miner's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of ore."
+  "desc": "Contains a random variety of ore.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Miner%27s_Pack_I.png/128px-Miner%27s_Pack_I.png?v=f4644e"
  },
  {
   "name": "Rancher's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of treat packs."
+  "desc": "Contains a random variety of treat packs.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Rancher%27s_Pack_I.png/128px-Rancher%27s_Pack_I.png?v=f3864d"
  },
  {
   "name": "Lumberjack's Pack",
   "cat": "Other",
   "where": "Echo Expeditions",
   "details": "Reward Pack from Echo Expeditions at any Corruption Level; contents scale with the level. Tradeable: give it to friends at the Trading Posts in the Expedition Sanctuary (up to 10 received a day).",
-  "desc": "Contains a random variety of lumber, seeds and resin."
+  "desc": "Contains a random variety of lumber, seeds and resin.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Lumberjack%27s_Pack_I.png?v=0605e4"
  },
  {
   "name": "Collector's Pack",
   "cat": "Other",
   "where": "Echo Expeditions (Corruption Level 4)",
   "details": "Reward Pack from Corruption Level 4 Echo Expeditions only. Tradeable at the Trading Posts in the Expedition Sanctuary.",
-  "desc": "A random plushie."
+  "desc": "A random plushie.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Collector%27s_Pack.png/128px-Collector%27s_Pack.png?v=6dd982"
  },
  {
   "name": "Designer's Pack",
   "cat": "Other",
   "where": "Echo Expeditions (Corruption Level 4)",
   "details": "Reward Pack from Corruption Level 4 Echo Expeditions only. Tradeable at the Trading Posts in the Expedition Sanctuary.",
-  "desc": "Unique Expedition rewards: Astronomer's Daybed, Echoling Training Dummy, Wall Mounted Staff, Lord Bahari Tint, Essence of Echo Tint."
+  "desc": "Unique Expedition rewards: Astronomer's Daybed, Echoling Training Dummy, Wall Mounted Staff, Lord Bahari Tint, Essence of Echo Tint.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Designer%27s_Pack.png/128px-Designer%27s_Pack.png?v=d8864d"
  },
  {
   "name": "Starstone Pack",
   "cat": "Other",
   "where": "Echo Expeditions (Corruption Level 4)",
   "details": "Reward Pack from Corruption Level 4 Echo Expeditions only. Tradeable at the Trading Posts in the Expedition Sanctuary.",
-  "desc": "A variety of random starstones."
+  "desc": "A variety of random starstones.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Starstone_Pack.png/128px-Starstone_Pack.png?v=4a38e8"
  },
  {
   "name": "Snowy Chalet Dinner Table",
@@ -496,14 +528,16 @@
   "cat": "Decor",
   "where": "Winterlights Store",
   "details": "Sold in the Winterlights Store for Coal (from Snowman Presents) during Winterlights 2026.",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Cheery_Chapaa_Ice_Statue.png/128px-Cheery_Chapaa_Ice_Statue.png?v=58371c"
  },
  {
   "name": "Festive Chapaa Ice Statue",
   "cat": "Decor",
   "where": "Winterlights Store",
   "details": "Sold in the Winterlights Store for Coal (from Snowman Presents) during Winterlights 2026.",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Chapaa_Ice_Statue.png/128px-Festive_Chapaa_Ice_Statue.png?v=d5efd4"
  },
  {
   "name": "Ice-encrusted Wallpaper",
@@ -524,42 +558,47 @@
   "cat": "Plushes",
   "where": "Grow-A-Snowman",
   "details": "Community reward from the Grow-A-Snowman event when players worldwide open 1 million Snowman Presents (Winterlights 2026).",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Plush.png/128px-Festive_Snowman_Plush.png?v=b826fb"
  },
  {
   "name": "Festive Snowman Big Plush",
   "cat": "Plushes",
   "where": "Grow-A-Snowman",
   "details": "Community reward from the Grow-A-Snowman event when players worldwide open 2 million Snowman Presents (Winterlights 2026).",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Big_Plush.png/128px-Festive_Snowman_Big_Plush.png?v=31962e"
  },
  {
   "name": "Festive Snowman Bigger Plush",
   "cat": "Plushes",
   "where": "Grow-A-Snowman",
   "details": "Community reward from the Grow-A-Snowman event when players worldwide open 4 million Snowman Presents (Winterlights 2026).",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Bigger_Plush.png/128px-Festive_Snowman_Bigger_Plush.png?v=7d140d"
  },
  {
   "name": "Festive Snowman Giant Plush",
   "cat": "Plushes",
   "where": "Grow-A-Snowman",
   "details": "Community reward from the Grow-A-Snowman event when players worldwide open 7 million Snowman Presents (Winterlights 2026).",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Giant_Plush.png/128px-Festive_Snowman_Giant_Plush.png?v=3ab3e3"
  },
  {
   "name": "Festive Snowman Giga Plush",
   "cat": "Plushes",
   "where": "Grow-A-Snowman",
   "details": "Community reward from the Grow-A-Snowman event when players worldwide open 11 million Snowman Presents (Winterlights 2026).",
-  "event": "Winterlights"
+  "event": "Winterlights",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Giga_Plush.png/128px-Festive_Snowman_Giga_Plush.png?v=c81f38"
  },
-{
- "name": "Teatime Tiered Tray",
- "cat": "Knickknacks",
- "rarity": "Epic",
- "where": "Crafted – Worktable",
- "details": "Teatime set recipe, learned through Inspiration while crafting other Teatime decor. Made from 3 Jadium Bar, 3 Ceramic and 1 Silk.",
- "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Teatime_Tiered_Tray.png?v=95d111"
-}
+ {
+  "name": "Teatime Tiered Tray",
+  "cat": "Knickknacks",
+  "rarity": "Epic",
+  "where": "Crafted – Worktable",
+  "details": "Teatime set recipe, learned through Inspiration while crafting other Teatime decor. Made from 3 Jadium Bar, 3 Ceramic and 1 Silk.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Teatime_Tiered_Tray.png?v=95d111"
+ }
 ]
