@@ -108,49 +108,56 @@
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Granted when you unlock Echo Expeditions",
-      "howNote": "Spells: Fireball, Conflagration, Phoenixfire Ray"
+      "howNote": "Spells: Fireball, Conflagration, Phoenixfire Ray",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Pyro_Mage.png?v=bd2a3a"
     },
     {
       "name": "Boreal Ranger",
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Recipe from the Spellcrafting Guild Store at level 2, crafted at the Runecrafter",
-      "howNote": "Spells: Snowstrike, Cold Front, Permafrost"
+      "howNote": "Spells: Snowstrike, Cold Front, Permafrost",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Boreal_Ranger.png?v=062261"
     },
     {
       "name": "Strategist",
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Recipe from the Spellcrafting Guild Store at level 5, crafted at the Runecrafter",
-      "howNote": "Spells: Analytic Strike, Ley Lines, Convergence"
+      "howNote": "Spells: Analytic Strike, Ley Lines, Convergence",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Strategist.png?v=37bb61"
     },
     {
       "name": "Kingsguard",
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter",
-      "howNote": "Spells: Noble Cleave, Divine Reign, Royal Decree"
+      "howNote": "Spells: Noble Cleave, Divine Reign, Royal Decree",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Kingsguard.png?v=ceebcd"
     },
     {
       "name": "Tempest",
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Mailed after the \"Beyond the Veil\" quest",
-      "howNote": "Spells: Piercing Wind, Shear Shot, Tornado"
+      "howNote": "Spells: Piercing Wind, Shear Shot, Tornado",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Tempest.png?v=6be60c"
     },
     {
       "name": "Reaper",
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Echoling Reaper Accomplishment",
-      "howNote": "Spells: Scythe Throw, Culling Circle, Reaper's Toll"
+      "howNote": "Spells: Scythe Throw, Culling Circle, Reaper's Toll",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Reaper.png?v=b176a1"
     },
     {
       "name": "Plushcaller",
       "source": "Astral Runes",
       "type": "Astral Rune",
       "note": "Plush Collector Accomplishment",
-      "howNote": "Spells: Duskwing Ray, Maws Attacks, Frogbert's Revenge"
+      "howNote": "Spells: Duskwing Ray, Maws Attacks, Frogbert's Revenge",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Plushcaller.png?v=d2f1c1"
     },
     {
       "name": "Stellar Pyro Mage",
@@ -435,19 +442,22 @@
       "name": "I'm down! Sticker",
       "source": "Path of the Expeditioner",
       "note": "Lunar Path reward",
-      "type": "Sticker"
+      "type": "Sticker",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/I%27m_Down%21_Sticker.png?v=5823b5"
     },
     {
       "name": "This one! Sticker",
       "source": "Path of the Expeditioner",
       "note": "Lunar Path reward",
-      "type": "Sticker"
+      "type": "Sticker",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/This_One%21_Sticker.png?v=8c9003"
     },
     {
       "name": "We did it! Sticker",
       "source": "Path of the Expeditioner",
       "note": "Lunar Path reward",
-      "type": "Sticker"
+      "type": "Sticker",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/We_Did_It%21_Sticker.png?v=6bf5f5"
     },
     {
       "name": "Expedition Underway",

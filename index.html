@@ -1642,7 +1642,7 @@ tr.eb-hide { display: none; }
       add({ name: d.name, kind: "Event", type: d.kind === "feature" ? "New feature" : "Event", location: d.update ? "New in " + d.update : "", pic: d.logo || "", open: { ev: m.id } });
       const tabName = { shop: "Shop", collect: d.kind === "feature" ? "Runes & Rings" : "Collect" };
       ["shop", "collect"].forEach((tab) => (d[tab] || []).forEach((x) => add({ name: x.name, kind: "Event", type: x.type || tabName[tab], rarity: x.rarity,
-        location: d.name + " · " + tabName[tab], bundle: [x.lock, x.source, x.how, x.note].filter(Boolean).join(" "), pic: evPic(x.name), open: { ev: m.id, tab, name: x.name } })));
+        location: d.name + " · " + tabName[tab], bundle: [x.lock, x.source, x.how, x.note].filter(Boolean).join(" "), pic: evPic(x.name) || x.img || "", open: { ev: m.id, tab, name: x.name } })));
       (d.bundles || []).forEach((b) => b.items.forEach((x) => add({ name: x.name, kind: "Event", type: "Bundle", location: "Event Bundles · " + b.name, bundle: x.where, pic: evPic(x.name), open: { ev: m.id, tab: "bundles", name: x.name } })));
     });
     return out;
@@ -2075,7 +2075,7 @@ tr.eb-hide { display: none; }
         '<th>How to Get</th>' + (hasCraft ? "<th>Crafting</th>" : "") + '<th class="c">Done</th></tr></thead><tbody>' +
         shown.map((g) => { const rows = items.filter((x) => groupOf(x) === g), gk = rows.map((x) => EV.tab + ":" + x.name);
           return '<tr class="group"><td colspan="' + cols + '"><div class="grp"><span>' + esc(g) + '<span class="gc">' + gk.filter(on).length + '/' + gk.length + '</span></span></div></td></tr>' +
-            rows.map((x) => { const k = EV.tab + ":" + x.name, pic = evPic(x.name), how = howOf(x), craft = craftOf(x);
+            rows.map((x) => { const k = EV.tab + ":" + x.name, pic = evPic(x.name) || x.img || "", how = howOf(x), craft = craftOf(x);
               return '<tr class="' + (on(k) ? "done" : "") + '"' + (cat(x) ? ' data-evopen="' + esc(x.name) + '"' : "") + '>' +
                 '<td class="pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" width="48" height="48" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'\'">' + PH.replace('<span ', '<span style="display:none" ') : PH) + '</td>' +
                 '<td><div class="name">' + esc(x.name) + '</div></td>' +
