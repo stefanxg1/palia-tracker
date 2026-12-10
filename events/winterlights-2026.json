@@ -8,7 +8,7 @@
   "end": null,
   "theme": "winter",
   "source": "https://palia.com/news/patch-209",
-  "note": "From the 0.209 patch notes and last year's Winterlights. The end date and store prices haven't been announced.",
+  "note": "New items are from the 0.209 patch notes; the rest of the store and its prices are from the Palia Wiki's Winterlights Store. Prices for this year's new items haven't been announced.",
   "endingSoon": [],
   "tasks": [
     {
@@ -165,6 +165,36 @@
   ],
   "shop": [
     {
+      "name": "Wreath Icon",
+      "type": "Profile Icon",
+      "how": "Winterlights Store",
+      "lock": "New This Year"
+    },
+    {
+      "name": "Cheery Chapaa Ice Statue",
+      "type": "Decor",
+      "how": "Winterlights Store",
+      "lock": "New This Year"
+    },
+    {
+      "name": "Festive Chapaa Ice Statue",
+      "type": "Decor",
+      "how": "Winterlights Store",
+      "lock": "New This Year"
+    },
+    {
+      "name": "Ice-encrusted Wallpaper",
+      "type": "Surfaces",
+      "how": "Winterlights Store",
+      "lock": "New This Year"
+    },
+    {
+      "name": "Snowflake Tiled Floor",
+      "type": "Surfaces",
+      "how": "Winterlights Store",
+      "lock": "New This Year"
+    },
+    {
       "name": "The Sugar Plum Fairy",
       "lock": "After the Bulletin Board quest",
       "type": "Player Title",
@@ -183,137 +213,308 @@
       "how": "Winterlights Store"
     },
     {
-      "name": "Wreath Icon",
-      "type": "Profile Icon",
-      "how": "Winterlights Store"
-    },
-    {
-      "name": "Cheery Chapaa Ice Statue",
-      "type": "Decor",
-      "how": "Winterlights Store"
-    },
-    {
-      "name": "Festive Chapaa Ice Statue",
-      "type": "Decor",
-      "how": "Winterlights Store"
-    },
-    {
-      "name": "Ice-encrusted Wallpaper",
-      "type": "Surfaces",
-      "how": "Winterlights Store"
-    },
-    {
-      "name": "Snowflake Tiled Floor",
-      "type": "Surfaces",
-      "how": "Winterlights Store"
-    },
-    {
-      "name": "Side Icicles",
-      "type": "Decor",
-      "how": "Winterlights Store"
-    },
-    {
-      "name": "Pitch Icicles",
-      "type": "Decor",
-      "how": "Winterlights Store"
+      "name": "Short Icicles",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "350 Gold"
     },
     {
       "name": "Corner Icicles",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "350 Gold"
+    },
+    {
+      "name": "Long Icicles",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "350 Gold"
+    },
+    {
+      "name": "Winterlights Red Present",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "400 Gold"
+    },
+    {
+      "name": "Winterlights Green Present",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "400 Gold"
+    },
+    {
+      "name": "Winterlights Blue Present",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "400 Gold"
+    },
+    {
+      "name": "Winterlights Snowbank",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "1,000 Gold"
+    },
+    {
+      "name": "Winterlights Snowdrift",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "1,000 Gold"
+    },
+    {
+      "name": "Winterlights Snow Mound",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "1,000 Gold"
+    },
+    {
+      "name": "Winterlights Ice Patch",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "1,000 Gold"
+    },
+    {
+      "name": "Winterlights Charcuterie",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "490 Gold"
+    },
+    {
+      "name": "Winterlights Snowball",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "20 Gold"
+    },
+    {
+      "name": "Snowy Tiled Roof",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "2,500 Gold"
+    },
+    {
+      "name": "Winterlights Snowy Tree",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "2,000 Gold"
+    },
+    {
+      "name": "Winterlights Leaf Pile",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "1,500 Gold",
       "type": "Decor",
-      "how": "Winterlights Store"
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Spooky_Leaf_Pile.png?v=a53385"
     },
     {
-      "name": "Winterlights Candy Ornament",
-      "lock": "After the Winterlights Quest",
+      "name": "Winterlights Fall Leaves",
+      "lock": "Store Items",
+      "how": "Winterlights Store",
+      "howNote": "750 Gold",
+      "type": "Decor",
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Spooky_Fall_Leaves.png?v=88b779"
+    },
+    {
+      "name": "Wintery Tint",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "150 Gold"
+      "howNote": "1,000 Gold"
     },
     {
-      "name": "Winterlights Orb Ornament",
-      "lock": "After the Winterlights Quest",
-      "how": "Winterlights Store recipe"
+      "name": "Snowy Stump Chair",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
     },
     {
-      "name": "Winterlights Brass Ornament",
-      "lock": "After the Winterlights Quest",
+      "name": "Snowy Garden Sernuk",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Snowy Small Bench",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Snowy Dining Table",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Snowy Log Dining Chair",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Snowy Log Carrier",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Snowy Stool",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Large Snowy Bench",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Snowy Chapaa",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Winterlights Tree Topper",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
+    },
+    {
+      "name": "Winterlights Gold Topper",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
       "howNote": "150 Gold"
     },
     {
       "name": "Winterlights Icy Tree Topper",
-      "lock": "After the Winterlights Quest",
-      "how": "Winterlights Store recipe"
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Winterlights Glass Ornament",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Winterlights Stripe Ornament",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Winterlights Silver Bell",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Winterlights Orb Ornament",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Winterlights Brass Ornament",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Winterlights Candy Ornament",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
     },
     {
       "name": "Winterlights Ashura Ornament",
-      "lock": "After the Winterlights Quest",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
       "howNote": "150 Gold"
     },
     {
       "name": "Winterlights Reth Ornament",
-      "lock": "After the Winterlights Quest",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
       "howNote": "150 Gold"
     },
     {
-      "name": "Wintery Tint",
+      "name": "Winterlights Silver Plate",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "This update only"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Log Carrier",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Gold Plate",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Log Dining Chair",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Stockings",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold · Also in Winterlights Gift Bags"
     },
     {
-      "name": "Snowy Dining Table",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Silver Wreath",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Small Bench",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Gold Wreath",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Garden Sernuk",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Coat Rack",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Stump Chair",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Skates Decor",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Large Snowy Bench",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Snowshoes",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Stool",
-      "lock": "After all of Zeki's chests",
+      "name": "Winterlights Mitten Decor",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
     },
     {
-      "name": "Snowy Chapaa",
-      "lock": "After all of Zeki's chests",
+      "name": "Snowy Chapaa Rug",
+      "lock": "Store Recipes",
       "how": "Winterlights Store recipe",
-      "howNote": "Also in Winterlights Gift Bags"
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Jolly Chapaa Rug",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Snowy Ormuu Rug",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
+    },
+    {
+      "name": "Jolly Ormuu Rug",
+      "lock": "Store Recipes",
+      "how": "Winterlights Store recipe",
+      "howNote": "150 Gold"
     }
   ],
   "collect": [
