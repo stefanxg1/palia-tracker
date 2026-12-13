@@ -63,7 +63,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
   "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_II.png?v=5e0cc3"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_II.png?v=5e0cc3",
+  "madeFrom": [
+   {
+    "name": "Royal Brawler's Ring I",
+    "qty": 3
+   },
+   {
+    "name": "Heartwood Plank",
+    "qty": 80
+   },
+   {
+    "name": "Anemone Flower",
+    "qty": 3
+   }
+  ]
  },
  {
   "name": "Royal Brawler's Ring III",
@@ -71,7 +85,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
   "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained; Increases Willpower.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_III.png?v=154a67"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_III.png?v=154a67",
+  "madeFrom": [
+   {
+    "name": "Royal Brawler's Ring II",
+    "qty": 3
+   },
+   {
+    "name": "Jadium Bar",
+    "qty": 35
+   },
+   {
+    "name": "Royal Wisteria",
+    "qty": 1
+   }
+  ]
  },
  {
   "name": "Royal Technician's Ring I",
@@ -88,7 +116,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_II.png?v=ee0818"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_II.png?v=ee0818",
+  "madeFrom": [
+   {
+    "name": "Royal Technician's Ring I",
+    "qty": 3
+   },
+   {
+    "name": "Ashwood Plank",
+    "qty": 80
+   },
+   {
+    "name": "Staircase Mushroom",
+    "qty": 10
+   }
+  ]
  },
  {
   "name": "Royal Technician's Ring III",
@@ -113,7 +155,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_II.png?v=6658e5"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_II.png?v=6658e5",
+  "madeFrom": [
+   {
+    "name": "Royal Gambler's Ring I",
+    "qty": 3
+   },
+   {
+    "name": "Leather",
+    "qty": 25
+   },
+   {
+    "name": "Quartz",
+    "qty": 1
+   }
+  ]
  },
  {
   "name": "Royal Gambler's Ring III",
@@ -121,7 +177,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing; Increases Damage.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_III.png?v=111a6a"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_III.png?v=111a6a",
+  "madeFrom": [
+   {
+    "name": "Royal Gambler's Ring II",
+    "qty": 3
+   },
+   {
+    "name": "Palium Bar",
+    "qty": 35
+   },
+   {
+    "name": "Elderwood Cosmo",
+    "qty": 3
+   }
+  ]
  },
  {
   "name": "Royal Knight's Ring I",
@@ -138,7 +208,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
   "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_II.png?v=abb2c6"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_II.png?v=abb2c6",
+  "madeFrom": [
+   {
+    "name": "Royal Knight's Ring I",
+    "qty": 3
+   },
+   {
+    "name": "Fabric",
+    "qty": 25
+   },
+   {
+    "name": "Dragon's Beard Peat",
+    "qty": 3
+   }
+  ]
  },
  {
   "name": "Royal Knight's Ring III",
@@ -146,7 +230,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
   "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate; Reduces Damage.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_III.png?v=4186d8"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_III.png?v=4186d8",
+  "madeFrom": [
+   {
+    "name": "Royal Knight's Ring II",
+    "qty": 3
+   },
+   {
+    "name": "Ancient Wood Plank",
+    "qty": 80
+   },
+   {
+    "name": "Blue Crab",
+    "qty": 5
+   }
+  ]
  },
  {
   "name": "Royal Enchanter's Ring I",
@@ -163,7 +261,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
   "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_II.png?v=c62735"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_II.png?v=c62735",
+  "madeFrom": [
+   {
+    "name": "Royal Enchanter's Ring I",
+    "qty": 3
+   },
+   {
+    "name": "Iron Bar",
+    "qty": 35
+   },
+   {
+    "name": "Gillyfin",
+    "qty": 5
+   }
+  ]
  },
  {
   "name": "Royal Enchanter's Ring III",
@@ -171,7 +283,21 @@
   "where": "Spellcrafting Guild Store recipe",
   "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
   "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration; Increases Damage Dealt by Status Effects.",
-  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_III.png?v=409ef0"
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_III.png?v=409ef0",
+  "madeFrom": [
+   {
+    "name": "Royal Enchanter's Ring II",
+    "qty": 3
+   },
+   {
+    "name": "Silk",
+    "qty": 10
+   },
+   {
+    "name": "Void Ray",
+    "qty": 1
+   }
+  ]
  },
  {
   "name": "Chef's Pack",
@@ -600,5 +726,141 @@
   "where": "Crafted – Worktable",
   "details": "Teatime set recipe, learned through Inspiration while crafting other Teatime decor. Made from 3 Jadium Bar, 3 Ceramic and 1 Silk.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Teatime_Tiered_Tray.png?v=95d111"
+ },
+ {
+  "name": "Pyro Mage",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Granted when you unlock Echo Expeditions",
+  "details": "Granted when you unlock Echo Expeditions.",
+  "desc": "Once used by Ancient Human soldiers to harness the flames of the Phoenix. Specializes in directly damaging Echolings through fiery spells. Spells: Fireball, Conflagration, Phoenixfire Ray.",
+  "rarity": "Common",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Pyro_Mage.png?v=bd2a3a"
+ },
+ {
+  "name": "Boreal Ranger",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Crafted – Runecrafter",
+  "details": "Recipe from the Spellcrafting Guild Store at level 2, crafted at the Runecrafter.",
+  "desc": "Hailing from the frozen lands of Barafuu, these warriors once defended the tundra against all who dared tread through its frozen fields. Specializes in magic that freezes foes in their tracks. Spells: Snowstrike, Cold Front, Permafrost.",
+  "rarity": "Common",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Boreal_Ranger.png?v=062261",
+  "madeFrom": [
+   {
+    "name": "Silver Bar",
+    "qty": 1
+   },
+   {
+    "name": "Fur",
+    "qty": 30
+   },
+   {
+    "name": "Crystal Lake Lotus",
+    "qty": 10
+   }
+  ]
+ },
+ {
+  "name": "Strategist",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Crafted – Runecrafter",
+  "details": "Recipe from the Spellcrafting Guild Store at level 5, crafted at the Runecrafter.",
+  "desc": "The most powerful runecrafters of King Mudan's army were elevated to the vaunted title of Strategist, and it was they who truly won his wars. Specializes in exposing enemy weaknesses and buffing party damage through identifying the convergence of magical ley lines. Spells: Analytic Strike, Ley Lines, Convergence.",
+  "rarity": "Uncommon",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Strategist.png?v=37bb61",
+  "madeFrom": [
+   {
+    "name": "Flow-Infused Plank",
+    "qty": 50
+   },
+   {
+    "name": "Palium Bar",
+    "qty": 20
+   },
+   {
+    "name": "Aquamarine",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "name": "Kingsguard",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter",
+  "details": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter.",
+  "desc": "Spells: Noble Cleave, Divine Reign, Royal Decree.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Kingsguard.png?v=ceebcd"
+ },
+ {
+  "name": "Tempest",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Mailed after the \"Beyond the Veil\" quest",
+  "details": "Mailed after the \"Beyond the Veil\" quest.",
+  "desc": "Spells: Piercing Wind, Shear Shot, Tornado.",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Tempest.png?v=6be60c"
+ },
+ {
+  "name": "Reaper",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Crafted – Runecrafter",
+  "details": "Recipe from the Echoling Reaper Accomplishment, crafted at the Runecrafter.",
+  "desc": "The Reapers, guided by Sadeel, sought to remind the immortal humans of old what they had forgotten to fear. Summons a spectral scythe to deal a large amount of damage to all Echolings in your path. Spells: Scythe Throw, Culling Circle, Reaper's Toll.",
+  "rarity": "Rare",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Reaper.png?v=b176a1",
+  "madeFrom": [
+   {
+    "name": "Vampire Crab",
+    "qty": 3
+   },
+   {
+    "name": "Blood Beetle",
+    "qty": 3
+   },
+   {
+    "name": "Devilfish",
+    "qty": 3
+   },
+   {
+    "name": "Onyx",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "name": "Plushcaller",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Crafted – Runecrafter",
+  "details": "Recipe from the Plush Collector Accomplishment, crafted at the Runecrafter.",
+  "desc": "When the Ancient Humans developed the first Astral Runes, they could have never imagined their descendants would perfect the art with the creation of the Plushcaller. Through the power of friendship, the Plushcaller summons plushies to aid them in the midst of battle. Spells: Duskwing Ray, Maws Attacks, Frogbert's Revenge.",
+  "rarity": "Rare",
+  "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Plushcaller.png?v=d2f1c1",
+  "madeFrom": [
+   {
+    "name": "Duskwing Butterfly Plush",
+    "qty": 1
+   },
+   {
+    "name": "Maws Plush",
+    "qty": 1
+   },
+   {
+    "name": "Frogbert Plush",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "name": "Stellar Pyro Mage",
+  "cat": "Equipment",
+  "type": "Astral Rune",
+  "where": "Premium Store: Infernal Scepter or Runewarrior Bundle",
+  "details": "Premium Store: Infernal Scepter or Runewarrior Bundle.",
+  "desc": "Spells: Scorching Fireball, Volatile Conflagration, Ignition Beam."
  }
 ]
