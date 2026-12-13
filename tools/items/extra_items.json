@@ -61,7 +61,7 @@
   "name": "Royal Brawler's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7, for 5,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_II.png?v=5e0cc3",
   "madeFrom": [
@@ -83,7 +83,7 @@
   "name": "Royal Brawler's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9, for 20,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Damage; Increases XP Gained; Increases Willpower.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_III.png?v=154a67",
   "madeFrom": [
@@ -114,7 +114,7 @@
   "name": "Royal Technician's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7, for 5,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_II.png?v=ee0818",
   "madeFrom": [
@@ -136,7 +136,7 @@
   "name": "Royal Technician's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9, for 20,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Damage; Reduces the Effects of Slow; Increases Critical Strike Chance.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_III.png?v=2a681e"
  },
@@ -153,7 +153,7 @@
   "name": "Royal Gambler's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7, for 5,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_II.png?v=6658e5",
   "madeFrom": [
@@ -175,7 +175,7 @@
   "name": "Royal Gambler's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9, for 20,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Critical Strike Chance; Increases Healing Received from Cleansing; Increases Damage.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_III.png?v=111a6a",
   "madeFrom": [
@@ -206,7 +206,7 @@
   "name": "Royal Knight's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7, for 5,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_II.png?v=abb2c6",
   "madeFrom": [
@@ -228,7 +228,7 @@
   "name": "Royal Knight's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9, for 20,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Willpower; Increases Cooldown Recovery Rate; Reduces Damage.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_III.png?v=4186d8",
   "madeFrom": [
@@ -259,7 +259,7 @@
   "name": "Royal Enchanter's Ring II",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 7, for 5,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_II.png?v=c62735",
   "madeFrom": [
@@ -281,7 +281,7 @@
   "name": "Royal Enchanter's Ring III",
   "cat": "Equipment",
   "where": "Spellcrafting Guild Store recipe",
-  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9.",
+  "details": "Crafted from a recipe sold in the Spellcrafting Guild Store at Spellcrafting level 9, for 20,000 Gold.",
   "desc": "Accessory for Echo Expeditions: Increases Elemental Damage; Increases Status Effect Duration; Increases Damage Dealt by Status Effects.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_III.png?v=409ef0",
   "madeFrom": [
@@ -742,7 +742,7 @@
   "cat": "Equipment",
   "type": "Astral Rune",
   "where": "Crafted – Runecrafter",
-  "details": "Recipe from the Spellcrafting Guild Store at level 2, crafted at the Runecrafter.",
+  "details": "Recipe from the Spellcrafting Guild Store at level 2 for 2,000 Gold, crafted at the Runecrafter.",
   "desc": "Hailing from the frozen lands of Barafuu, these warriors once defended the tundra against all who dared tread through its frozen fields. Specializes in magic that freezes foes in their tracks. Spells: Snowstrike, Cold Front, Permafrost.",
   "rarity": "Common",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Boreal_Ranger.png?v=062261",
@@ -766,7 +766,7 @@
   "cat": "Equipment",
   "type": "Astral Rune",
   "where": "Crafted – Runecrafter",
-  "details": "Recipe from the Spellcrafting Guild Store at level 5, crafted at the Runecrafter.",
+  "details": "Recipe from the Spellcrafting Guild Store at level 5 for 10,000 Gold, crafted at the Runecrafter.",
   "desc": "The most powerful runecrafters of King Mudan's army were elevated to the vaunted title of Strategist, and it was they who truly won his wars. Specializes in exposing enemy weaknesses and buffing party damage through identifying the convergence of magical ley lines. Spells: Analytic Strike, Ley Lines, Convergence.",
   "rarity": "Uncommon",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Strategist.png?v=37bb61",
@@ -790,7 +790,7 @@
   "cat": "Equipment",
   "type": "Astral Rune",
   "where": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter",
-  "details": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter.",
+  "details": "Recipe from the Spellcrafting Guild Store at level 10 for 25,000 Gold, crafted at the Runecrafter.",
   "desc": "Spells: Noble Cleave, Divine Reign, Royal Decree.",
   "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Kingsguard.png?v=ceebcd"
  },

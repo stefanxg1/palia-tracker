@@ -512,6 +512,7 @@ col.c-sused { width: 30%; }
 .acard .ev-ph svg { width: 44px; height: 44px; }
 .ev-ph-echo { color: #c9a6ff; }
 .ev-table col.c-rar { width: 140px; } .ev-table col.c-type { width: 130px; } .ev-table col.c-item { width: 270px; } .ev-table col.c-how { width: 24%; }
+.ev-cost { margin-top: 6px; font-size: .8rem; color: var(--muted); } .ev-cost b { color: var(--gold, #e8c15a); font-variant-numeric: tabular-nums; }
 .ev-station { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
 .ev-table .ings .ticon { width: 18px; height: 18px; object-fit: contain; }
 #ev-root .ev-table tbody tr:not(.group) td { transition: background .12s; }
@@ -2065,7 +2066,9 @@ tr.eb-hide { display: none; }
       const howOf = (x) => shop ? x.how || x.price : x.note;
       // the crafting station, from the catalog's "Crafted – Worktable, …" or "Tint Crafter"
       const stationOf = (x) => { if (x.station) return x.station; const w = (cat(x) || {}).where || "", m = w.match(/Crafted – ([^,]+)/); return m ? m[1] : /Tint Crafter/.test(w) ? "Tint Crafter" : ""; };
-      const hasRar = items.some((x) => "rarity" in x), hasType = items.some(typeOf), hasCraft = items.some((x) => craftOf(x).length);
+      const hasRar = items.some((x) => "rarity" in x), hasType = items.some(typeOf), hasCraft = items.some((x) => craftOf(x).length || x.recipeCost);
+      // what the recipe costs in the Guild Store (runes and rings)
+      const costOf = (x) => x.recipeCost ? '<div class="ev-cost">Recipe <b>' + esc(x.recipeCost.toLocaleString()) + '</b> Gold</div>' : "";
       const cols = 4 + hasRar + hasType + hasCraft;
       // each ingredient opens its own card (where to get it, what it's made from), like the ingredients on the other pages
       const chip = (g, owner) => { const ic = ingIcon(g.name) || (evPic(g.name) ? '<img class="ticon" src="' + esc(evPic(g.name)) + '" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">' : "");
@@ -2084,7 +2087,7 @@ tr.eb-hide { display: none; }
                 (hasRar ? '<td>' + (x.rarity ? rarityChip(x.rarity) : '<span class="dim" title="Not known yet">—</span>') + '</td>' : "") +
                 (hasType ? '<td>' + (typeOf(x) ? esc(typeOf(x)) : dash) + '</td>' : "") +
                 '<td>' + (how ? esc(how) + (x.howNote ? '<div class="ev-sub">' + esc(x.howNote) + '</div>' : "") : dash) + '</td>' +
-                (hasCraft ? '<td>' + (craft.length ? (stationOf(x) ? '<div class="ev-station">' + esc(stationOf(x)) + '</div>' : "") + '<div class="ings">' + craft.map((g) => chip(g, x.name)).join("") + '</div>' : dash) + '</td>' : "") +
+                (hasCraft ? '<td>' + (craft.length ? (stationOf(x) ? '<div class="ev-station">' + esc(stationOf(x)) + '</div>' : "") + '<div class="ings">' + craft.map((g) => chip(g, x.name)).join("") + '</div>' : x.recipeCost ? '<div class="ev-sub">Ingredients not known yet</div>' : dash) + costOf(x) + '</td>' : "") +
                 '<td class="c">' + check(k, x.name) + '</td></tr>'; }).join(""); }).join("") + '</tbody></table></div>';
     }
     if (d.note) html += '<p class="it-note">' + esc(d.note) + (d.source ? ' <a href="' + esc(d.source) + '" target="_blank" rel="noopener">Patch notes</a>' : "") + '</p>';

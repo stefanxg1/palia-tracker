@@ -7,7 +7,7 @@
   "start": "2026-12-08",
   "end": null,
   "source": "https://palia.com/news/patch-209",
-  "note": "From the 0.209 patch notes and the Palia Wiki (accomplishments and Renown added on launch day). Rune and ring recipes are from the wiki; Kingsguard's recipe isn't there yet.",
+  "note": "From the 0.209 patch notes and the Palia Wiki (accomplishments and Renown added on launch day). Rune and ring recipes and Guild Store prices are from the wiki; Kingsguard's recipe isn't there yet.",
   "tasks": [
     {
       "name": "Unlock Echo Expeditions",
@@ -118,7 +118,8 @@
       "note": "Recipe from the Spellcrafting Guild Store at level 2, crafted at the Runecrafter",
       "howNote": "Spells: Snowstrike, Cold Front, Permafrost",
       "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Boreal_Ranger.png?v=062261",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 2000
     },
     {
       "name": "Strategist",
@@ -127,7 +128,8 @@
       "note": "Recipe from the Spellcrafting Guild Store at level 5, crafted at the Runecrafter",
       "howNote": "Spells: Analytic Strike, Ley Lines, Convergence",
       "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Strategist.png?v=37bb61",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 10000
     },
     {
       "name": "Kingsguard",
@@ -135,7 +137,8 @@
       "type": "Astral Rune",
       "note": "Recipe from the Spellcrafting Guild Store at level 10, crafted at the Runecrafter",
       "howNote": "Spells: Noble Cleave, Divine Reign, Royal Decree",
-      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Kingsguard.png?v=ceebcd"
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Kingsguard.png?v=ceebcd",
+      "recipeCost": 25000
     },
     {
       "name": "Tempest",
@@ -205,69 +208,79 @@
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Damage, + XP gained",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 5000
     },
     {
       "name": "Royal Technician's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Critical Strike Damage, + less Slow",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 5000
     },
     {
       "name": "Royal Gambler's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Critical Strike Chance, + Healing from Cleansing",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 5000
     },
     {
       "name": "Royal Knight's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Willpower, + Cooldown Recovery",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 5000
     },
     {
       "name": "Royal Enchanter's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
       "howNote": "+ Elemental Damage, + Status Effect Duration",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 5000
     },
     {
       "name": "Royal Brawler's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Damage, + XP gained, + Willpower",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 20000
     },
     {
       "name": "Royal Technician's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
-      "howNote": "+ Critical Strike Damage, + less Slow, + Critical Strike Chance"
+      "howNote": "+ Critical Strike Damage, + less Slow, + Critical Strike Chance",
+      "recipeCost": 20000
     },
     {
       "name": "Royal Gambler's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Critical Strike Chance, + Healing from Cleansing, + Damage",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 20000
     },
     {
       "name": "Royal Knight's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Willpower, + Cooldown Recovery, + less Damage taken",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 20000
     },
     {
       "name": "Royal Enchanter's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
       "howNote": "+ Elemental Damage, + Status Effect Duration, + Status Effect Damage",
-      "station": "Runecrafter"
+      "station": "Runecrafter",
+      "recipeCost": 20000
     },
     {
       "name": "Helpful Echoling Plush",
