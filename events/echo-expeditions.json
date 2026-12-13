@@ -7,7 +7,7 @@
   "start": "2026-12-08",
   "end": null,
   "source": "https://palia.com/news/patch-209",
-  "note": "From the 0.209 patch notes and the Palia Wiki (accomplishments and Renown added on launch day). Runecrafter recipes (what each rune costs to craft), ring recipes and Guild Store prices aren't on the wiki or any database yet, and most new items have no wiki picture yet.",
+  "note": "From the 0.209 patch notes and the Palia Wiki (accomplishments and Renown added on launch day). Rune and ring recipes are from the wiki; Kingsguard's recipe isn't there yet.",
   "tasks": [
     {
       "name": "Unlock Echo Expeditions",
@@ -117,7 +117,8 @@
       "type": "Astral Rune",
       "note": "Recipe from the Spellcrafting Guild Store at level 2, crafted at the Runecrafter",
       "howNote": "Spells: Snowstrike, Cold Front, Permafrost",
-      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Boreal_Ranger.png?v=062261"
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Boreal_Ranger.png?v=062261",
+      "station": "Runecrafter"
     },
     {
       "name": "Strategist",
@@ -125,7 +126,8 @@
       "type": "Astral Rune",
       "note": "Recipe from the Spellcrafting Guild Store at level 5, crafted at the Runecrafter",
       "howNote": "Spells: Analytic Strike, Ley Lines, Convergence",
-      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Strategist.png?v=37bb61"
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Strategist.png?v=37bb61",
+      "station": "Runecrafter"
     },
     {
       "name": "Kingsguard",
@@ -147,17 +149,19 @@
       "name": "Reaper",
       "source": "Astral Runes",
       "type": "Astral Rune",
-      "note": "Echoling Reaper Accomplishment",
+      "note": "Recipe from the Echoling Reaper Accomplishment, crafted at the Runecrafter",
       "howNote": "Spells: Scythe Throw, Culling Circle, Reaper's Toll",
-      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Reaper.png?v=b176a1"
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Reaper.png?v=b176a1",
+      "station": "Runecrafter"
     },
     {
       "name": "Plushcaller",
       "source": "Astral Runes",
       "type": "Astral Rune",
-      "note": "Plush Collector Accomplishment",
+      "note": "Recipe from the Plush Collector Accomplishment, crafted at the Runecrafter",
       "howNote": "Spells: Duskwing Ray, Maws Attacks, Frogbert's Revenge",
-      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Plushcaller.png?v=d2f1c1"
+      "img": "https://wikis.cdn.nucleus.bot/paliawiki.org/Plushcaller.png?v=d2f1c1",
+      "station": "Runecrafter"
     },
     {
       "name": "Stellar Pyro Mage",
@@ -200,37 +204,43 @@
       "name": "Royal Brawler's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
-      "howNote": "+ Damage, + XP gained"
+      "howNote": "+ Damage, + XP gained",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Technician's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
-      "howNote": "+ Critical Strike Damage, + less Slow"
+      "howNote": "+ Critical Strike Damage, + less Slow",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Gambler's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
-      "howNote": "+ Critical Strike Chance, + Healing from Cleansing"
+      "howNote": "+ Critical Strike Chance, + Healing from Cleansing",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Knight's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
-      "howNote": "+ Willpower, + Cooldown Recovery"
+      "howNote": "+ Willpower, + Cooldown Recovery",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Enchanter's Ring II",
       "source": "Rings, Tier II (Uncommon)",
       "note": "Recipe from the Spellcrafting Guild Store at level 7",
-      "howNote": "+ Elemental Damage, + Status Effect Duration"
+      "howNote": "+ Elemental Damage, + Status Effect Duration",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Brawler's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
-      "howNote": "+ Damage, + XP gained, + Willpower"
+      "howNote": "+ Damage, + XP gained, + Willpower",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Technician's Ring III",
@@ -242,19 +252,22 @@
       "name": "Royal Gambler's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
-      "howNote": "+ Critical Strike Chance, + Healing from Cleansing, + Damage"
+      "howNote": "+ Critical Strike Chance, + Healing from Cleansing, + Damage",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Knight's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
-      "howNote": "+ Willpower, + Cooldown Recovery, + less Damage taken"
+      "howNote": "+ Willpower, + Cooldown Recovery, + less Damage taken",
+      "station": "Runecrafter"
     },
     {
       "name": "Royal Enchanter's Ring III",
       "source": "Rings, Tier III (Rare)",
       "note": "Recipe from the Spellcrafting Guild Store at level 9",
-      "howNote": "+ Elemental Damage, + Status Effect Duration, + Status Effect Damage"
+      "howNote": "+ Elemental Damage, + Status Effect Duration, + Status Effect Damage",
+      "station": "Runecrafter"
     },
     {
       "name": "Helpful Echoling Plush",

@@ -172,7 +172,7 @@ def main(extras):
             e.setdefault("open", "ing:" + e["name"])
             if e.get("cat") not in TABS:
                 e["cat"] = tab_for(e["name"], e.get("type"), e.get("cat") or "")
-            add(slug(e["name"]), {k: e.get(k, "") for k in ("name", "cat", "type", "rarity", "where", "details", "desc", "event", "open", "img")})
+            add(slug(e["name"]), {k: e.get(k, "") for k in ("name", "cat", "type", "rarity", "where", "details", "desc", "event", "open", "img", "madeFrom")})
 
     # pictures: icons/<slug>.png when the app has it; "img" (a full URL) otherwise
     for k, e in out.items():
